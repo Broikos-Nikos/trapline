@@ -45,6 +45,20 @@ export type Counts = {
   delayMs: number
   baseWorkMs: number
   notFoundBytes: number
+  /**
+   * What a hold actually lasted, which is not what it asked for.
+   *
+   * TRL-A10. This machine's timer ticks every 15.6 ms, so `setTimeout` lands on
+   * the next tick: a 56 ms sleep measures 64.1 ms and a 1 ms sleep measures
+   * 15.8. Requesting less does not help, because the achievable holds are the
+   * ticks themselves, 16, 32, 48 and 64. The model therefore holds a worker for
+   * the nearest tick above the figure it is modelling, and these are the
+   * medians of what it really held, recorded per run so that the page can quote
+   * the hold rather than the request and a machine with a different tick shows
+   * up in the record instead of hiding in it.
+   */
+  pageHoldMs: number[]
+  probeHoldMs: number[]
   poolSize: number
   slotMsProbes: number
   slotMsVisitors: number
@@ -124,6 +138,8 @@ export async function startHarness(options: {
     delayMs,
     baseWorkMs,
     notFoundBytes,
+    pageHoldMs: [],
+    probeHoldMs: [],
     poolSize,
     slotMsProbes: 0,
     slotMsVisitors: 0,
@@ -141,7 +157,9 @@ export async function startHarness(options: {
   }
 
   const answerVisitor = async (res: ServerResponse) => {
+    const held = performance.now()
     await sleep(VISITOR_WORK_MS)
+    counts.pageHoldMs.push(performance.now() - held)
     const body = Buffer.from(VISITOR_PAGE)
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-length': body.length })
     res.end(body)
@@ -159,12 +177,16 @@ export async function startHarness(options: {
      * rule sends every unknown path to one front controller, this is what a
      * probe costs before anybody has decided to be clever about it.
      */
-    if (baseWorkMs > 0) await sleep(baseWorkMs)
+    if (baseWorkMs > 0) {
+      const held = performance.now()
+      await sleep(baseWorkMs)
+      counts.probeHoldMs.push(performance.now() - held)
+    }
 
     if (defence === 'notfound') {
       /*
-       * The body a framework's 404 page actually is: 3,700 bytes, the average
-       * across the 5,251 probes in the trace. Nine bytes was a single PHP file
+       * The body a framework's 404 page actually is: the average across the
+       * probes in the trace, which the run passes in. Nine bytes was one PHP file
        * answering one endpoint, and using it made the bytes column flattering by
        * a factor of 411.
        */

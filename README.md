@@ -45,46 +45,47 @@ it; the page carries all twenty four runs.
 
 | defence and pool | visitors served | gave up | median ms, of those served | probes finished | worker seconds per 1,000 probes | bytes per probe |
 |---|---|---|---|---|---|---|
-| no attack 10 | 59 of 59 | 0 | 63.4 | 0 | 0 | 0 |
-| notfound 10 | 60 of 60 | 0 | 63.7 | 1,679 | 63.14 | 3,639 |
-| delay 10 | 1 of 60 | 59 | 64 | 20 | 8290.1 | 6 |
-| maze 10 | 60 of 60 | 0 | 63.5 | 1,679 | 63.03 | 696 |
-| bomb 10 | 59 of 59 | 0 | 76.4 | 1,676 | 62.04 | 3,636,431 |
-| token 10 | 60 of 60 | 0 | 63.5 | 1,680 | 63.02 | 199 |
-| delay 40 | 42 of 60 | 18 | 4934.1 | 80 | 9381.81 | 7 |
+| no attack 10 | 59 of 59 | 0 | 64.5 | 0 | 0 | 0 |
+| notfound 10 | 60 of 60 | 0 | 63.7 | 1,680 | 63.27 | 3,625 |
+| delay 10 | 1 of 60 | 59 | 61.1 | 20 | 8315.57 | 6 |
+| maze 10 | 60 of 60 | 0 | 63.8 | 1,679 | 63.37 | 696 |
+| bomb 10 | 58 of 58 | 0 | 84 | 1,675 | 63.95 | 3,634,261 |
+| token 10 | 60 of 60 | 0 | 63.5 | 1,680 | 63.15 | 199 |
+| delay 40 | 43 of 60 | 17 | 5142.6 | 80 | 9385.68 | 7 |
 
 ## What the numbers say
 
 **The delay works, on both of you.** It took the attacker from 111.4 requests a second to **0.7 requests a
-second**, which is what it is for. It also cost 8290.1 worker seconds per 1,000 probes against the
-63.14 worker seconds per 1,000 probes answering costs, 131.3 times as much, and 59 of 60 visitors gave up
-waiting. Widening the pool from ten workers to forty moved the visitor from 1 of 60 to 42 of 60 and the median
-wait to 4934.1 ms, which is 77.6 times what the same pool serves with nobody attacking: four times the hosting to be
+second**, which is what it is for. It also cost 8315.57 worker seconds per 1,000 probes against the
+63.27 worker seconds per 1,000 probes answering costs, 131.4 times as much, and 59 of 60 visitors gave up
+waiting. Widening the pool from ten workers to forty moved the visitor from 1 of 60 to 43 of 60 and the median
+wait to 5142.6 ms, which is 80.6 times what the same pool serves with nobody attacking: four times the hosting to be
 unusable more slowly.
 
-**There is no free hold.** The same defence swept on the ten worker pool: 250 ms takes the page from 63.4 ms
-to 1833 ms, one second takes it to 6109.3 ms, and somewhere between one and three seconds the site stops
-answering at all, with 58 of 60 visitors gone at three seconds. A quarter of a second is not a tarpit and it
-is already 28.9 times the wait.
+**There is no free hold.** The same defence swept on the ten worker pool: 250 ms takes the page from 64.5 ms
+to 1827.4 ms, 28.3 times as long, one second takes it to 6100.9 ms, and somewhere between one and three
+seconds the site stops answering at all, with 57 of 59 visitors gone at three seconds. A quarter of a second is
+not a tarpit and it is already past what a visitor waits for.
 
 **Answering is not free either, which is the measurement nobody takes.** On the framework shape an answered
-probe costs 63.14 worker seconds per 1,000 probes; on a static host the same answer costs
-0.06 worker seconds per 1,000 probes. That is a factor of 1052.3, and it leaves a pool of ten able to answer
-158.4 probes a second where a static host answers 168,000. The advice to stop answering with a 404 is aimed at
+probe costs 63.27 worker seconds per 1,000 probes; on a static host the same answer costs
+0.05 worker seconds per 1,000 probes. The framework is 1265.4 times the static host, and it leaves a pool of
+ten able to answer 158.1 probes a second where a static host answers 207,407.4. The advice to stop answering with a 404 is aimed at
 a cost the rewrite rule is producing, not the 404.
 
 **The maze and the fake keys are nearly free.** 696 bytes a probe and 199 bytes a probe at the same worker
-time as answering, with every visitor served at the usual 63 ms. If anything here is worth deploying it is
-these two, and the honeytoken only once there is somewhere for an alert to arrive.
+time as answering, with every visitor served at the usual 63 ms. On the static shape the bomb is the only one
+of the three that costs a worker anything, 7.8 times as long as answering does. If anything here is worth
+deploying it is the maze and the keys, and the honeytoken only once there is somewhere for an alert to arrive.
 
-**The bomb is paid for by the host.** 3,645,110 bytes a probe against the 3,639 bytes a probe a framework 404
-sends, and 1,676 of them in fifteen seconds is 5812.3 MB out of the host: eight minutes of a 100 Mbit uplink.
+**The bomb is paid for by the host.** 3,645,110 bytes a probe against the 3,625 bytes a probe a framework 404
+sends, 1005.5 times as much, and 1,675 of them in fifteen seconds is 5822.7 MB out of the host: eight minutes of a 100 Mbit uplink.
 The ratio the video claims needs a payload of repeated zero bytes, measured at 1028.5 to 1; a plausible SQL
 dump gives 294.3 to 1. And three of the five clients tested sent no Accept-Encoding and decoded nothing, so
 for them the trap was 3.48 MB and a hundredth of a second.
 
-**The hostile traffic was never the expensive part.** The trace is 5,210 probes over 20.3 days, 257 a day,
-18,958,997 bytes in total, under a megabyte a day. The declared crawlers on the same site over the same window
+**The hostile traffic was never the expensive part.** The trace is 5,197 probes over 20.3 days, 257 a day,
+18,836,621 bytes in total, under a megabyte a day. The declared crawlers on the same site over the same window
 cost 1.3 GB, seventy times as much.
 
 ## What is not modelled
@@ -98,8 +99,12 @@ cost 1.3 GB, seventy times as much.
   arithmetic worse and nothing else better.
 - **The page cost, 57 ms, and the probe cost, 56 ms.** Measured rather than chosen, by `tools/measure-site.ts`
   into `data/site-timings.json`: eleven HEAD requests each, with the server's own time taken as time to first
-  byte minus the TLS handshake minus one round trip, giving 57.2 ms for the front page and 55.6 ms for a path that
-  has never been served.
+  byte minus the TLS handshake minus one round trip, giving 57.2 ms for the front page and 55.6 ms for a path
+  that has never been served.
+- **The clock, which rounds every hold up.** This machine's timer ticks at 15.7 ms, so asking for a 57 ms hold
+  gives 64.57 ms, and the control run recorded a median hold of 63.25 ms. Every run records what it really
+  held, so a recording from a machine with a different tick says so rather than hiding it, and the ratios this
+  page argues from move by a few percent with it.
 - **The honeytoken has nowhere to report.** Attribution is the point of one, and it is the half this
   repository does not have.
 
@@ -112,8 +117,10 @@ any of this touches a host. `check:paths` holds both halves, the behaviour and t
 asks for the real paths with a query string and as Googlebot as well, because a rule that strips neither is a
 rule that traps `/?utm_source=x` and the crawler the video promises to leave alone.
 
-The trace carries its own instance of that risk: 41 requests in it were for files the site served when it ran
-WordPress, and they are excluded rather than replayed as attacks.
+The trace carries its own instance of that risk: 54 requests in it were for the shape of files the site served
+when it ran WordPress, and they are excluded rather than replayed as attacks. Some of the 54 are certainly
+reconnaissance rather than assets, a stylesheet of a theme this site never ran, and they are excluded anyway
+because the log cannot tell them apart.
 
 Nothing was sent to the site the video is about. Its claims are cited as claims.
 
@@ -148,7 +155,7 @@ The first version of this measurement was wrong twice, and both are worth knowin
   figure was the sum. Probe slots and visitor slots are counted separately now, and the page carries both.
 - **A 404 was assumed free.** The harness answered a probe with nine bytes and no work, which is what one PHP
   file answers with, not what a site does with an unknown path. On this host it runs the framework. Both the
-  work and the body come from measurement now: 56 ms from `data/site-timings.json`, and the 3,639 bytes a probe
+  work and the body come from measurement now: 56 ms from `data/site-timings.json`, and the 3,625 bytes a probe
   the log itself records.
 
 ## Licence

@@ -20,6 +20,7 @@
  */
 
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs'
+import { setTimeout as sleep } from 'node:timers/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { DEFENCES, DEFENCE_TITLES, FRONT_CONTROLLER_MS, REEL_DELAY_MS, bomb } from './defences.ts'
@@ -51,9 +52,9 @@ export const POOL_SIZES = [10, 40]
 /**
  * The two shapes of host, and the reason the matrix runs twice.
  *
- * 50 ms is the measured server time of a missing path on broikos.gr, where a
- * rewrite rule sends everything unknown to the same front controller as the
- * page. 0 is a static host, or a trap written into the web server's own
+ * 56 ms is the measured server time of a missing path on broikos.gr, rounded
+ * from `data/site-timings.json`, where a rewrite rule sends everything unknown to
+ * the same front controller as the page. 0 is a static host, or a trap written into the web server's own
  * configuration, which never reaches PHP. The first version of this measurement
  * had only the second shape and called it a 404. TRL-A2.
  */
@@ -73,6 +74,13 @@ const DELAY_SWEEP_MS = [250, 1000, 3000, REEL_DELAY_MS]
  * describing it are one thing or they are two claims.
  */
 const NOT_FOUND_BYTES_FROM_TRACE = Math.round(trace.bytes / trace.probes)
+
+/** The median of what was held, or 0 when nothing was. */
+const middle = (values: number[]): number => {
+  if (values.length === 0) return 0
+  const sorted = [...values].sort((a, b) => a - b)
+  return Math.round(sorted[Math.floor(sorted.length / 2)] * 100) / 100
+}
 const VISITOR_EVERY_MS = 250
 const ATTACK_CONCURRENCY = 64
 
@@ -106,6 +114,9 @@ type Run = {
   server: {
     probes: number
     probesFinished: number
+    /** The median hold this run really achieved, against what it asked for. */
+    pageHeldMs: number
+    probeHeldMs: number
     stillHeldAtEnd: number
     bytesToProbes: number
     /** Slot seconds spent on probes. The defender's cost of the defence. */
@@ -194,6 +205,8 @@ async function run(
     server: {
       probes,
       probesFinished: counts.probesFinished,
+      pageHeldMs: middle(counts.pageHoldMs),
+      probeHeldMs: middle(counts.probeHoldMs),
       stillHeldAtEnd: counts.stillHeldAtEnd,
       bytesToProbes: counts.bytesToProbes,
       probeSlotSeconds,
@@ -210,6 +223,38 @@ async function run(
     },
   }
 }
+
+/**
+ * What a sleep on this machine really costs, measured before anything else.
+ *
+ * TRL-A10. Windows ticks its timer every 15.6 ms by default and any program can
+ * raise the resolution for everybody, so this is a property of the machine at
+ * the moment of the run rather than a constant. It is recorded with the runs:
+ * a reader comparing two recordings can see whether they were taken on the same
+ * clock, and the page quotes the hold the harness achieved rather than the one
+ * it asked for.
+ */
+async function timerGranularity(): Promise<{ shortestMs: number; pageRequestMs: number; pageAchievedMs: number }> {
+  const sample = async (target: number) => {
+    const got: number[] = []
+    for (let i = 0; i < 15; i++) {
+      const started = performance.now()
+      await sleep(target)
+      got.push(performance.now() - started)
+    }
+    got.sort((a, b) => a - b)
+    return Math.round(got[Math.floor(got.length / 2)] * 100) / 100
+  }
+  return {
+    shortestMs: await sample(1),
+    pageRequestMs: VISITOR_WORK_MS,
+    pageAchievedMs: await sample(VISITOR_WORK_MS),
+  }
+}
+
+console.log('measuring the timer this machine gives us')
+const timer = await timerGranularity()
+console.log(`  a 1 ms sleep takes ${timer.shortestMs} ms, a ${timer.pageRequestMs} ms sleep takes ${timer.pageAchievedMs} ms`)
 
 console.log('building the bomb once, so no run pays for it')
 const built = await bomb()
@@ -261,6 +306,7 @@ const capture = {
   windowMs: WINDOW_MS,
   visitorEveryMs: VISITOR_EVERY_MS,
   visitorWorkMs: VISITOR_WORK_MS,
+  timer,
   attackConcurrency: ATTACK_CONCURRENCY,
   attackPerSecond: trace.fastestBurstPerSecond,
   poolSizes: POOL_SIZES,

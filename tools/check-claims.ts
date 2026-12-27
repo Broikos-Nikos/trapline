@@ -48,8 +48,8 @@ type Run = {
   baseWorkMs: number
   attack: { achievedPerSecond: number } | null
   visitor: { served: number; asked: number; gaveUp: number; medianMs: number; gaveUpAfterMs: number }
-  server: { probesFinished: number; slotSeconds: number }
-  derived: { slotSecondsPerThousandProbes: number; bytesPerProbe: number }
+  server: { probesFinished: number; slotSeconds: number; bytesToProbes: number; pageHeldMs: number; probeHeldMs: number }
+  derived: { slotSecondsPerThousandProbes: number; bytesPerProbe: number; probesTheHostCanAnswerPerSecond: number }
 }
 
 const runs = capture.runs as Run[]
@@ -204,6 +204,8 @@ take(ratio(delay10.derived.slotSecondsPerThousandProbes, notfoundStatic.derived.
 take(ratio(notfound10.derived.slotSecondsPerThousandProbes, notfoundStatic.derived.slotSecondsPerThousandProbes))
 take(ratio(bombStatic.derived.slotSecondsPerThousandProbes, notfoundStatic.derived.slotSecondsPerThousandProbes))
 take(ratio(bomb10.derived.bytesPerProbe, notfound10.derived.bytesPerProbe))
+/* The bomb's own size against a framework 404, which is the phrase the prose carries. */
+take(ratio(bombStatic.derived.bytesPerProbe, notfound10.derived.bytesPerProbe))
 
 /*
  * Megabytes the bomb runs sent. TRL-A6: the first version computed this as
@@ -212,7 +214,13 @@ take(ratio(bomb10.derived.bytesPerProbe, notfound10.derived.bytesPerProbe))
  * on the page was then held by nothing but its own entry in the allow list
  * below, which is the shape this gate exists to refuse.
  */
-const bombBytesSent = bomb10.derived.bytesPerProbe * bomb10.server.probesFinished
+/*
+ * What the server counted writing, not an average multiplied back out. TRL-A11:
+ * bytes per probe is bytesToProbes over probes taken, so multiplying it by
+ * probes finished discounts the unfinished ones twice. The server's own counter
+ * is the number.
+ */
+const bombBytesSent = bomb10.server.bytesToProbes
 take(Math.round((bombBytesSent / 1024 / 1024) * 10) / 10)
 take(Math.round(bombBytesSent / 1024 / 1024))
 
@@ -222,13 +230,10 @@ take(Math.round(bombBytesSent / 1024 / 1024))
  * slower", because the workspace gate check-multiples refuses the second form:
  * an increment of a decrease is not a quantity.
  */
-const control10 = at('control', 10, PHP)
-const control40 = at('control', 40, PHP)
-const delay40 = at('delay', 40, PHP)
-take(Math.round((delay40.visitor.medianMs / control40.visitor.medianMs) * 10) / 10)
+take(Math.round((at('delay', 40, PHP).visitor.medianMs / at('control', 40, PHP).visitor.medianMs) * 10) / 10)
 for (const swept of capture.sweep as Run[]) {
   if (swept.visitor.served > swept.visitor.asked / 2) {
-    take(Math.round((swept.visitor.medianMs / control10.visitor.medianMs) * 10) / 10)
+    take(Math.round((swept.visitor.medianMs / at('control', 10, PHP).visitor.medianMs) * 10) / 10)
   }
 }
 
@@ -325,7 +330,43 @@ const phrases: Array<[string, string]> = [
   ['the bomb in bytes a probe', `${group(bombStatic.derived.bytesPerProbe)} bytes a probe`],
   ['the framework 404 in bytes a probe', `${group(notfound10.derived.bytesPerProbe)} bytes a probe`],
 ]
-for (const [what, text] of phrases) {
+/*
+ * The arithmetic the prose does on top of the recording, each phrase carrying
+ * its own number. TRL-A4, the half that was still open after the README table
+ * was held: the auditor edited 131.3, 77.6 and 5812.3 MB in the prose and the
+ * gate exited 0, because a ratio is not a figure the recording holds and the
+ * orphan check was happy as long as some run somewhere produced it. A phrase
+ * with the number inside it cannot be edited without breaking the phrase.
+ */
+const control10 = at('control', 10, PHP)
+const control40 = at('control', 40, PHP)
+const delay40 = at('delay', 40, PHP)
+const sweep250 = (capture.sweep as Run[])[0]
+const mb = (bytes: number) => Math.round((bytes / 1024 / 1024) * 10) / 10
+
+const derived: Array<[string, string]> = [
+  ['the delay against answering', `${ratio(delay10.derived.slotSecondsPerThousandProbes, notfound10.derived.slotSecondsPerThousandProbes)} times as much`],
+  ['the framework against a static host', `${ratio(notfound10.derived.slotSecondsPerThousandProbes, notfoundStatic.derived.slotSecondsPerThousandProbes)} times the static host`],
+  ['the wait on forty workers', `${ratio(delay40.visitor.medianMs, control40.visitor.medianMs)} times what the same pool serves`],
+  ['the wait at a quarter second hold', `${ratio(sweep250.visitor.medianMs, control10.visitor.medianMs)} times as long`],
+  ['the bomb against a framework 404 in bytes', `${ratio(bombStatic.derived.bytesPerProbe, notfound10.derived.bytesPerProbe)} times as much`],
+  ['the megabytes the bomb runs sent', `${mb(bombBytesSent)} MB out of the host`],
+  ['what the framework pool can answer', `${notfound10.derived.probesTheHostCanAnswerPerSecond} probes a second`],
+  ['what the static pool can answer', `${group(notfoundStatic.derived.probesTheHostCanAnswerPerSecond)}`],
+  /* The control run's hold, which is the one with nobody else on the machine. */
+  ['the hold the clock really gave a page', `${control10.server.pageHeldMs} ms`],
+]
+
+/*
+ * Everything the derived phrases quote counts as recorded, or the orphan check
+ * fails the page for stating a ratio this file asked it to state. 1005.5 was
+ * exactly that: required above, unknown below.
+ */
+for (const [, text] of derived) {
+  for (const figure of text.match(/\d[\d,]*(?:\.\d+)?/g) ?? []) recorded.add(figure)
+}
+
+for (const [what, text] of [...phrases, ...derived]) {
   if (!page.includes(text)) fail(`index.html does not state ${what}`, JSON.stringify(text))
   if (!readme.includes(text)) fail(`README.md does not state ${what}`, JSON.stringify(text))
 }

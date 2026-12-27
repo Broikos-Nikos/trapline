@@ -2,10 +2,10 @@
   "note": "Anonymised from one site's access log. Paths and counts only: no address, no agent, no per request timestamp. Requests under wp-content/uploads for a media file are excluded: this site ran WordPress and those files existed.",
   "listHash": "419ba927b0b7f88a",
   "linesRead": 133226,
-  "probes": 5210,
-  "servedByTheOldSite": 41,
-  "bytes": 18958997,
-  "distinctSources": 222,
+  "probes": 5197,
+  "servedByTheOldSite": 54,
+  "bytes": 18836621,
+  "distinctSources": 217,
   "fastestBurstPerSecond": 112,
   "windowDays": 20.3,
   "probesPerDay": 257,
@@ -1052,16 +1052,6 @@
     },
     {
       "path": "/wp-content/plugins/w3-total-cache/readme.txt",
-      "count": 3,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/plugins/wc-designer-pro/assets/css/wcdp-design.min.css",
-      "count": 3,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.js",
       "count": 3,
       "matched": "2: /wp-content"
     },
@@ -5951,11 +5941,6 @@
       "matched": "2: /wp-content"
     },
     {
-      "path": "/wp-content/themes/theagency/includes/uploadify/uploadify.css",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
       "path": "/wp-content/themes/themify-ultra/themify/js/admin/",
       "count": 1,
       "matched": "2: /wp-content"
@@ -6187,36 +6172,6 @@
     },
     {
       "path": "/wp-content/themes/wp-su.php",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/themes/zella-print/style.css",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/themes/zella-shop/style.css",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/themes/zella-style-store/style.css",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/themes/zella-style/style.css",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/themes/zella-web-to-print/style.css",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/themes/zella/style.css",
       "count": 1,
       "matched": "2: /wp-content"
     },

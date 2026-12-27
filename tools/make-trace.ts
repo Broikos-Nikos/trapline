@@ -49,17 +49,24 @@ const PROBE = PROBE_SOURCE.map((p) => new RegExp(p, 'i'))
 /*
  * What the wp- pattern catches and should not. TRL-A9.
  *
- * This site ran WordPress before it was rewritten, so a request for a file under
- * `wp-content/uploads` with a media extension is a request for something that
- * existed here: an old image, an old video, a stylesheet. The auditor found them
- * in the trace being replayed as attacks. A settings backup or a PHP file under
- * the same directory is still a probe, because those were never served.
+ * This site ran WordPress before it was rewritten, so a request for a stylesheet,
+ * a script or an image under `wp-content` is a request for the shape of a file
+ * this site really served. The auditor found them in the trace being replayed as
+ * attacks, twice: first 41 under `uploads`, then 13 more under `plugins` and
+ * `themes`. A settings backup, a readme or a PHP file under the same
+ * directories is still a probe, because those were never served to anybody.
+ *
+ * Some of the 13 are certainly not asset requests: nothing here ever ran a
+ * theme called `zella`, so a request for its stylesheet is somebody asking which
+ * theme is installed. They are excluded anyway and counted in the open, because
+ * the log cannot tell the two apart and a trace that quietly keeps the
+ * ambiguous ones is a trace that flatters the thing being measured.
  *
  * It is also the safety argument's own risk, arriving in the real log rather than
  * in a thought experiment: a trap that fires on anything not on a whitelist fires
  * on a site's own history.
  */
-const WAS_SERVED = /\/wp-content\/uploads\/.+\.(?:jpe?g|png|gif|webp|svg|avif|mp4|webm|mov|pdf|woff2?|ttf|css|js|ico|zip|docx?|xlsx?)$/i
+const WAS_SERVED = /\/wp-content\/(?:uploads|plugins|themes)\/.+\.(?:jpe?g|png|gif|webp|svg|avif|mp4|webm|mov|pdf|woff2?|ttf|css|js|ico|docx?|xlsx?)$/i
 const LIST_HASH = createHash('sha256').update(PROBE_SOURCE.join('\n')).digest('hex').slice(0, 16)
 
 const LINE = /^(\S+) \S+ \S+ \[([^\]]+)\] "(\S+) ([^"]*?) \S*" (\d{3}) (\S+) "([^"]*)" "([^"]*)"/

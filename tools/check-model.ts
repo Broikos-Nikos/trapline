@@ -38,6 +38,8 @@ const capture = JSON.parse(readFileSync(resolve(root, 'docs/capture.json'), 'utf
   attackPerSecond: number
   poolSizes: number[]
   baseWorkMs: number[]
+  runs: unknown[]
+  timer: { shortestMs: number; pageRequestMs: number; pageAchievedMs: number }
   notFoundBytes: number
   trace: { fastestBurstPerSecond: number; windowDays: number }
 }
@@ -121,6 +123,46 @@ for (const [name, text] of documents.slice(0, 2)) {
   for (const figure of [timings.page.serverMs, timings.missing.serverMs]) {
     if (!text.includes(`${figure} ms`)) fail(`${name} does not state the measured ${figure} ms`)
   }
+}
+
+/*
+ * The clock the recording was taken on, and whether the page admits to it.
+ *
+ * TRL-A10. Windows ticks its timer every 15.6 ms, so a 56 ms sleep holds a
+ * worker for 64: the harness cannot hold anything for the figure it is
+ * modelling, and the first version of this page printed the figure it asked for
+ * as though it were the one it got. Every run now records what it really held,
+ * and this refuses three things:
+ *
+ *   a recording whose holds are not what the runs asked for, unexplained
+ *   a page that does not state the hold the clock actually gave
+ *   a control visitor median far above that hold, which would mean the pool was
+ *     queueing even with nobody attacking and the comparison is not clean
+ */
+const control = (capture.runs as Array<{ defence: string; baseWorkMs: number; poolSize: number; visitor: { medianMs: number }; server: { pageHeldMs: number } }>).find(
+  (r) => r.defence === 'control' && r.baseWorkMs === capture.baseWorkMs[0] && r.poolSize === capture.poolSizes[0],
+)
+if (!control) {
+  fail('the recording has no control run at the first pool size, so nothing says what the clock did')
+} else {
+  const held = control.server.pageHeldMs
+  if (held < VISITOR_WORK_MS) {
+    fail(`the recording holds a page for ${held} ms, under the ${VISITOR_WORK_MS} ms it asks for`, 'A hold shorter than the request is a broken clock, not a fast one.')
+  }
+  for (const [name, text] of documents.slice(0, 2)) {
+    if (!text.includes(`${held} ms`)) {
+      fail(`${name} does not state the ${held} ms a page is really held for on this clock`, `It asks for ${VISITOR_WORK_MS} ms and the timer rounds up to its next tick.`)
+    }
+  }
+  if (control.visitor.medianMs > held + 15) {
+    fail(
+      `the control visitor median is ${control.visitor.medianMs} ms against a ${held} ms hold`,
+      'With nobody attacking, a visitor should wait for the hold and nothing else. More than that is queueing, and the comparison is not clean.',
+    )
+  }
+}
+if (capture.timer.shortestMs > 5) {
+  console.log(`  note    this machine's timer ticks at ${capture.timer.shortestMs} ms, so holds are rounded up to it`)
 }
 
 /* The two inputs that are not inventions, and where they came from. */

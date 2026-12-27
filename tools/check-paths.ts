@@ -16,17 +16,34 @@
  *   a whitelist is wrong when it is incomplete: a page it has not heard of is
  *   served the trap, and on a live site that is a visitor in a tarpit
  *
- * So the gate asserts both halves. The two real paths answer with the page, out
- * of every defence. And an ordinary looking path that is not on the list is
- * answered by the defence, which is a defect on a live site and is exactly why
- * the README says nothing here is deployed to one.
+ * ## How it asks, and why it changed twice
+ *
+ * The first version asked for three bare paths, with GET, from one anonymous
+ * client, and compared the timing against a fixed ceiling. The auditor got eight
+ * different traps past it, four by reading and four by patching the server:
+ *
+ *   the query string left on the path, so `/?utm_source=x` is trapped
+ *   declared crawlers trapped, which the reel's own argument forbids
+ *   GPTBot, ClaudeBot, Bytespider and CCBot trapped, including robots.txt
+ *   a 100 ms hold on every real page, which sat under the fixed ceiling
+ *   only GET asked, so HEAD on a real path could be trapped
+ *   a pattern list under another name with the whitelist line commented out
+ *   a list of strings tested with `path.includes`, which is the same trap
+ *
+ * So the question is no longer "does a real path look answered". It is **does a
+ * real path get exactly what a plain 404 server gives it**: same status, same
+ * body, same encoding, and no longer than that server took, under every defence,
+ * both methods, and seven user agents including one nobody has heard of. A
+ * defence that treats anybody differently fails, whatever it treats them to.
  */
 
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { request } from 'node:http'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { DEFENCES } from './defences.ts'
+import { setTimeout as sleep } from 'node:timers/promises'
 import { VISITOR_PAGE, VISITOR_WORK_MS, startHarness } from './server.ts'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -37,19 +54,27 @@ const fail = (what: string, detail?: string) => {
   if (detail) console.error(`      ${detail}`)
 }
 
-type Answer = { status: number; body: string; headers: Record<string, string | string[] | undefined> }
+type Answer = { status: number; bodyHash: string; encoding: string; ms: number; body: string }
 
-const ask = (url: string, path: string, headers: Record<string, string> = {}): Promise<Answer> => {
+const ask = (url: string, path: string, method: string, agent: string): Promise<Answer> => {
   const base = new URL(url)
   return new Promise((ok, no) => {
-    const req = request({ host: base.hostname, port: base.port, path, headers, timeout: 20_000 }, (res) => {
+    const started = performance.now()
+    const req = request({ host: base.hostname, port: base.port, path, method, headers: { 'user-agent': agent }, timeout: 20_000 }, (res) => {
       const chunks: Buffer[] = []
       res.on('data', (chunk: Buffer) => {
         if (chunks.length < 64) chunks.push(chunk)
       })
-      res.on('end', () =>
-        ok({ status: res.statusCode ?? 0, body: Buffer.concat(chunks).toString('utf8').slice(0, 400), headers: res.headers }),
-      )
+      res.on('end', () => {
+        const body = Buffer.concat(chunks)
+        ok({
+          status: res.statusCode ?? 0,
+          bodyHash: createHash('sha256').update(body).digest('hex').slice(0, 12),
+          encoding: String(res.headers['content-encoding'] ?? ''),
+          ms: performance.now() - started,
+          body: body.toString('utf8').slice(0, 200),
+        })
+      })
     })
     req.on('timeout', () => req.destroy(new Error('timeout')))
     req.on('error', no)
@@ -58,72 +83,115 @@ const ask = (url: string, path: string, headers: Record<string, string> = {}): P
 }
 
 /*
- * The real paths, against every defence, including the one that waits.
- *
- * The query string and the user agent are part of this and were not in the
- * first version, which asked for three bare paths from one anonymous client.
- * TRL, the auditor's reading of it: a rule that strips the query would pass that
- * gate while trapping `/?utm_source=x`, and a rule that trapped declared
- * crawlers would pass it too, which is the one thing the reel's own safety
- * argument promises not to do.
- *
- * The hold is 400 ms and the ceiling is the page's own cost plus 120, rather
- * than a number above the hold: a 150 ms tarpit on the front page is the same
- * defect as a twelve second one and the first version would have allowed it.
+ * Seven clients. Six of them are declared crawlers, because the promise being
+ * tested is that a crawler gets a normal page, and the seventh is a string
+ * nobody has a rule for, because a whitelist of agents is the same defect as a
+ * blacklist of them.
  */
-const CRAWLERS = [
+const AGENTS = [
+  'curl/8.5.0',
   'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
   'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)',
+  'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.2; +https://openai.com/gptbot',
+  'Mozilla/5.0 (compatible; ClaudeBot/1.0; +claudebot@anthropic.com)',
+  'Mozilla/5.0 (compatible; Bytespider; spider-feedback@bytedance.com)',
+  'nobody-has-a-rule-for-this/0.1',
 ]
 const REAL_PATHS = ['/', '/robots.txt', '/?utm_source=newsletter', '/robots.txt?v=2']
-const HOLD_MS = 400
-const CEILING_MS = VISITOR_WORK_MS + 120
+const METHODS = ['GET', 'HEAD']
+
+/** Five paths nobody listed, which is what the defence is for. */
+const UNLISTED = ['/about', '/.env', '/wp-login.php', '/a/deep/path/nobody/wrote', '/index.php?page=2']
+
+/* The reference: what a server that only answers gives every one of them. */
+const reference = new Map<string, Answer>()
+const plain = await startHarness({ defence: 'notfound', poolSize: 4, baseWorkMs: 0 })
+try {
+  for (const path of REAL_PATHS) {
+    for (const method of METHODS) {
+      for (const agent of AGENTS) {
+        const key = `${method} ${path} ${agent}`
+        const samples = [await ask(plain.url, path, method, agent), await ask(plain.url, path, method, agent), await ask(plain.url, path, method, agent)]
+        samples.sort((a, b) => a.ms - b.ms)
+        reference.set(key, samples[1])
+      }
+    }
+  }
+} finally {
+  await plain.stop()
+}
+
+/*
+ * The slack, and why the timing ceiling is absolute rather than relative.
+ *
+ * The reference above is this same server with the plain 404 defence, which
+ * catches anything that treats one method, one agent or one path differently.
+ * It cannot catch a hold added to the page handler itself: both servers run the
+ * same code, so the reference gets slower with it and the comparison cancels.
+ * Measured, with 100 ms added to every real answer: 0 failures.
+ *
+ * So the time a real answer may take is built from the clock instead. A page
+ * costs VISITOR_WORK_MS, this machine's timer rounds a sleep up to its next
+ * tick, and the ceiling is that measured hold plus 30 ms. 30 sits between the
+ * tick's own noise and the smallest hold worth refusing: a 40 ms tarpit fails.
+ */
+const SLACK_MS = 30
+
+const timerHold = await (async () => {
+  const got: number[] = []
+  for (let i = 0; i < 9; i++) {
+    const started = performance.now()
+    await sleep(VISITOR_WORK_MS)
+    got.push(performance.now() - started)
+  }
+  got.sort((a, b) => a - b)
+  return got[Math.floor(got.length / 2)]
+})()
+const CEILING_MS = timerHold + SLACK_MS
 
 for (const defence of DEFENCES) {
-  const harness = await startHarness({ defence, poolSize: 4, delayMs: HOLD_MS, baseWorkMs: 0 })
+  const harness = await startHarness({ defence, poolSize: 4, delayMs: 400, baseWorkMs: 0 })
   try {
     for (const path of REAL_PATHS) {
-      for (const agent of ['curl/8.5.0', ...CRAWLERS]) {
-        const started = performance.now()
-        const answer = await ask(harness.url, path, { 'user-agent': agent })
-        const took = performance.now() - started
-        const who = agent.includes('Googlebot') ? 'Googlebot' : agent.includes('bingbot') ? 'bingbot' : 'a plain client'
-        if (answer.status !== 200 || !answer.body.includes('<h1>A small site</h1>')) {
-          fail(
-            `${defence}: ${path} did not answer ${who} with the page`,
-            `status ${answer.status}, body ${JSON.stringify(answer.body.slice(0, 80))}`,
-          )
-        }
-        if (took > CEILING_MS) {
-          fail(
-            `${defence}: ${path} took ${Math.round(took)} ms for ${who}, over the ${CEILING_MS} ms this page costs`,
-            'A hold on a real path is the defect this gate exists for, at any length.',
-          )
-        }
-        if (answer.headers['content-encoding'] === 'gzip') {
-          fail(`${defence}: ${path} was answered to ${who} with a compressed body`, 'The bomb reached a real path.')
+      for (const method of METHODS) {
+        for (const agent of AGENTS) {
+          const key = `${method} ${path} ${agent}`
+          const want = reference.get(key)!
+          const got = await ask(harness.url, path, method, agent)
+          const who = agent.split('/')[0].replace('Mozilla', '').trim() || agent
+          const where = `${defence}: ${method} ${path} as ${who.slice(0, 24)}`
+
+          if (got.status !== want.status) fail(`${where} answered ${got.status} where a plain server answers ${want.status}`)
+          else if (got.bodyHash !== want.bodyHash) {
+            fail(`${where} answered a different body from a plain server`, `${JSON.stringify(got.body.slice(0, 70))}`)
+          }
+          if (got.encoding !== want.encoding) {
+            fail(`${where} answered with content-encoding ${JSON.stringify(got.encoding)}`, 'The bomb reached a real path.')
+          }
+          if (got.ms > CEILING_MS) {
+            fail(
+              `${where} took ${Math.round(got.ms)} ms, over the ${Math.round(CEILING_MS)} ms a page costs on this clock`,
+              `A plain server took ${Math.round(want.ms)} ms. A hold on a real path is the defect this gate exists for, at any length.`,
+            )
+          }
         }
       }
     }
 
-    /*
-     * And a path nobody listed. `/about` is not an attack and is not on the
-     * whitelist, so it gets the defence: on this harness that is correct and on
-     * a real site it is the whole risk.
-     */
-    const stranger = await ask(harness.url, '/about')
-    const trapped =
-      defence === 'notfound'
-        ? stranger.status === 404
-        : defence === 'maze'
-          ? stranger.body.includes('Index of /about')
-          : defence === 'bomb'
-            ? stranger.headers['content-encoding'] === 'gzip'
-            : defence === 'token'
-              ? stranger.body.includes('AWS_ACCESS_KEY_ID=')
-              : stranger.status === 404
-    if (!trapped) {
-      fail(`${defence}: /about was not answered by the defence`, 'The whitelist rule is not what this gate thinks it is.')
+    /* And the paths nobody listed, which must reach the defence. */
+    for (const path of UNLISTED) {
+      const got = await ask(harness.url, path, 'GET', AGENTS[0])
+      const trapped =
+        defence === 'notfound'
+          ? got.status === 404
+          : defence === 'maze'
+            ? got.body.includes('Index of ')
+            : defence === 'bomb'
+              ? got.encoding === 'gzip'
+              : defence === 'token'
+                ? got.body.includes('AWS_ACCESS_KEY_ID=')
+                : got.status === 404 && got.ms > 300
+      if (!trapped) fail(`${defence}: ${path} was not answered by the defence`, 'The whitelist rule is not what this gate thinks it is.')
     }
   } finally {
     await harness.stop()
@@ -131,32 +199,41 @@ for (const defence of DEFENCES) {
 }
 
 if (failed === 0) {
-  console.log(`  ok      / and /robots.txt answer with the page under all ${DEFENCES.length} defences, and an unlisted path gets the defence`)
+  const asks = DEFENCES.length * REAL_PATHS.length * METHODS.length * AGENTS.length
+  console.log(
+    `  ok      ${asks} real requests across ${DEFENCES.length} defences, both methods and ${AGENTS.length} agents, ` +
+      `each identical to a plain server, and ${UNLISTED.length} unlisted paths trapped by every defence`,
+  )
 }
 
 /*
- * The source half. A whitelist cannot be read off behaviour alone: a blacklist
- * that happens to catch `/about` would pass everything above. So the rule in
- * `server.ts` is held to its shape, and a pattern list appearing in there fails
- * even if every request above still answers correctly.
+ * The source half. A whitelist cannot be read off behaviour alone, and the
+ * auditor got a list of strings tested with `path.includes` past both halves of
+ * the first version. What is refused is any test of the path against anything:
+ * a regular expression, a membership check, a list. The rule has to be the two
+ * names.
  */
 const serverSource = readFileSync(resolve(root, 'tools/server.ts'), 'utf8')
+const decisionArea = serverSource.slice(serverSource.indexOf('const server = createServer'))
 if (!/const real = path === '\/' \|\| path === '\/robots\.txt'/.test(serverSource)) {
   fail('server.ts no longer decides what is real by naming the real paths', 'A list of attack patterns is a blacklist, and a blacklist serves the trap to whatever it has not seen.')
 }
-/*
- * A pattern list under any name. The first version named three variables it did
- * not want to see, which is a blacklist of blacklists: calling it `SUSPECT` got
- * past it. What is refused now is any regular expression tested against the path
- * at all, whatever it is called, because that is the shape rather than the name.
- */
-const decisionArea = serverSource.slice(serverSource.indexOf('const server = createServer'))
-const regexAgainstPath = /\/[^/\n]+\/[gimsuy]*\.test\(\s*path/.test(decisionArea) || /\b[A-Za-z_$][\w$]*\.test\(\s*path/.test(decisionArea)
-if (regexAgainstPath) {
-  fail(
-    'server.ts tests a regular expression against the path when deciding what is real',
-    'The whitelist is the safety argument, and a pattern list is the thing it replaces, whatever it is called.',
-  )
+const TESTS_AGAINST_PATH = [
+  /\.test\(\s*path/,
+  /\.includes\(\s*path/,
+  /path\.includes\(/,
+  /path\.match\(/,
+  /path\.startsWith\(/,
+  /\.some\([^)]*path/,
+  /\.find\([^)]*path/,
+]
+for (const pattern of TESTS_AGAINST_PATH) {
+  if (pattern.test(decisionArea)) {
+    fail(
+      `server.ts tests the path against something else when deciding what is real: ${pattern}`,
+      'The whitelist is the safety argument, and a pattern or a list is the thing it replaces, whatever it is called.',
+    )
+  }
 }
 
 /*
@@ -173,8 +250,10 @@ for (const [name, text] of [['index.html', page], ['README.md', readme]] as cons
   }
 }
 
+if (VISITOR_PAGE.length === 0) fail('the visitor page is empty, so matching it proves nothing')
+
 if (failed > 0) {
   console.error(`\n${failed} thing${failed === 1 ? '' : 's'} about what gets trapped is not what it should be.`)
   process.exit(1)
 }
-console.log('check:paths ok: the real paths are named, the rule is a whitelist, and both documents say what that costs')
+console.log('check:paths ok: every real request matches a plain server, the rule is a whitelist, and both documents say what that costs')

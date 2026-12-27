@@ -1,8 +1,13 @@
 {
-  "when": "2026-12-27T15:25:58.736Z",
+  "when": "2026-12-27T16:09:01.409Z",
   "windowMs": 15000,
   "visitorEveryMs": 250,
   "visitorWorkMs": 57,
+  "timer": {
+    "shortestMs": 15.7,
+    "pageRequestMs": 57,
+    "pageAchievedMs": 64.57
+  },
   "attackConcurrency": 64,
   "attackPerSecond": 112,
   "poolSizes": [
@@ -13,16 +18,16 @@
     56,
     0
   ],
-  "notFoundBytes": 3639,
+  "notFoundBytes": 3625,
   "reelDelayMs": 12000,
   "trace": {
-    "probes": 5210,
-    "distinctSources": 222,
+    "probes": 5197,
+    "distinctSources": 217,
     "fastestBurstPerSecond": 112,
     "windowDays": 20.3,
     "probesPerDay": 257,
-    "bytes": 18958997,
-    "distinctPaths": 1618,
+    "bytes": 18836621,
+    "distinctPaths": 1609,
     "pathsReplayed": 91
   },
   "bomb": {
@@ -36,21 +41,21 @@
       "rawBytes": 67108864,
       "gzipBytes": 65250,
       "ratio": 1028.5,
-      "seconds": 0.22
+      "seconds": 0.24
     },
     {
       "payload": "sql",
       "rawBytes": 67108864,
       "gzipBytes": 228047,
       "ratio": 294.3,
-      "seconds": 0.24
+      "seconds": 0.27
     },
     {
       "payload": "random",
       "rawBytes": 67108864,
       "gzipBytes": 67129367,
       "ratio": 1,
-      "seconds": 1.2
+      "seconds": 1.3
     }
   ],
   "clients": [
@@ -64,7 +69,7 @@
     {
       "client": "node fetch",
       "bytesSeen": 1073741824,
-      "seconds": 1.79,
+      "seconds": 1.96,
       "decompressed": true,
       "note": "sends Accept-Encoding: gzip, deflate and unpacks the response before the caller sees it"
     },
@@ -78,14 +83,14 @@
     {
       "client": "curl --compressed",
       "bytesSeen": 1073741824,
-      "seconds": 2.26,
+      "seconds": 2.24,
       "decompressed": true,
       "note": "asks for gzip and unpacks it: it reported 3,645,110 bytes downloaded and wrote 1,073,741,824 to disk"
     },
     {
       "client": "python urllib",
       "bytesSeen": 3645110,
-      "seconds": 0.04,
+      "seconds": 0.08,
       "decompressed": false,
       "note": "the standard library default: no Accept-Encoding and no decoding, so it counted the 3,645,110 bytes on the wire"
     }
@@ -100,9 +105,9 @@
       "attack": null,
       "visitor": {
         "n": 59,
-        "medianMs": 63.4,
-        "p95Ms": 64.8,
-        "maxMs": 69.8,
+        "medianMs": 64.5,
+        "p95Ms": 65.9,
+        "maxMs": 72.9,
         "asked": 59,
         "served": 59,
         "refused": 0,
@@ -114,11 +119,13 @@
       "server": {
         "probes": 0,
         "probesFinished": 0,
+        "pageHeldMs": 63.25,
+        "probeHeldMs": 0,
         "stillHeldAtEnd": 0,
         "bytesToProbes": 0,
         "probeSlotSeconds": 0,
-        "visitorSlotSeconds": 3.669,
-        "slotSeconds": 3.669,
+        "visitorSlotSeconds": 3.745,
+        "slotSeconds": 3.745,
         "peakQueue": 0,
         "queuedWaitSeconds": 0,
         "tokensMinted": 0
@@ -136,21 +143,21 @@
       "delayMs": 0,
       "baseWorkMs": 56,
       "attack": {
-        "sent": 1679,
-        "completed": 1672,
+        "sent": 1680,
+        "completed": 1673,
         "failed": 7,
-        "wireBytes": 6084408,
+        "wireBytes": 6064625,
         "statuses": {
-          "404": 1672
+          "404": 1673
         },
         "achievedPerSecond": 111.4,
-        "elapsedMs": 15003
+        "elapsedMs": 15015
       },
       "visitor": {
         "n": 60,
         "medianMs": 63.7,
-        "p95Ms": 64.6,
-        "maxMs": 64.8,
+        "p95Ms": 64.5,
+        "maxMs": 64.9,
         "asked": 60,
         "served": 60,
         "refused": 0,
@@ -160,21 +167,23 @@
         "gaveUpAfterMs": 10000
       },
       "server": {
-        "probes": 1679,
-        "probesFinished": 1679,
+        "probes": 1680,
+        "probesFinished": 1680,
+        "pageHeldMs": 62.51,
+        "probeHeldMs": 63.23,
         "stillHeldAtEnd": 0,
-        "bytesToProbes": 6109881,
-        "probeSlotSeconds": 106.019,
-        "visitorSlotSeconds": 3.747,
-        "slotSeconds": 109.766,
+        "bytesToProbes": 6090000,
+        "probeSlotSeconds": 106.287,
+        "visitorSlotSeconds": 3.751,
+        "slotSeconds": 110.037,
         "peakQueue": 0,
-        "queuedWaitSeconds": 0.001,
+        "queuedWaitSeconds": 0,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 63.14,
-        "bytesPerProbe": 3639,
-        "probesTheHostCanAnswerPerSecond": 158.4
+        "slotSecondsPerThousandProbes": 63.27,
+        "bytesPerProbe": 3625,
+        "probesTheHostCanAnswerPerSecond": 158.1
       }
     },
     {
@@ -192,35 +201,37 @@
           "404": 10
         },
         "achievedPerSecond": 0.7,
-        "elapsedMs": 15011
+        "elapsedMs": 15018
       },
       "visitor": {
         "n": 1,
-        "medianMs": 64,
-        "p95Ms": 64,
-        "maxMs": 64,
+        "medianMs": 61.1,
+        "p95Ms": 61.1,
+        "maxMs": 61.1,
         "asked": 60,
         "served": 1,
         "refused": 0,
         "failed": 0,
         "gaveUp": 59,
-        "firstFailureAtMs": 10255,
+        "firstFailureAtMs": 10280,
         "gaveUpAfterMs": 10000
       },
       "server": {
         "probes": 30,
         "probesFinished": 20,
+        "pageHeldMs": 63.84,
+        "probeHeldMs": 62.9,
         "stillHeldAtEnd": 10,
         "bytesToProbes": 180,
-        "probeSlotSeconds": 248.703,
-        "visitorSlotSeconds": 0.127,
-        "slotSeconds": 248.829,
+        "probeSlotSeconds": 249.467,
+        "visitorSlotSeconds": 0.124,
+        "slotSeconds": 249.591,
         "peakQueue": 113,
-        "queuedWaitSeconds": 383.403,
+        "queuedWaitSeconds": 383.491,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 8290.1,
+        "slotSecondsPerThousandProbes": 8315.57,
         "bytesPerProbe": 6,
         "probesTheHostCanAnswerPerSecond": 1.2
       }
@@ -240,12 +251,12 @@
           "200": 1672
         },
         "achievedPerSecond": 111.4,
-        "elapsedMs": 15005
+        "elapsedMs": 15006
       },
       "visitor": {
         "n": 60,
-        "medianMs": 63.5,
-        "p95Ms": 64.5,
+        "medianMs": 63.8,
+        "p95Ms": 64.6,
         "maxMs": 64.8,
         "asked": 60,
         "served": 60,
@@ -258,19 +269,21 @@
       "server": {
         "probes": 1679,
         "probesFinished": 1679,
+        "pageHeldMs": 62.66,
+        "probeHeldMs": 63.33,
         "stillHeldAtEnd": 0,
         "bytesToProbes": 1168668,
-        "probeSlotSeconds": 105.822,
-        "visitorSlotSeconds": 3.743,
-        "slotSeconds": 109.565,
+        "probeSlotSeconds": 106.39,
+        "visitorSlotSeconds": 3.762,
+        "slotSeconds": 110.152,
         "peakQueue": 0,
-        "queuedWaitSeconds": 0.001,
+        "queuedWaitSeconds": 0,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 63.03,
+        "slotSecondsPerThousandProbes": 63.37,
         "bytesPerProbe": 696,
-        "probesTheHostCanAnswerPerSecond": 158.7
+        "probesTheHostCanAnswerPerSecond": 157.8
       }
     },
     {
@@ -281,22 +294,22 @@
       "baseWorkMs": 56,
       "attack": {
         "sent": 1680,
-        "completed": 1673,
-        "failed": 7,
-        "wireBytes": 6098269030,
+        "completed": 1674,
+        "failed": 6,
+        "wireBytes": 6101914140,
         "statuses": {
-          "200": 1673
+          "200": 1674
         },
-        "achievedPerSecond": 111.5,
+        "achievedPerSecond": 111.6,
         "elapsedMs": 15001
       },
       "visitor": {
-        "n": 59,
-        "medianMs": 76.4,
-        "p95Ms": 104.1,
-        "maxMs": 106.7,
-        "asked": 59,
-        "served": 59,
+        "n": 58,
+        "medianMs": 84,
+        "p95Ms": 124.9,
+        "maxMs": 139.3,
+        "asked": 58,
+        "served": 58,
         "refused": 0,
         "failed": 0,
         "gaveUp": 0,
@@ -305,20 +318,22 @@
       },
       "server": {
         "probes": 1680,
-        "probesFinished": 1676,
-        "stillHeldAtEnd": 4,
-        "bytesToProbes": 6109204360,
-        "probeSlotSeconds": 104.222,
-        "visitorSlotSeconds": 3.746,
-        "slotSeconds": 107.968,
-        "peakQueue": 1,
-        "queuedWaitSeconds": 0.038,
+        "probesFinished": 1675,
+        "pageHeldMs": 64.12,
+        "probeHeldMs": 62.37,
+        "stillHeldAtEnd": 5,
+        "bytesToProbes": 6105559250,
+        "probeSlotSeconds": 107.43,
+        "visitorSlotSeconds": 3.839,
+        "slotSeconds": 111.269,
+        "peakQueue": 3,
+        "queuedWaitSeconds": 0.45,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 62.04,
-        "bytesPerProbe": 3636431,
-        "probesTheHostCanAnswerPerSecond": 161.2
+        "slotSecondsPerThousandProbes": 63.95,
+        "bytesPerProbe": 3634261,
+        "probesTheHostCanAnswerPerSecond": 156.4
       }
     },
     {
@@ -336,13 +351,13 @@
           "200": 1673
         },
         "achievedPerSecond": 111.4,
-        "elapsedMs": 15015
+        "elapsedMs": 15013
       },
       "visitor": {
         "n": 60,
         "medianMs": 63.5,
-        "p95Ms": 64.4,
-        "maxMs": 65.3,
+        "p95Ms": 64.3,
+        "maxMs": 64.6,
         "asked": 60,
         "served": 60,
         "refused": 0,
@@ -354,19 +369,21 @@
       "server": {
         "probes": 1680,
         "probesFinished": 1680,
+        "pageHeldMs": 62.38,
+        "probeHeldMs": 63.09,
         "stillHeldAtEnd": 0,
         "bytesToProbes": 334320,
-        "probeSlotSeconds": 105.87,
-        "visitorSlotSeconds": 3.741,
-        "slotSeconds": 109.611,
+        "probeSlotSeconds": 106.085,
+        "visitorSlotSeconds": 3.743,
+        "slotSeconds": 109.828,
         "peakQueue": 0,
-        "queuedWaitSeconds": 0.001,
+        "queuedWaitSeconds": 0,
         "tokensMinted": 1680
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 63.02,
+        "slotSecondsPerThousandProbes": 63.15,
         "bytesPerProbe": 199,
-        "probesTheHostCanAnswerPerSecond": 158.7
+        "probesTheHostCanAnswerPerSecond": 158.4
       }
     },
     {
@@ -378,7 +395,7 @@
       "attack": null,
       "visitor": {
         "n": 60,
-        "medianMs": 63.6,
+        "medianMs": 63.8,
         "p95Ms": 64.5,
         "maxMs": 64.7,
         "asked": 60,
@@ -392,11 +409,13 @@
       "server": {
         "probes": 0,
         "probesFinished": 0,
+        "pageHeldMs": 62.74,
+        "probeHeldMs": 0,
         "stillHeldAtEnd": 0,
         "bytesToProbes": 0,
         "probeSlotSeconds": 0,
-        "visitorSlotSeconds": 3.756,
-        "slotSeconds": 3.756,
+        "visitorSlotSeconds": 3.77,
+        "slotSeconds": 3.77,
         "peakQueue": 0,
         "queuedWaitSeconds": 0,
         "tokensMinted": 0
@@ -414,21 +433,21 @@
       "delayMs": 0,
       "baseWorkMs": 56,
       "attack": {
-        "sent": 1680,
-        "completed": 1673,
+        "sent": 1679,
+        "completed": 1672,
         "failed": 7,
-        "wireBytes": 6088047,
+        "wireBytes": 6061000,
         "statuses": {
-          "404": 1673
+          "404": 1672
         },
-        "achievedPerSecond": 111.5,
-        "elapsedMs": 15011
+        "achievedPerSecond": 111.4,
+        "elapsedMs": 15004
       },
       "visitor": {
         "n": 60,
-        "medianMs": 63.6,
+        "medianMs": 63.7,
         "p95Ms": 64.4,
-        "maxMs": 64.4,
+        "maxMs": 65,
         "asked": 60,
         "served": 60,
         "refused": 0,
@@ -438,21 +457,23 @@
         "gaveUpAfterMs": 10000
       },
       "server": {
-        "probes": 1680,
-        "probesFinished": 1680,
+        "probes": 1679,
+        "probesFinished": 1679,
+        "pageHeldMs": 62.72,
+        "probeHeldMs": 63.31,
         "stillHeldAtEnd": 0,
-        "bytesToProbes": 6113520,
-        "probeSlotSeconds": 106.072,
-        "visitorSlotSeconds": 3.754,
-        "slotSeconds": 109.825,
+        "bytesToProbes": 6086375,
+        "probeSlotSeconds": 106.319,
+        "visitorSlotSeconds": 3.764,
+        "slotSeconds": 110.083,
         "peakQueue": 0,
-        "queuedWaitSeconds": 0.001,
+        "queuedWaitSeconds": 0,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 63.14,
-        "bytesPerProbe": 3639,
-        "probesTheHostCanAnswerPerSecond": 633.5
+        "slotSecondsPerThousandProbes": 63.32,
+        "bytesPerProbe": 3625,
+        "probesTheHostCanAnswerPerSecond": 631.7
       }
     },
     {
@@ -470,35 +491,37 @@
           "404": 40
         },
         "achievedPerSecond": 2.7,
-        "elapsedMs": 15008
+        "elapsedMs": 15017
       },
       "visitor": {
-        "n": 42,
-        "medianMs": 4934.1,
-        "p95Ms": 9647.8,
-        "maxMs": 9898.9,
+        "n": 43,
+        "medianMs": 5142.6,
+        "p95Ms": 9724.2,
+        "maxMs": 9963.2,
         "asked": 60,
-        "served": 42,
+        "served": 43,
         "refused": 0,
         "failed": 0,
-        "gaveUp": 18,
-        "firstFailureAtMs": 10520,
+        "gaveUp": 17,
+        "firstFailureAtMs": 10521,
         "gaveUpAfterMs": 10000
       },
       "server": {
         "probes": 104,
         "probesFinished": 80,
+        "pageHeldMs": 63.33,
+        "probeHeldMs": 63.14,
         "stillHeldAtEnd": 24,
         "bytesToProbes": 720,
-        "probeSlotSeconds": 975.708,
-        "visitorSlotSeconds": 3.758,
-        "slotSeconds": 979.466,
-        "peakQueue": 70,
-        "queuedWaitSeconds": 980.349,
+        "probeSlotSeconds": 976.111,
+        "visitorSlotSeconds": 3.801,
+        "slotSeconds": 979.912,
+        "peakQueue": 71,
+        "queuedWaitSeconds": 978.08,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 9381.81,
+        "slotSecondsPerThousandProbes": 9385.68,
         "bytesPerProbe": 7,
         "probesTheHostCanAnswerPerSecond": 4.3
       }
@@ -510,21 +533,21 @@
       "delayMs": 0,
       "baseWorkMs": 56,
       "attack": {
-        "sent": 1679,
+        "sent": 1680,
         "completed": 1672,
-        "failed": 7,
+        "failed": 8,
         "wireBytes": 1164384,
         "statuses": {
           "200": 1672
         },
-        "achievedPerSecond": 111.5,
-        "elapsedMs": 15001
+        "achievedPerSecond": 111.4,
+        "elapsedMs": 15008
       },
       "visitor": {
         "n": 60,
-        "medianMs": 63.5,
-        "p95Ms": 64.3,
-        "maxMs": 64.8,
+        "medianMs": 63.9,
+        "p95Ms": 64.6,
+        "maxMs": 65.1,
         "asked": 60,
         "served": 60,
         "refused": 0,
@@ -534,21 +557,23 @@
         "gaveUpAfterMs": 10000
       },
       "server": {
-        "probes": 1679,
-        "probesFinished": 1679,
+        "probes": 1680,
+        "probesFinished": 1680,
+        "pageHeldMs": 62.77,
+        "probeHeldMs": 63.28,
         "stillHeldAtEnd": 0,
-        "bytesToProbes": 1168668,
-        "probeSlotSeconds": 105.938,
-        "visitorSlotSeconds": 3.745,
-        "slotSeconds": 109.683,
+        "bytesToProbes": 1169280,
+        "probeSlotSeconds": 106.376,
+        "visitorSlotSeconds": 3.76,
+        "slotSeconds": 110.136,
         "peakQueue": 0,
-        "queuedWaitSeconds": 0.001,
+        "queuedWaitSeconds": 0,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 63.1,
+        "slotSecondsPerThousandProbes": 63.32,
         "bytesPerProbe": 696,
-        "probesTheHostCanAnswerPerSecond": 634
+        "probesTheHostCanAnswerPerSecond": 631.7
       }
     },
     {
@@ -559,20 +584,20 @@
       "baseWorkMs": 56,
       "attack": {
         "sent": 1680,
-        "completed": 1672,
-        "failed": 8,
-        "wireBytes": 6094623920,
+        "completed": 1673,
+        "failed": 7,
+        "wireBytes": 6098269030,
         "statuses": {
-          "200": 1672
+          "200": 1673
         },
-        "achievedPerSecond": 111.4,
-        "elapsedMs": 15003
+        "achievedPerSecond": 111.5,
+        "elapsedMs": 15007
       },
       "visitor": {
         "n": 59,
-        "medianMs": 70.5,
-        "p95Ms": 84.4,
-        "maxMs": 116.4,
+        "medianMs": 70.8,
+        "p95Ms": 91.3,
+        "maxMs": 110.9,
         "asked": 59,
         "served": 59,
         "refused": 0,
@@ -583,20 +608,22 @@
       },
       "server": {
         "probes": 1680,
-        "probesFinished": 1675,
-        "stillHeldAtEnd": 5,
-        "bytesToProbes": 6105559250,
-        "probeSlotSeconds": 102.848,
-        "visitorSlotSeconds": 3.653,
-        "slotSeconds": 106.501,
+        "probesFinished": 1677,
+        "pageHeldMs": 60.23,
+        "probeHeldMs": 61.47,
+        "stillHeldAtEnd": 3,
+        "bytesToProbes": 6112849470,
+        "probeSlotSeconds": 104.099,
+        "visitorSlotSeconds": 3.626,
+        "slotSeconds": 107.725,
         "peakQueue": 0,
         "queuedWaitSeconds": 0.001,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 61.22,
-        "bytesPerProbe": 3634261,
-        "probesTheHostCanAnswerPerSecond": 653.4
+        "slotSecondsPerThousandProbes": 61.96,
+        "bytesPerProbe": 3638601,
+        "probesTheHostCanAnswerPerSecond": 645.5
       }
     },
     {
@@ -606,21 +633,21 @@
       "delayMs": 0,
       "baseWorkMs": 56,
       "attack": {
-        "sent": 1679,
-        "completed": 1672,
+        "sent": 1680,
+        "completed": 1673,
         "failed": 7,
-        "wireBytes": 332728,
+        "wireBytes": 332927,
         "statuses": {
-          "200": 1672
+          "200": 1673
         },
         "achievedPerSecond": 111.4,
-        "elapsedMs": 15005
+        "elapsedMs": 15016
       },
       "visitor": {
         "n": 60,
-        "medianMs": 63.5,
-        "p95Ms": 64.3,
-        "maxMs": 65,
+        "medianMs": 63.8,
+        "p95Ms": 64.7,
+        "maxMs": 65.1,
         "asked": 60,
         "served": 60,
         "refused": 0,
@@ -630,21 +657,23 @@
         "gaveUpAfterMs": 10000
       },
       "server": {
-        "probes": 1679,
-        "probesFinished": 1679,
+        "probes": 1680,
+        "probesFinished": 1680,
+        "pageHeldMs": 62.8,
+        "probeHeldMs": 63.27,
         "stillHeldAtEnd": 0,
-        "bytesToProbes": 334121,
-        "probeSlotSeconds": 105.832,
-        "visitorSlotSeconds": 3.74,
-        "slotSeconds": 109.572,
+        "bytesToProbes": 334320,
+        "probeSlotSeconds": 106.332,
+        "visitorSlotSeconds": 3.765,
+        "slotSeconds": 110.097,
         "peakQueue": 0,
-        "queuedWaitSeconds": 0.001,
-        "tokensMinted": 1679
+        "queuedWaitSeconds": 0,
+        "tokensMinted": 1680
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 63.03,
+        "slotSecondsPerThousandProbes": 63.29,
         "bytesPerProbe": 199,
-        "probesTheHostCanAnswerPerSecond": 634.6
+        "probesTheHostCanAnswerPerSecond": 632
       }
     },
     {
@@ -656,7 +685,7 @@
       "attack": null,
       "visitor": {
         "n": 60,
-        "medianMs": 63.6,
+        "medianMs": 63.9,
         "p95Ms": 64.6,
         "maxMs": 64.8,
         "asked": 60,
@@ -670,11 +699,13 @@
       "server": {
         "probes": 0,
         "probesFinished": 0,
+        "pageHeldMs": 62.88,
+        "probeHeldMs": 0,
         "stillHeldAtEnd": 0,
         "bytesToProbes": 0,
         "probeSlotSeconds": 0,
-        "visitorSlotSeconds": 3.758,
-        "slotSeconds": 3.758,
+        "visitorSlotSeconds": 3.779,
+        "slotSeconds": 3.779,
         "peakQueue": 0,
         "queuedWaitSeconds": 0,
         "tokensMinted": 0
@@ -695,18 +726,18 @@
         "sent": 1680,
         "completed": 1680,
         "failed": 0,
-        "wireBytes": 6113520,
+        "wireBytes": 6090000,
         "statuses": {
           "404": 1680
         },
         "achievedPerSecond": 111.9,
-        "elapsedMs": 15012
+        "elapsedMs": 15008
       },
       "visitor": {
         "n": 60,
-        "medianMs": 63.7,
-        "p95Ms": 64.6,
-        "maxMs": 65,
+        "medianMs": 63.9,
+        "p95Ms": 64.5,
+        "maxMs": 64.9,
         "asked": 60,
         "served": 60,
         "refused": 0,
@@ -718,19 +749,21 @@
       "server": {
         "probes": 1680,
         "probesFinished": 1680,
+        "pageHeldMs": 62.86,
+        "probeHeldMs": 0,
         "stillHeldAtEnd": 0,
-        "bytesToProbes": 6113520,
-        "probeSlotSeconds": 0.1,
-        "visitorSlotSeconds": 3.746,
-        "slotSeconds": 3.847,
+        "bytesToProbes": 6090000,
+        "probeSlotSeconds": 0.081,
+        "visitorSlotSeconds": 3.769,
+        "slotSeconds": 3.85,
         "peakQueue": 0,
         "queuedWaitSeconds": 0,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 0.06,
-        "bytesPerProbe": 3639,
-        "probesTheHostCanAnswerPerSecond": 168000
+        "slotSecondsPerThousandProbes": 0.05,
+        "bytesPerProbe": 3625,
+        "probesTheHostCanAnswerPerSecond": 207407.4
       }
     },
     {
@@ -748,35 +781,37 @@
           "404": 10
         },
         "achievedPerSecond": 0.7,
-        "elapsedMs": 15009
+        "elapsedMs": 15010
       },
       "visitor": {
         "n": 1,
-        "medianMs": 62.2,
-        "p95Ms": 62.2,
-        "maxMs": 62.2,
+        "medianMs": 64.3,
+        "p95Ms": 64.3,
+        "maxMs": 64.3,
         "asked": 60,
         "served": 1,
         "refused": 0,
         "failed": 0,
         "gaveUp": 59,
-        "firstFailureAtMs": 10258,
+        "firstFailureAtMs": 10259,
         "gaveUpAfterMs": 10000
       },
       "server": {
         "probes": 30,
         "probesFinished": 20,
+        "pageHeldMs": 63.82,
+        "probeHeldMs": 0,
         "stillHeldAtEnd": 10,
         "bytesToProbes": 180,
-        "probeSlotSeconds": 248.988,
-        "visitorSlotSeconds": 0.124,
-        "slotSeconds": 249.112,
+        "probeSlotSeconds": 248.943,
+        "visitorSlotSeconds": 0.127,
+        "slotSeconds": 249.07,
         "peakQueue": 113,
-        "queuedWaitSeconds": 381.622,
+        "queuedWaitSeconds": 381.395,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 8299.6,
+        "slotSecondsPerThousandProbes": 8298.1,
         "bytesPerProbe": 6,
         "probesTheHostCanAnswerPerSecond": 1.2
       }
@@ -796,13 +831,13 @@
           "200": 1680
         },
         "achievedPerSecond": 111.9,
-        "elapsedMs": 15007
+        "elapsedMs": 15011
       },
       "visitor": {
         "n": 60,
         "medianMs": 63.7,
-        "p95Ms": 64.7,
-        "maxMs": 64.9,
+        "p95Ms": 64.5,
+        "maxMs": 65,
         "asked": 60,
         "served": 60,
         "refused": 0,
@@ -814,19 +849,21 @@
       "server": {
         "probes": 1680,
         "probesFinished": 1680,
+        "pageHeldMs": 62.64,
+        "probeHeldMs": 0,
         "stillHeldAtEnd": 0,
         "bytesToProbes": 1169280,
-        "probeSlotSeconds": 0.135,
-        "visitorSlotSeconds": 3.748,
-        "slotSeconds": 3.883,
+        "probeSlotSeconds": 0.104,
+        "visitorSlotSeconds": 3.758,
+        "slotSeconds": 3.862,
         "peakQueue": 0,
         "queuedWaitSeconds": 0,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 0.08,
+        "slotSecondsPerThousandProbes": 0.06,
         "bytesPerProbe": 696,
-        "probesTheHostCanAnswerPerSecond": 124444.4
+        "probesTheHostCanAnswerPerSecond": 161538.5
       }
     },
     {
@@ -836,21 +873,21 @@
       "delayMs": 0,
       "baseWorkMs": 0,
       "attack": {
-        "sent": 1680,
-        "completed": 1680,
+        "sent": 1679,
+        "completed": 1679,
         "failed": 0,
-        "wireBytes": 6123784800,
+        "wireBytes": 6120139690,
         "statuses": {
-          "200": 1680
+          "200": 1679
         },
-        "achievedPerSecond": 112,
-        "elapsedMs": 15002
+        "achievedPerSecond": 111.9,
+        "elapsedMs": 15006
       },
       "visitor": {
         "n": 60,
-        "medianMs": 64.3,
-        "p95Ms": 69.2,
-        "maxMs": 72.1,
+        "medianMs": 64.4,
+        "p95Ms": 69,
+        "maxMs": 81.1,
         "asked": 60,
         "served": 60,
         "refused": 0,
@@ -860,21 +897,23 @@
         "gaveUpAfterMs": 10000
       },
       "server": {
-        "probes": 1680,
-        "probesFinished": 1680,
+        "probes": 1679,
+        "probesFinished": 1679,
+        "pageHeldMs": 59.99,
+        "probeHeldMs": 0,
         "stillHeldAtEnd": 0,
-        "bytesToProbes": 6123784800,
-        "probeSlotSeconds": 0.787,
-        "visitorSlotSeconds": 3.568,
-        "slotSeconds": 4.355,
+        "bytesToProbes": 6120139690,
+        "probeSlotSeconds": 0.661,
+        "visitorSlotSeconds": 3.626,
+        "slotSeconds": 4.287,
         "peakQueue": 0,
         "queuedWaitSeconds": 0,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 0.47,
+        "slotSecondsPerThousandProbes": 0.39,
         "bytesPerProbe": 3645110,
-        "probesTheHostCanAnswerPerSecond": 21346.9
+        "probesTheHostCanAnswerPerSecond": 25400.9
       }
     },
     {
@@ -892,15 +931,15 @@
           "200": 1680
         },
         "achievedPerSecond": 111.9,
-        "elapsedMs": 15008
+        "elapsedMs": 15013
       },
       "visitor": {
-        "n": 60,
-        "medianMs": 63.8,
-        "p95Ms": 64.7,
-        "maxMs": 64.9,
-        "asked": 60,
-        "served": 60,
+        "n": 59,
+        "medianMs": 63.2,
+        "p95Ms": 64.3,
+        "maxMs": 64.7,
+        "asked": 59,
+        "served": 59,
         "refused": 0,
         "failed": 0,
         "gaveUp": 0,
@@ -910,19 +949,21 @@
       "server": {
         "probes": 1680,
         "probesFinished": 1680,
+        "pageHeldMs": 62.21,
+        "probeHeldMs": 0,
         "stillHeldAtEnd": 0,
         "bytesToProbes": 334320,
-        "probeSlotSeconds": 0.133,
-        "visitorSlotSeconds": 3.745,
-        "slotSeconds": 3.878,
+        "probeSlotSeconds": 0.087,
+        "visitorSlotSeconds": 3.661,
+        "slotSeconds": 3.749,
         "peakQueue": 0,
         "queuedWaitSeconds": 0,
         "tokensMinted": 1680
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 0.08,
+        "slotSecondsPerThousandProbes": 0.05,
         "bytesPerProbe": 199,
-        "probesTheHostCanAnswerPerSecond": 126315.8
+        "probesTheHostCanAnswerPerSecond": 193103.4
       }
     },
     {
@@ -933,12 +974,12 @@
       "baseWorkMs": 0,
       "attack": null,
       "visitor": {
-        "n": 60,
-        "medianMs": 63.5,
-        "p95Ms": 64.6,
-        "maxMs": 65.5,
-        "asked": 60,
-        "served": 60,
+        "n": 59,
+        "medianMs": 62.9,
+        "p95Ms": 65.2,
+        "maxMs": 65.4,
+        "asked": 59,
+        "served": 59,
         "refused": 0,
         "failed": 0,
         "gaveUp": 0,
@@ -948,11 +989,13 @@
       "server": {
         "probes": 0,
         "probesFinished": 0,
+        "pageHeldMs": 62.04,
+        "probeHeldMs": 0,
         "stillHeldAtEnd": 0,
         "bytesToProbes": 0,
         "probeSlotSeconds": 0,
-        "visitorSlotSeconds": 3.758,
-        "slotSeconds": 3.758,
+        "visitorSlotSeconds": 3.676,
+        "slotSeconds": 3.676,
         "peakQueue": 0,
         "queuedWaitSeconds": 0,
         "tokensMinted": 0
@@ -973,18 +1016,18 @@
         "sent": 1679,
         "completed": 1679,
         "failed": 0,
-        "wireBytes": 6109881,
+        "wireBytes": 6086375,
         "statuses": {
           "404": 1679
         },
         "achievedPerSecond": 111.9,
-        "elapsedMs": 15003
+        "elapsedMs": 15006
       },
       "visitor": {
         "n": 60,
-        "medianMs": 63.8,
-        "p95Ms": 64.8,
-        "maxMs": 67.1,
+        "medianMs": 63.4,
+        "p95Ms": 64.4,
+        "maxMs": 65.2,
         "asked": 60,
         "served": 60,
         "refused": 0,
@@ -996,19 +1039,21 @@
       "server": {
         "probes": 1679,
         "probesFinished": 1679,
+        "pageHeldMs": 62.56,
+        "probeHeldMs": 0,
         "stillHeldAtEnd": 0,
-        "bytesToProbes": 6109881,
-        "probeSlotSeconds": 0.093,
-        "visitorSlotSeconds": 3.751,
-        "slotSeconds": 3.844,
+        "bytesToProbes": 6086375,
+        "probeSlotSeconds": 0.066,
+        "visitorSlotSeconds": 3.748,
+        "slotSeconds": 3.815,
         "peakQueue": 0,
         "queuedWaitSeconds": 0,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 0.06,
-        "bytesPerProbe": 3639,
-        "probesTheHostCanAnswerPerSecond": 722150.5
+        "slotSecondsPerThousandProbes": 0.04,
+        "bytesPerProbe": 3625,
+        "probesTheHostCanAnswerPerSecond": 1017575.8
       }
     },
     {
@@ -1026,35 +1071,37 @@
           "404": 40
         },
         "achievedPerSecond": 2.7,
-        "elapsedMs": 15017
+        "elapsedMs": 15008
       },
       "visitor": {
-        "n": 43,
-        "medianMs": 5073.2,
-        "p95Ms": 9598.6,
-        "maxMs": 9851.4,
+        "n": 42,
+        "medianMs": 5080.5,
+        "p95Ms": 9579.1,
+        "maxMs": 9833.3,
         "asked": 60,
-        "served": 43,
+        "served": 42,
         "refused": 0,
         "failed": 0,
-        "gaveUp": 17,
-        "firstFailureAtMs": 10519,
+        "gaveUp": 18,
+        "firstFailureAtMs": 10520,
         "gaveUpAfterMs": 10000
       },
       "server": {
         "probes": 104,
-        "probesFinished": 79,
-        "stillHeldAtEnd": 25,
-        "bytesToProbes": 711,
-        "probeSlotSeconds": 970.66,
-        "visitorSlotSeconds": 3.795,
-        "slotSeconds": 974.455,
+        "probesFinished": 80,
+        "pageHeldMs": 63.12,
+        "probeHeldMs": 0,
+        "stillHeldAtEnd": 24,
+        "bytesToProbes": 720,
+        "probeSlotSeconds": 970.778,
+        "visitorSlotSeconds": 3.788,
+        "slotSeconds": 974.566,
         "peakQueue": 70,
-        "queuedWaitSeconds": 970.825,
+        "queuedWaitSeconds": 982.599,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 9333.27,
+        "slotSecondsPerThousandProbes": 9334.4,
         "bytesPerProbe": 7,
         "probesTheHostCanAnswerPerSecond": 4.3
       }
@@ -1066,23 +1113,23 @@
       "delayMs": 0,
       "baseWorkMs": 0,
       "attack": {
-        "sent": 1679,
-        "completed": 1679,
+        "sent": 1680,
+        "completed": 1680,
         "failed": 0,
-        "wireBytes": 1168668,
+        "wireBytes": 1169280,
         "statuses": {
-          "200": 1679
+          "200": 1680
         },
         "achievedPerSecond": 111.9,
-        "elapsedMs": 15002
+        "elapsedMs": 15013
       },
       "visitor": {
-        "n": 60,
-        "medianMs": 63.7,
-        "p95Ms": 64.6,
-        "maxMs": 65.2,
-        "asked": 60,
-        "served": 60,
+        "n": 59,
+        "medianMs": 62.8,
+        "p95Ms": 63.9,
+        "maxMs": 64.5,
+        "asked": 59,
+        "served": 59,
         "refused": 0,
         "failed": 0,
         "gaveUp": 0,
@@ -1090,13 +1137,15 @@
         "gaveUpAfterMs": 10000
       },
       "server": {
-        "probes": 1679,
-        "probesFinished": 1679,
+        "probes": 1680,
+        "probesFinished": 1680,
+        "pageHeldMs": 61.47,
+        "probeHeldMs": 0,
         "stillHeldAtEnd": 0,
-        "bytesToProbes": 1168668,
-        "probeSlotSeconds": 0.119,
-        "visitorSlotSeconds": 3.756,
-        "slotSeconds": 3.875,
+        "bytesToProbes": 1169280,
+        "probeSlotSeconds": 0.125,
+        "visitorSlotSeconds": 3.633,
+        "slotSeconds": 3.758,
         "peakQueue": 0,
         "queuedWaitSeconds": 0,
         "tokensMinted": 0
@@ -1104,7 +1153,7 @@
       "derived": {
         "slotSecondsPerThousandProbes": 0.07,
         "bytesPerProbe": 696,
-        "probesTheHostCanAnswerPerSecond": 564369.7
+        "probesTheHostCanAnswerPerSecond": 537600
       }
     },
     {
@@ -1114,69 +1163,21 @@
       "delayMs": 0,
       "baseWorkMs": 0,
       "attack": {
-        "sent": 1679,
-        "completed": 1679,
-        "failed": 0,
-        "wireBytes": 6120139690,
-        "statuses": {
-          "200": 1679
-        },
-        "achievedPerSecond": 111.9,
-        "elapsedMs": 15005
-      },
-      "visitor": {
-        "n": 60,
-        "medianMs": 64.2,
-        "p95Ms": 70.8,
-        "maxMs": 77.4,
-        "asked": 60,
-        "served": 60,
-        "refused": 0,
-        "failed": 0,
-        "gaveUp": 0,
-        "firstFailureAtMs": null,
-        "gaveUpAfterMs": 10000
-      },
-      "server": {
-        "probes": 1679,
-        "probesFinished": 1679,
-        "stillHeldAtEnd": 0,
-        "bytesToProbes": 6120139690,
-        "probeSlotSeconds": 0.732,
-        "visitorSlotSeconds": 3.614,
-        "slotSeconds": 4.346,
-        "peakQueue": 0,
-        "queuedWaitSeconds": 0,
-        "tokensMinted": 0
-      },
-      "derived": {
-        "slotSecondsPerThousandProbes": 0.44,
-        "bytesPerProbe": 3645110,
-        "probesTheHostCanAnswerPerSecond": 91748.6
-      }
-    },
-    {
-      "defence": "token",
-      "title": "a file of fake keys",
-      "poolSize": 40,
-      "delayMs": 0,
-      "baseWorkMs": 0,
-      "attack": {
         "sent": 1680,
         "completed": 1680,
         "failed": 0,
-        "wireBytes": 334320,
+        "wireBytes": 6123784800,
         "statuses": {
           "200": 1680
         },
-        "achievedPerSecond": 111.9,
-        "elapsedMs": 15014
+        "achievedPerSecond": 112,
+        "elapsedMs": 15004
       },
       "visitor": {
         "n": 60,
-        "medianMs": 63.7,
-        "p95Ms": 64.3,
-        "maxMs": 65.3,
+        "medianMs": 64.8,
+        "p95Ms": 74.9,
+        "maxMs": 83.3,
         "asked": 60,
         "served": 60,
         "refused": 0,
@@ -1188,19 +1189,71 @@
       "server": {
         "probes": 1680,
         "probesFinished": 1680,
+        "pageHeldMs": 59.27,
+        "probeHeldMs": 0,
         "stillHeldAtEnd": 0,
-        "bytesToProbes": 334320,
-        "probeSlotSeconds": 0.117,
-        "visitorSlotSeconds": 3.743,
-        "slotSeconds": 3.86,
+        "bytesToProbes": 6123784800,
+        "probeSlotSeconds": 0.87,
+        "visitorSlotSeconds": 3.622,
+        "slotSeconds": 4.492,
         "peakQueue": 0,
         "queuedWaitSeconds": 0,
-        "tokensMinted": 1680
+        "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 0.07,
+        "slotSecondsPerThousandProbes": 0.52,
+        "bytesPerProbe": 3645110,
+        "probesTheHostCanAnswerPerSecond": 77241.4
+      }
+    },
+    {
+      "defence": "token",
+      "title": "a file of fake keys",
+      "poolSize": 40,
+      "delayMs": 0,
+      "baseWorkMs": 0,
+      "attack": {
+        "sent": 1679,
+        "completed": 1679,
+        "failed": 0,
+        "wireBytes": 334121,
+        "statuses": {
+          "200": 1679
+        },
+        "achievedPerSecond": 111.9,
+        "elapsedMs": 15002
+      },
+      "visitor": {
+        "n": 59,
+        "medianMs": 63,
+        "p95Ms": 64.5,
+        "maxMs": 64.9,
+        "asked": 59,
+        "served": 59,
+        "refused": 0,
+        "failed": 0,
+        "gaveUp": 0,
+        "firstFailureAtMs": null,
+        "gaveUpAfterMs": 10000
+      },
+      "server": {
+        "probes": 1679,
+        "probesFinished": 1679,
+        "pageHeldMs": 61.62,
+        "probeHeldMs": 0,
+        "stillHeldAtEnd": 0,
+        "bytesToProbes": 334121,
+        "probeSlotSeconds": 0.13,
+        "visitorSlotSeconds": 3.642,
+        "slotSeconds": 3.773,
+        "peakQueue": 0,
+        "queuedWaitSeconds": 0,
+        "tokensMinted": 1679
+      },
+      "derived": {
+        "slotSecondsPerThousandProbes": 0.08,
         "bytesPerProbe": 199,
-        "probesTheHostCanAnswerPerSecond": 574359
+        "probesTheHostCanAnswerPerSecond": 516615.4
       }
     }
   ],
@@ -1212,23 +1265,23 @@
       "delayMs": 250,
       "baseWorkMs": 56,
       "attack": {
-        "sent": 520,
-        "completed": 456,
+        "sent": 518,
+        "completed": 454,
         "failed": 64,
-        "wireBytes": 4104,
+        "wireBytes": 4086,
         "statuses": {
-          "404": 456
+          "404": 454
         },
-        "achievedPerSecond": 30.4,
+        "achievedPerSecond": 30.3,
         "elapsedMs": 15003
       },
       "visitor": {
-        "n": 60,
-        "medianMs": 1833,
-        "p95Ms": 1917.3,
-        "maxMs": 1920.5,
-        "asked": 60,
-        "served": 60,
+        "n": 59,
+        "medianMs": 1827.4,
+        "p95Ms": 1917.6,
+        "maxMs": 1946.6,
+        "asked": 59,
+        "served": 59,
         "refused": 0,
         "failed": 0,
         "gaveUp": 0,
@@ -1236,19 +1289,21 @@
         "gaveUpAfterMs": 10000
       },
       "server": {
-        "probes": 520,
-        "probesFinished": 512,
-        "stillHeldAtEnd": 8,
-        "bytesToProbes": 4608,
-        "probeSlotSeconds": 163.797,
-        "visitorSlotSeconds": 3.797,
-        "slotSeconds": 167.594,
+        "probes": 515,
+        "probesFinished": 505,
+        "pageHeldMs": 62.65,
+        "probeHeldMs": 62.7,
+        "stillHeldAtEnd": 10,
+        "bytesToProbes": 4545,
+        "probeSlotSeconds": 162.567,
+        "visitorSlotSeconds": 3.698,
+        "slotSeconds": 166.266,
         "peakQueue": 62,
-        "queuedWaitSeconds": 934.156,
+        "queuedWaitSeconds": 928.414,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 314.99,
+        "slotSecondsPerThousandProbes": 315.66,
         "bytesPerProbe": 9,
         "probesTheHostCanAnswerPerSecond": 31.7
       }
@@ -1268,13 +1323,13 @@
           "404": 130
         },
         "achievedPerSecond": 8.7,
-        "elapsedMs": 15008
+        "elapsedMs": 15015
       },
       "visitor": {
         "n": 60,
-        "medianMs": 6109.3,
-        "p95Ms": 6567.6,
-        "maxMs": 6627.7,
+        "medianMs": 6100.9,
+        "p95Ms": 6545,
+        "maxMs": 6617.6,
         "asked": 60,
         "served": 60,
         "refused": 0,
@@ -1285,18 +1340,20 @@
       },
       "server": {
         "probes": 194,
-        "probesFinished": 189,
-        "stillHeldAtEnd": 5,
-        "bytesToProbes": 1701,
-        "probeSlotSeconds": 206.29,
-        "visitorSlotSeconds": 3.8,
-        "slotSeconds": 210.09,
+        "probesFinished": 190,
+        "pageHeldMs": 63.45,
+        "probeHeldMs": 63.17,
+        "stillHeldAtEnd": 4,
+        "bytesToProbes": 1710,
+        "probeSlotSeconds": 206.079,
+        "visitorSlotSeconds": 3.81,
+        "slotSeconds": 209.889,
         "peakQueue": 80,
-        "queuedWaitSeconds": 1291.351,
+        "queuedWaitSeconds": 1291.42,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 1063.35,
+        "slotSecondsPerThousandProbes": 1062.26,
         "bytesPerProbe": 9,
         "probesTheHostCanAnswerPerSecond": 9.4
       }
@@ -1316,36 +1373,38 @@
           "404": 40
         },
         "achievedPerSecond": 2.7,
-        "elapsedMs": 15016
+        "elapsedMs": 15005
       },
       "visitor": {
         "n": 2,
-        "medianMs": 61.9,
-        "p95Ms": 6050.6,
-        "maxMs": 6050.6,
-        "asked": 60,
+        "medianMs": 62.9,
+        "p95Ms": 6054,
+        "maxMs": 6054,
+        "asked": 59,
         "served": 2,
         "refused": 0,
         "failed": 0,
-        "gaveUp": 58,
-        "firstFailureAtMs": 10521,
+        "gaveUp": 57,
+        "firstFailureAtMs": 10516,
         "gaveUpAfterMs": 10000
       },
       "server": {
         "probes": 84,
-        "probesFinished": 80,
+        "probesFinished": 76,
+        "pageHeldMs": 62.83,
+        "probeHeldMs": 62.54,
         "stillHeldAtEnd": 10,
-        "bytesToProbes": 720,
-        "probeSlotSeconds": 247.174,
-        "visitorSlotSeconds": 1.931,
-        "slotSeconds": 249.105,
-        "peakQueue": 112,
-        "queuedWaitSeconds": 1403.041,
+        "bytesToProbes": 684,
+        "probeSlotSeconds": 246.71,
+        "visitorSlotSeconds": 1.599,
+        "slotSeconds": 248.309,
+        "peakQueue": 111,
+        "queuedWaitSeconds": 1280.433,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 2942.55,
-        "bytesPerProbe": 9,
+        "slotSecondsPerThousandProbes": 2937.02,
+        "bytesPerProbe": 8,
         "probesTheHostCanAnswerPerSecond": 3.4
       }
     },
@@ -1364,35 +1423,37 @@
           "404": 10
         },
         "achievedPerSecond": 0.7,
-        "elapsedMs": 15004
+        "elapsedMs": 15009
       },
       "visitor": {
         "n": 1,
-        "medianMs": 63.4,
-        "p95Ms": 63.4,
-        "maxMs": 63.4,
+        "medianMs": 60.5,
+        "p95Ms": 60.5,
+        "maxMs": 60.5,
         "asked": 60,
         "served": 1,
         "refused": 0,
         "failed": 0,
         "gaveUp": 59,
-        "firstFailureAtMs": 10267,
+        "firstFailureAtMs": 10273,
         "gaveUpAfterMs": 10000
       },
       "server": {
         "probes": 30,
         "probesFinished": 20,
+        "pageHeldMs": 58.58,
+        "probeHeldMs": 62.43,
         "stillHeldAtEnd": 10,
         "bytesToProbes": 180,
-        "probeSlotSeconds": 249.208,
-        "visitorSlotSeconds": 0.125,
-        "slotSeconds": 249.332,
+        "probeSlotSeconds": 248.662,
+        "visitorSlotSeconds": 0.059,
+        "slotSeconds": 248.72,
         "peakQueue": 113,
-        "queuedWaitSeconds": 383.48,
+        "queuedWaitSeconds": 359.241,
         "tokensMinted": 0
       },
       "derived": {
-        "slotSecondsPerThousandProbes": 8306.93,
+        "slotSecondsPerThousandProbes": 8288.73,
         "bytesPerProbe": 6,
         "probesTheHostCanAnswerPerSecond": 1.2
       }

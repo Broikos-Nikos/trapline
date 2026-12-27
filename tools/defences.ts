@@ -61,15 +61,15 @@ export const REEL_DELAY_MS = 12_000
  * everything that is not a real file to the same front controller as the page,
  * so a probe runs the framework. TRL-A2.
  *
- * Measured live on 27 December, eleven HEAD requests each, server time taken as
- * time to first byte minus the pre transfer time minus one round trip, so the
- * TLS handshake and the network are out of it:
+ * Measured by `tools/measure-site.ts` into `data/site-timings.json`, eleven HEAD
+ * requests each, server time taken as time to first byte minus the TLS handshake
+ * minus one round trip, so the network is out of it:
  *
- *   the front page        55.1 ms
- *   a path that has never existed   50.5 ms
+ *   the front page                  57.2 ms
+ *   a path that has never existed   55.6 ms
  *
- * A missing path costs 92 percent of what the page costs. And the body is not
- * nine bytes either: across the 5,251 probes in the trace the host sent 3,700
+ * A missing path costs 97 percent of what the page costs. And the body is not
+ * nine bytes either: across the 5,197 probes in the trace the host sent 3,625
  * bytes a probe on average, which is a framework's 404 page.
  *
  * Both are parameters rather than constants, because a trap written into the web
@@ -97,7 +97,7 @@ export const FRONT_CONTROLLER_MS = 56
  * sent rather than a number somebody liked. Nine bytes, which the first version
  * used, is one PHP file answering one endpoint.
  */
-export const FRONT_CONTROLLER_BYTES = 3639
+export const FRONT_CONTROLLER_BYTES = 3625
 
 /**
  * One megabyte on the wire, a gigabyte once unpacked, which is the ratio the

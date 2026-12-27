@@ -7,11 +7,11 @@ repository was built and before anything was published. It produced a findings f
 each one; the fixes were separate work afterwards, and two of them changed what the project says rather than
 how it says it.
 
-**9 findings, 9 closed, 0 open**, from one pass, as of 2026-12-27.
+**15 findings, 15 closed, 0 open**, from two passes, as of 2026-12-27.
 
-## `TRL`, the first audit pass
+## `TRL`, the audit passes
 
-9 findings, 9 closed.
+15 findings, 15 closed.
 
 | id | severity | status | finding |
 |---|---|---|---|
@@ -24,6 +24,12 @@ how it says it.
 | `TRL-A7` | low | fixed, tick 276 | The client survey asserted decompression rather than measuring it: `curl --compressed` recorded the compressed size, which curl reports either way, beside a column that read the flag back as the answer. The body is written to a file and the file is weighed now, and every row is compared against the wire size taken by the client that decodes nothing. |
 | `TRL-A8` | low | fixed, tick 276 | The headline said neither model nor pool size, and `check:model` was satisfied by the word appearing anywhere in the file, which in practice meant in the limits section at the bottom. A reader who sees two figures and leaves has been told a measurement. Both documents now carry the word and a pool size above their first two figures, and the gate reads that region rather than the whole file. |
 | `TRL-A9` | low | fixed, tick 276 | The trace replayed the old site's own upload files as attacks. This site ran WordPress before it was rewritten, so 41 requests under `wp-content/uploads` for media files were requests for things that existed. They are excluded and counted separately, while a settings backup or a PHP file under the same directory is still a probe. It is also the safety argument's own risk arriving in the real log: a trap on anything not on a whitelist fires on a site's own history. |
+| `TRL-A10` | medium | fixed, tick 276 | Every hold in the recording was the timer tick rather than the figure it asked for. Windows ticks its timer every 15.6 ms, so a sleep lands on the next tick: asking for 57 ms holds a worker for 64.57 ms and asking for 1 ms holds it for 15.7, measured on this machine. The achievable holds are the ticks themselves, so the model cannot hold anything for the figure it is modelling, and the first version of the page printed the request as though it were the hold. Every run records what it really held now, the control run reports 63.25 ms, the page quotes that rather than the 57 it asked for, and `check:model` refuses a recording whose hold is shorter than its request or whose control median sits more than 15 ms above the hold. The tick is recorded with the runs, because any program on the machine can change it for everybody. |
+| `TRL-A11` | low | fixed, tick 276 | The megabytes the bomb sent discounted the unfinished probes twice: bytes per probe is the server's byte counter over probes taken, so multiplying it back out by probes finished removes them a second time. The figure is the counter itself now. |
+| `TRL-B1` | medium | fixed, tick 276 | AI crawlers trapped on real paths passed the safety gate, which asked only as curl, Googlebot and bingbot. A server trapping GPTBot, ClaudeBot, Bytespider or CCBot passed it, including GPTBot asking for `robots.txt`, which is the first request a crawler is told to make. Seven agents are asked now, six declared crawlers and one string nobody has a rule for, because a whitelist of agents is the same defect as a blacklist of them. |
+| `TRL-B2` | medium | fixed, tick 276 | A hundred millisecond hold on every real page passed a gate that promised to refuse one at any length. The ceiling was the plain 404 server's own timing plus slack, and both servers run the same code: a hold added to the page handler slows the reference too and the comparison cancels. Measured with 100 ms added to every real answer: zero failures. The ceiling is built from the clock now, one measured page hold plus 30 ms, and a 40 ms tarpit fails. |
+| `TRL-B3` | medium | fixed, tick 276 | Only GET was ever asked, so a trap on HEAD was invisible, including HEAD on the front page. Both methods are asked now against every path and every agent, 280 real requests a run. |
+| `TRL-B4` | low | fixed, tick 276 | A list of strings tested with `path.includes` passed both halves of the whitelist rule: the source rule refused a regular expression tested against the path, so a list of strings with the whitelist line commented out got through, and the behaviour half missed it as well. Any test of the path against anything is refused now, regex, includes, match, startsWith, some or find. The rule has to be the two names. |
 
 ## One note on the two highs
 
