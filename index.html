@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>trapline: what a bot trap costs the person who sets it</title>
+    <meta name="description" content="Five answers to a request for a file that never existed, measured against a real attack trace: what each one costs the attacker, and what it costs the site." />
+    <meta name="theme-color" content="#080604" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://broikos-nikos.github.io/trapline/" />
+    <meta property="og:title" content="trapline: what a bot trap costs the person who sets it" />
+    <meta property="og:description" content="A twelve second delay held the attacker to 0.7 requests a second. It also sent 58 of 59 visitors away." />
+    <meta property="og:image" content="https://broikos-nikos.github.io/trapline/card.png" />
+    <meta property="og:image:alt" content="Two figures side by side: 59 of 59 visitors served with a plain 404, 1 of 59 with a twelve second delay." />
+    <meta name="twitter:image" content="https://broikos-nikos.github.io/trapline/card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23080604'/%3E%3Cpath d='M3 11h10M8 11V4' stroke='%23ff6a00' stroke-width='2'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/src/main.ts"></script>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <p class="kicker">trapline</p>
+      <h1>The trap works. The site is what it breaks.</h1>
+      <p class="standfirst">
+        Five answers to a request for a file that never existed, each one put under the fastest burst a real
+        access log holds, 112 requests in one second, while somebody tries to read the page. The attacker's
+        cost is the part that gets published. This measures the other one.
+      </p>
+    </header>
+
+    <main>
+      <section class="pair" aria-label="The headline comparison">
+        <div class="card fine">
+          <p class="label">Answer and forget, 404</p>
+          <span class="figure">59 of 59</span>
+          <p>visitors served, at a median of 190.4 ms, while the same burst was answered 1,680 times for 11.36 seconds of worker time.</p>
+        </div>
+        <div class="card cost">
+          <p class="label">Hold the connection, 12 s</p>
+          <span class="figure">1 of 59</span>
+          <p>visitors served. 58 waited ten seconds and left. The attacker was held to 0.7 requests a second, and so was everybody else.</p>
+        </div>
+      </section>
+
+      <section id="what">
+        <h2>What this is</h2>
+        <p>
+          A video going round says to stop answering scanners with a 404 and start punishing them: make the
+          request for a password file wait twelve seconds, hand back a file of fake keys, answer a request for
+          a code folder with a directory that never ends, and answer a request for a backup with one megabyte
+          that unpacks into a gigabyte. The argument for it is entirely about the attacker, and the techniques
+          are old and real.
+        </p>
+        <p>
+          The question nobody in that genre answers is what the defence costs the server, which on shared
+          hosting is a pool of a fixed number of worker processes. A request that is waiting is a worker that
+          is doing nothing else. So this repository implements the five answers behind
+          <strong>a model of a worker pool</strong>, replays a real attack trace at them, and counts both
+          sides: what the attacker achieves, and what the host spends.
+        </p>
+        <p class="note">
+          Nothing here is deployed to a live site. The rule separating a page from a trap is a whitelist two
+          paths wide, which is safe in a harness and would put every page nobody listed into a tarpit on a real
+          site.
+        </p>
+      </section>
+
+      <section id="runs">
+        <h2>What each answer costs</h2>
+        <p>
+          Every row is fifteen seconds of the same trace at 112 requests a second, with a visitor asking for the
+          page every 250 ms and giving up after ten seconds. Two pool sizes: ten workers and forty.
+        </p>
+        <div class="scroll">
+          <table>
+            <caption>Recorded runs, one row each</caption>
+            <thead>
+              <tr>
+                <th scope="col">defence and pool</th>
+                <th scope="col">visitors served</th>
+                <th scope="col">gave up</th>
+                <th scope="col">median ms, of those served</th>
+                <th scope="col">probes finished</th>
+                <th scope="col">worker seconds per 1,000 probes</th>
+                <th scope="col">bytes per probe</th>
+              </tr>
+            </thead>
+            <tbody>
+        <tr><td>no attack 10</td><td>59 of 59</td><td>0</td><td>190.4</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>notfound 10</td><td>59 of 59</td><td>0</td><td>190.4</td><td>1,680</td><td>6.8</td><td>9</td></tr>
+        <tr><td>delay 10</td><td>1 of 59</td><td>58</td><td>198.3</td><td>20</td><td>8273.5</td><td>6</td></tr>
+        <tr><td>maze 10</td><td>59 of 59</td><td>0</td><td>187.9</td><td>1,679</td><td>6.7</td><td>700</td></tr>
+        <tr><td>bomb 10</td><td>60 of 60</td><td>0</td><td>193.4</td><td>1,680</td><td>7.2</td><td>3,645,110</td></tr>
+        <tr><td>token 10</td><td>59 of 59</td><td>0</td><td>189.5</td><td>1,680</td><td>6.8</td><td>199</td></tr>
+        <tr><td>no attack 40</td><td>60 of 60</td><td>0</td><td>189.3</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>notfound 40</td><td>60 of 60</td><td>0</td><td>189.1</td><td>1,680</td><td>6.8</td><td>9</td></tr>
+        <tr><td>delay 40</td><td>41 of 60</td><td>19</td><td>5122.8</td><td>79</td><td>9519.4</td><td>7</td></tr>
+        <tr><td>maze 40</td><td>60 of 60</td><td>0</td><td>189.7</td><td>1,680</td><td>6.9</td><td>700</td></tr>
+        <tr><td>bomb 40</td><td>60 of 60</td><td>0</td><td>190.8</td><td>1,680</td><td>7.2</td><td>3,645,110</td></tr>
+        <tr><td>token 40</td><td>60 of 60</td><td>0</td><td>189.3</td><td>1,679</td><td>6.9</td><td>199</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          The median is taken over the visitors who were served, so on the two delay rows at pool ten it is one
+          or two requests that arrived before the pool filled, not a typical wait. The number that says what
+          happened to everybody else is the column beside it.
+        </p>
+        <p>
+          The delay holds the attacker: 111.9 requests a second against a 404 becomes 0.7 against a twelve
+          second hold. It costs 8,273.5 worker seconds per thousand probes against 6.8, which is 1,217 times as
+          much, and it finished 20 probes in the fifteen seconds rather than 1,680. Widening the pool to forty
+          workers moves the visitor from 1 of 59 to 41 of 60 and the median from 190 ms to 5,122.8 ms. It does
+          not fix it: four times the hosting buys a page that takes 27.1 times as long as the
+          same page with nobody attacking it.
+        </p>
+        <p>
+          The other three are cheap in worker time and differ only in bytes. The maze costs 700 bytes a probe
+          and the fake keys 199, both at the same worker cost as a plain 404, and under both of them every
+          visitor was served at the usual 190 ms. The bomb costs 3,645,110 bytes a probe, which is 405,012
+          times a 404, and that is bandwidth leaving the defender's host.
+        </p>
+      </section>
+
+      <section id="howlong">
+        <h2>How long may a probe be held</h2>
+        <p>
+          Twelve seconds is one setting, not the finding. The same defence at four holds on the ten worker
+          pool, under the same burst:
+        </p>
+        <div class="scroll">
+          <table>
+            <caption>The delay, swept, on ten workers</caption>
+            <thead>
+              <tr>
+                <th scope="col">hold</th>
+                <th scope="col">visitors served</th>
+                <th scope="col">gave up</th>
+                <th scope="col">median ms, of those served</th>
+                <th scope="col">probes finished</th>
+                <th scope="col">attacker requests a second</th>
+              </tr>
+            </thead>
+            <tbody>
+        <tr><td>250 ms</td><td>60 of 60</td><td>0</td><td>1545</td><td>602</td><td>36.5</td></tr>
+        <tr><td>1000 ms</td><td>60 of 60</td><td>0</td><td>6134.6</td><td>194</td><td>8.9</td></tr>
+        <tr><td>3000 ms</td><td>2 of 60</td><td>58</td><td>188.1</td><td>77</td><td>2.7</td></tr>
+        <tr><td>12000 ms</td><td>1 of 60</td><td>59</td><td>189.2</td><td>20</td><td>0.7</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          There is no free hold. A quarter of a second, which nobody would call a tarpit, already takes the
+          page from 190.4 ms to 1,545 ms, 8.1 times as long, and a one second hold takes it to 6,134.6 ms, 32.2
+          times as long,
+          which is past what most people wait for. Somewhere between one and three seconds the site stops
+          answering at all: at three seconds 58 of 60 visitors gave up. Whatever the right answer is for a pool
+          of ten under this burst, it is below the smallest delay anybody would bother implementing.
+        </p>
+      </section>
+
+      <section id="bomb">
+        <h2>The compressed bomb, and who unpacks it</h2>
+        <p>
+          The claim is one megabyte on the wire for one gigabyte unpacked. Measured on 64 MB at gzip level 9,
+          that ratio needs a payload that is the same byte repeated, and a file of a billion zero bytes is a
+          backup nobody believes:
+        </p>
+        <div class="scroll">
+          <table>
+            <caption>What a gigabyte compresses to, by what is in it</caption>
+            <thead>
+              <tr>
+                <th scope="col">payload</th>
+                <th scope="col">gzip bytes from 67,108,864</th>
+                <th scope="col">ratio</th>
+              </tr>
+            </thead>
+            <tbody>
+        <tr><td>zeros</td><td>65,250</td><td>1028.5 to 1</td></tr>
+        <tr><td>sql</td><td>228,047</td><td>294.3 to 1</td></tr>
+        <tr><td>random</td><td>67,129,367</td><td>1 to 1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The bomb here is repeated SQL inserts, because a dump is what the path asks for, and a gigabyte of it
+          is 3,645,110 bytes on the wire: 294.6 to 1 rather than 1,024 to 1. Serving 1,680 of them in fifteen
+          seconds sent 5,840.1 MB out of the host, which on a 100 Mbit uplink is eight minutes of the line and
+          on a metered plan is a visible part of a month.
+        </p>
+        <p>And it only reaches a client that unpacks what it was sent. One request each:</p>
+        <div class="scroll">
+          <table>
+            <caption>One bomb, five clients</caption>
+            <thead>
+              <tr>
+                <th scope="col">client</th>
+                <th scope="col">bytes it saw</th>
+                <th scope="col">seconds</th>
+                <th scope="col">unpacked it</th>
+              </tr>
+            </thead>
+            <tbody>
+        <tr><td>node http</td><td>3,645,110</td><td>0</td><td>no</td></tr>
+        <tr><td>node fetch</td><td>1,073,741,824</td><td>2.06</td><td>yes</td></tr>
+        <tr><td>curl</td><td>3,645,110</td><td>0.03</td><td>no</td></tr>
+        <tr><td>curl --compressed</td><td>3,645,110</td><td>0.77</td><td>yes</td></tr>
+        <tr><td>python urllib</td><td>3,645,110</td><td>0.06</td><td>no</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          Three of the five sent no Accept-Encoding and decoded nothing, so the trap cost them 3.48 MB and a
+          fraction of a second. The two that did unpack it spent 2.06 and 0.77 seconds on a gigabyte, which is
+          an annoyance, not a casualty. curl reports the compressed size even when it decodes, which is why its
+          two rows agree. The zero against node http is under 0.01 s over loopback.
+        </p>
+      </section>
+
+      <section id="trace">
+        <h2>Where the load comes from</h2>
+        <p>
+          Not a generator's idea of an attack. One site's access log over 20.3 days: 5,251 probes from 255
+          addresses asking for 1,646 distinct paths, 259 a day, 19,429,941 bytes in total. The fastest single
+          source managed 112 requests in one second, which is the rate every run here uses. The replay walks
+          the 40 most asked for paths weighted the way the log weighs them, which is 91 slots in the rotation,
+          and the log itself stays private: what is committed is paths and counts, with no address, no agent
+          and no per request timestamp.
+        </p>
+        <p>
+          Against that, the probes cost under a megabyte a day. The declared crawlers on the same site over the
+          same window cost 1.3 GB, seventy times as much. That is the first thing the measurement changed about
+          this project: the 4 percent of traffic that is hostile is not the expensive part.
+        </p>
+      </section>
+
+      <section id="limits">
+        <h2>What is not modelled</h2>
+        <ul>
+          <li>
+            <strong>The pool is a model.</strong> It is a fixed number of slots with a queue behind it, which
+            is how Apache prefork, PHP-FPM and Passenger behave and is not a measurement of any of them.
+          </li>
+          <li>
+            <strong>CPU contention between workers.</strong> A slot here is occupied, not busy: the work a page
+            costs is a wait, so ten pages rendering at once cost the same as one. On a real host they compete
+            for cores and the picture gets worse, not better.
+          </li>
+          <li>
+            <strong>The network.</strong> Everything runs over loopback, so the attacker pays no latency and
+            the bomb's 5,840.1 MB moves at memory speed. A real uplink is the bottleneck the bomb hits first.
+          </li>
+          <li>
+            <strong>One attacker, politely.</strong> The load is one client with 64 connections from one
+            machine. A real scanner swarm is many machines, which makes the delay's arithmetic worse and
+            nothing else better.
+          </li>
+          <li>
+            <strong>The page cost, 185 ms.</strong> Measured, not chosen: five requests to the real site gave a
+            median time to first byte of 250 ms with 65 ms of it in the TCP connect, and eleven requests to the
+            same site served locally gave a median of 210 ms. A cheaper page survives longer and a heavier one
+            dies sooner.
+          </li>
+          <li>
+            <strong>The honeytoken has nowhere to report.</strong> Minting a key per requester costs 199 bytes
+            and no worker time, and nothing here receives a use of one. Attribution is the whole point of a
+            honeytoken and it is the half this repository does not have.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p data-footer>Recorded on one machine. Every number on this page comes out of docs/capture.json.</p>
+      <p class="repo"><a href="https://github.com/Broikos-Nikos/trapline">Source, measurement and gates on GitHub</a></p>
+    </footer>
+  </body>
+</html>

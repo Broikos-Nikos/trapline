@@ -1,0 +1,269 @@
+/*
+ * The house palette, the same tokens as the other projects in this workspace,
+ * read from broikos.gr's own stylesheet rather than matched by eye.
+ *
+ * The accent is spent on one thing and one thing only: a visitor who asked for
+ * the page and did not get it. Every other number on this page is a cost, and a
+ * cost is not an alarm. If two things are orange here, the page has stopped
+ * saying what it is for.
+ */
+:root {
+  color-scheme: dark;
+  --ink-1: #080604;
+  --ink-2: #141010;
+  --ink-3: #1b1614;
+  --line: #2a2320;
+  --paper: #fff;
+  --dim: #9a8f88;
+  --faint: #8a7f76;
+  --flame-0: #ff8a1f;
+  --flame-1: #ff6a00;
+  --ok: #8fd19e;
+  --edge-control: #6d625b;
+  --wrap: 1100px;
+  --radius: 10px;
+
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: clamp(16px, 15px + 0.2vw, 18px);
+  line-height: 1.55;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0 1rem;
+  background: var(--ink-1);
+  color: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+main,
+.masthead,
+footer {
+  max-width: var(--wrap);
+  margin: 0 auto;
+}
+
+.mono {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+.label {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* ---------- masthead ---------- */
+
+.masthead {
+  padding: 3rem 0 1.5rem;
+}
+
+.kicker {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--flame-1);
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+  max-width: 24ch;
+}
+
+.standfirst {
+  font-size: clamp(1rem, 0.95rem + 0.4vw, 1.2rem);
+  color: var(--dim);
+  margin: 0;
+  max-width: 62ch;
+}
+
+/* ---------- the headline pair ----------
+ *
+ * Two cards, one sentence each, because the finding is a comparison and a
+ * comparison shown as one number is an assertion. The left is what the site did
+ * with no defence at all, the right is what it did with the defence the reel
+ * recommends, and the only orange on the page is in the right one.
+ */
+
+.pair {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin: 2.5rem 0;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ink-2);
+  padding: 1.25rem 1.25rem 1.1rem;
+}
+
+.card .figure {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem);
+  line-height: 1;
+  display: block;
+  margin: 0.4rem 0 0.5rem;
+}
+
+.card.cost .figure {
+  color: var(--flame-1);
+}
+
+.card.fine .figure {
+  color: var(--ok);
+}
+
+.card p {
+  margin: 0;
+  color: var(--dim);
+  font-size: 0.95rem;
+}
+
+/* ---------- sections ---------- */
+
+section {
+  margin: 3rem 0;
+}
+
+h2 {
+  font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem);
+  letter-spacing: -0.01em;
+  margin: 0 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+p {
+  max-width: 68ch;
+}
+
+.note {
+  color: var(--dim);
+  font-size: 0.95rem;
+}
+
+/* ---------- tables ----------
+ *
+ * Scrolled rather than squeezed. Six numeric columns do not fit a phone, and a
+ * table that wraps its cells is a table nobody can read down a column, which is
+ * the only reason to put numbers in one.
+ */
+
+.scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.88rem;
+}
+
+caption {
+  text-align: left;
+  padding: 0.9rem 1rem 0.2rem;
+  color: var(--faint);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+th,
+td {
+  padding: 0.5rem 1rem;
+  text-align: right;
+  white-space: nowrap;
+  border-top: 1px solid var(--line);
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+thead th {
+  color: var(--faint);
+  font-weight: 600;
+  border-top: 0;
+}
+
+tbody tr:hover {
+  background: var(--ink-3);
+}
+
+td.bad {
+  color: var(--flame-1);
+}
+
+td.good {
+  color: var(--ok);
+}
+
+/* ---------- limits ---------- */
+
+#limits ul {
+  max-width: 68ch;
+  color: var(--dim);
+  padding-left: 1.1rem;
+}
+
+#limits li {
+  margin: 0.4rem 0;
+}
+
+/* ---------- footer ----------
+ *
+ * The repository link is a sibling of the footer text rather than inside it,
+ * because the script rewrites that paragraph and a link written into it would
+ * be deleted on the first render. The paragraph's default margin is zeroed for
+ * the reason the sibling projects learned the hard way: wrapping the text in a
+ * <p> moved every line of it down by 12 pixels.
+ */
+
+footer {
+  padding: 2.5rem 0 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 0.9rem;
+}
+
+footer [data-footer] {
+  margin: 0;
+}
+
+.repo {
+  margin: 0.75rem 0 0;
+}
+
+.repo a {
+  color: var(--paper);
+  padding: 0.3rem 0;
+}
+
+a {
+  color: var(--flame-0);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--flame-0);
+  outline-offset: 3px;
+}
