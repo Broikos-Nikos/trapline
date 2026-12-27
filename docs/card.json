@@ -1,10 +1,10 @@
 {
-  "when": "2026-12-27T14:27:12.069Z",
+  "when": "2026-12-27T15:29:47.338Z",
   "width": 1200,
   "height": 630,
-  "served": "59 of 59",
-  "trapped": "1 of 59",
-  "gaveUp": 58,
+  "served": "60 of 60",
+  "trapped": "1 of 60",
+  "gaveUp": 59,
   "perSecond": 112,
   "from": "src/generated/runs.json"
 }

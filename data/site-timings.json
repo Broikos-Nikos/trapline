@@ -1,0 +1,20 @@
+{
+  "when": "2026-12-27T15:16:55.899Z",
+  "origin": "https://broikos.gr",
+  "method": "HEAD requests, server time taken as (first byte minus TLS complete) minus one round trip, median of the samples. Read only, with a cache busting query so an edge cache cannot answer for the host.",
+  "samples": 11,
+  "page": {
+    "path": "/",
+    "status": 200,
+    "samples": 11,
+    "serverMs": 57.2,
+    "roundTripMs": 61.8
+  },
+  "missing": {
+    "path": "/this-path-has-never-existed",
+    "status": 404,
+    "samples": 11,
+    "serverMs": 55.6,
+    "roundTripMs": 60.5
+  }
+}

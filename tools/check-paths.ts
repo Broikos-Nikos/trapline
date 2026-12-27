@@ -27,7 +27,7 @@ import { request } from 'node:http'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { DEFENCES } from './defences.ts'
-import { VISITOR_PAGE, startHarness } from './server.ts'
+import { VISITOR_PAGE, VISITOR_WORK_MS, startHarness } from './server.ts'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 let failed = 0
@@ -57,22 +57,52 @@ const ask = (url: string, path: string, headers: Record<string, string> = {}): P
   })
 }
 
-/* The two real paths, against every defence, including the one that waits. */
+/*
+ * The real paths, against every defence, including the one that waits.
+ *
+ * The query string and the user agent are part of this and were not in the
+ * first version, which asked for three bare paths from one anonymous client.
+ * TRL, the auditor's reading of it: a rule that strips the query would pass that
+ * gate while trapping `/?utm_source=x`, and a rule that trapped declared
+ * crawlers would pass it too, which is the one thing the reel's own safety
+ * argument promises not to do.
+ *
+ * The hold is 400 ms and the ceiling is the page's own cost plus 120, rather
+ * than a number above the hold: a 150 ms tarpit on the front page is the same
+ * defect as a twelve second one and the first version would have allowed it.
+ */
+const CRAWLERS = [
+  'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+  'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)',
+]
+const REAL_PATHS = ['/', '/robots.txt', '/?utm_source=newsletter', '/robots.txt?v=2']
+const HOLD_MS = 400
+const CEILING_MS = VISITOR_WORK_MS + 120
+
 for (const defence of DEFENCES) {
-  const harness = await startHarness({ defence, poolSize: 4, delayMs: 400 })
+  const harness = await startHarness({ defence, poolSize: 4, delayMs: HOLD_MS, baseWorkMs: 0 })
   try {
-    for (const path of ['/', '/robots.txt']) {
-      const started = performance.now()
-      const answer = await ask(harness.url, path)
-      const took = performance.now() - started
-      if (answer.status !== 200 || !answer.body.includes('<h1>A small site</h1>')) {
-        fail(`${defence}: ${path} did not answer with the page`, `status ${answer.status}, body ${JSON.stringify(answer.body.slice(0, 80))}`)
-      }
-      if (defence === 'delay' && took > 350) {
-        fail(`${defence}: ${path} was held for ${Math.round(took)} ms`, 'The delay reached a real path, which is the defect this gate exists for.')
-      }
-      if (answer.headers['content-encoding'] === 'gzip') {
-        fail(`${defence}: ${path} was answered with a compressed body`, 'The bomb reached a real path.')
+    for (const path of REAL_PATHS) {
+      for (const agent of ['curl/8.5.0', ...CRAWLERS]) {
+        const started = performance.now()
+        const answer = await ask(harness.url, path, { 'user-agent': agent })
+        const took = performance.now() - started
+        const who = agent.includes('Googlebot') ? 'Googlebot' : agent.includes('bingbot') ? 'bingbot' : 'a plain client'
+        if (answer.status !== 200 || !answer.body.includes('<h1>A small site</h1>')) {
+          fail(
+            `${defence}: ${path} did not answer ${who} with the page`,
+            `status ${answer.status}, body ${JSON.stringify(answer.body.slice(0, 80))}`,
+          )
+        }
+        if (took > CEILING_MS) {
+          fail(
+            `${defence}: ${path} took ${Math.round(took)} ms for ${who}, over the ${CEILING_MS} ms this page costs`,
+            'A hold on a real path is the defect this gate exists for, at any length.',
+          )
+        }
+        if (answer.headers['content-encoding'] === 'gzip') {
+          fail(`${defence}: ${path} was answered to ${who} with a compressed body`, 'The bomb reached a real path.')
+        }
       }
     }
 
@@ -114,8 +144,19 @@ const serverSource = readFileSync(resolve(root, 'tools/server.ts'), 'utf8')
 if (!/const real = path === '\/' \|\| path === '\/robots\.txt'/.test(serverSource)) {
   fail('server.ts no longer decides what is real by naming the real paths', 'A list of attack patterns is a blacklist, and a blacklist serves the trap to whatever it has not seen.')
 }
-if (/PROBE|probePatterns|looksLikeAnAttack/.test(serverSource)) {
-  fail('server.ts carries a pattern list', 'The whitelist is the safety argument. A pattern list is the thing it replaces.')
+/*
+ * A pattern list under any name. The first version named three variables it did
+ * not want to see, which is a blacklist of blacklists: calling it `SUSPECT` got
+ * past it. What is refused now is any regular expression tested against the path
+ * at all, whatever it is called, because that is the shape rather than the name.
+ */
+const decisionArea = serverSource.slice(serverSource.indexOf('const server = createServer'))
+const regexAgainstPath = /\/[^/\n]+\/[gimsuy]*\.test\(\s*path/.test(decisionArea) || /\b[A-Za-z_$][\w$]*\.test\(\s*path/.test(decisionArea)
+if (regexAgainstPath) {
+  fail(
+    'server.ts tests a regular expression against the path when deciding what is real',
+    'The whitelist is the safety argument, and a pattern list is the thing it replaces, whatever it is called.',
+  )
 }
 
 /*

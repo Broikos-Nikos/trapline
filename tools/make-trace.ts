@@ -45,6 +45,21 @@ const PROBE_SOURCE = [
   String.raw`%2e%2e|\.\.\/`,
 ]
 const PROBE = PROBE_SOURCE.map((p) => new RegExp(p, 'i'))
+
+/*
+ * What the wp- pattern catches and should not. TRL-A9.
+ *
+ * This site ran WordPress before it was rewritten, so a request for a file under
+ * `wp-content/uploads` with a media extension is a request for something that
+ * existed here: an old image, an old video, a stylesheet. The auditor found them
+ * in the trace being replayed as attacks. A settings backup or a PHP file under
+ * the same directory is still a probe, because those were never served.
+ *
+ * It is also the safety argument's own risk, arriving in the real log rather than
+ * in a thought experiment: a trap that fires on anything not on a whitelist fires
+ * on a site's own history.
+ */
+const WAS_SERVED = /\/wp-content\/uploads\/.+\.(?:jpe?g|png|gif|webp|svg|avif|mp4|webm|mov|pdf|woff2?|ttf|css|js|ico|zip|docx?|xlsx?)$/i
 const LIST_HASH = createHash('sha256').update(PROBE_SOURCE.join('\n')).digest('hex').slice(0, 16)
 
 const LINE = /^(\S+) \S+ \S+ \[([^\]]+)\] "(\S+) ([^"]*?) \S*" (\d{3}) (\S+) "([^"]*)" "([^"]*)"/
@@ -77,6 +92,7 @@ let last = -Infinity
 let lines = 0
 let probes = 0
 let bytes = 0
+let servedByTheOldSite = 0
 
 for (const file of files) {
   if (!existsSync(file)) {
@@ -90,6 +106,10 @@ for (const file of files) {
     if (!m) continue
     const [, ip, when, , path, , size] = m
     if (mine.has(ip)) continue
+    if (WAS_SERVED.test(path)) {
+      servedByTheOldSite++
+      continue
+    }
     if (!PROBE.some((p) => p.test(path))) continue
     const at = parseWhen(when)
     if (at === null) continue
@@ -129,10 +149,13 @@ const days = (last - first) / 86_400_000
 console.log(
   JSON.stringify(
     {
-      note: 'Anonymised from one site\'s access log. Paths and counts only: no address, no agent, no per request timestamp.',
+      note:
+        'Anonymised from one site\'s access log. Paths and counts only: no address, no agent, no per request timestamp. ' +
+        'Requests under wp-content/uploads for a media file are excluded: this site ran WordPress and those files existed.',
       listHash: LIST_HASH,
       linesRead: lines,
       probes,
+      servedByTheOldSite,
       bytes,
       distinctSources: sources.size,
       fastestBurstPerSecond: burst,

@@ -1,13 +1,14 @@
 {
-  "note": "Anonymised from one site's access log. Paths and counts only: no address, no agent, no per request timestamp.",
+  "note": "Anonymised from one site's access log. Paths and counts only: no address, no agent, no per request timestamp. Requests under wp-content/uploads for a media file are excluded: this site ran WordPress and those files existed.",
   "listHash": "419ba927b0b7f88a",
   "linesRead": 133226,
-  "probes": 5251,
-  "bytes": 19429941,
-  "distinctSources": 255,
+  "probes": 5210,
+  "servedByTheOldSite": 41,
+  "bytes": 18958997,
+  "distinctSources": 222,
   "fastestBurstPerSecond": 112,
   "windowDays": 20.3,
-  "probesPerDay": 259,
+  "probesPerDay": 257,
   "paths": [
     {
       "path": "/wp-login.php",
@@ -108,11 +109,6 @@
       "path": "/fr/config.json",
       "count": 9,
       "matched": "6: /config.json"
-    },
-    {
-      "path": "/wp-content/uploads/2022/10/loop_video3.mp4",
-      "count": 9,
-      "matched": "2: /wp-content"
     },
     {
       "path": "/.aws/credentials",
@@ -406,11 +402,6 @@
     },
     {
       "path": "/wp-content/plugins/my-calendar/readme.txt",
-      "count": 5,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2023/03/Screenshot_2.png",
       "count": 5,
       "matched": "2: /wp-content"
     },
@@ -3331,11 +3322,6 @@
     },
     {
       "path": "/wp-content/tmp/db/wp_options.sql",
-      "count": 2,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2024/04/secrets-of-websites.jpg",
       "count": 2,
       "matched": "2: /wp-content"
     },
@@ -6330,137 +6316,12 @@
       "matched": "2: /wp-content"
     },
     {
-      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-14-600x1038.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-14.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-15-888x1536.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-16-592x1024.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-18-888x1536.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-20-888x1536.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-20.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-25-888x1536.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-3-888x1536.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-7-600x1038.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-8-592x1024.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-888x1536.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2022/03/broikos.gr-wordpress-development-600x600.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2022/03/broikos.gr-wordpress-development.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2022/05/broikos.gr-fbosuccess-600x1038.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2022/11/broikos.gr-ggwatches-demo-888x1536.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2022/12/9-reasons-an-eshop-does-not-sell-376x600.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2022/12/broikos.gr-consultant-services.png",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
       "path": "/wp-content/uploads/2023/",
       "count": 1,
       "matched": "2: /wp-content"
     },
     {
       "path": "/wp-content/uploads/2023/01/",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2023/03/broikos.gr-portfolio-30-600x1038.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2023/03/broikos.gr-portfolio-33-768x1328.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2023/08/9-reasons-an-eshop-does-not-sell-1203x1920.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2023/08/9-reasons-an-eshop-does-not-sell-600x957.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2023/08/9-reasons-an-eshop-does-not-sell.jpg",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2023/08/Mastering-Web-Development-A-Comprehensive-Guide-from",
-      "count": 1,
-      "matched": "2: /wp-content"
-    },
-    {
-      "path": "/wp-content/uploads/2023/09/shield.png",
       "count": 1,
       "matched": "2: /wp-content"
     },

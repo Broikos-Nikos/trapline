@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>trapline: what a bot trap costs the person who sets it</title>
-    <meta name="description" content="Five answers to a request for a file that never existed, measured against a real attack trace: what each one costs the attacker, and what it costs the site." />
+    <meta name="description" content="Five answers to a request for a file that never existed, measured against a real attack trace on a model of a worker pool: what each one costs the attacker, and what it costs the site." />
     <meta name="theme-color" content="#080604" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://broikos-nikos.github.io/trapline/" />
     <meta property="og:title" content="trapline: what a bot trap costs the person who sets it" />
-    <meta property="og:description" content="A twelve second delay held the attacker to 0.7 requests a second. It also sent 58 of 59 visitors away." />
+    <meta property="og:description" content="A twelve second delay held the attacker to 0.7 requests a second. On ten workers it also sent 59 of 60 visitors away." />
     <meta property="og:image" content="https://broikos-nikos.github.io/trapline/card.png" />
-    <meta property="og:image:alt" content="Two figures side by side: 59 of 59 visitors served with a plain 404, 1 of 59 with a twelve second delay." />
+    <meta property="og:image:alt" content="Two figures side by side: 60 of 60 visitors served while probes are answered, 1 of 60 while probes are held for twelve seconds." />
     <meta name="twitter:image" content="https://broikos-nikos.github.io/trapline/card.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23080604'/%3E%3Cpath d='M3 11h10M8 11V4' stroke='%23ff6a00' stroke-width='2'/%3E%3C/svg%3E" />
@@ -23,23 +23,23 @@
       <p class="kicker">trapline</p>
       <h1>The trap works. The site is what it breaks.</h1>
       <p class="standfirst">
-        Five answers to a request for a file that never existed, each one put under the fastest burst a real
-        access log holds, 112 requests in one second, while somebody tries to read the page. The attacker's
-        cost is the part that gets published. This measures the other one.
+        Five answers to a request for a file that never existed, each one put behind a model of a worker pool
+        of 10 and given the fastest burst a real access log holds, 112 requests in one second, while somebody
+        tries to read the page. The attacker's cost is the part that gets published. Both are here.
       </p>
     </header>
 
     <main>
       <section class="pair" aria-label="The headline comparison">
         <div class="card fine">
-          <p class="label">Answer and forget, 404</p>
-          <span class="figure">59 of 59</span>
-          <p>visitors served, at a median of 190.4 ms, while the same burst was answered 1,680 times for 11.36 seconds of worker time.</p>
+          <p class="label">Answer it, 10 workers</p>
+          <span class="figure">60 of 60</span>
+          <p>visitors served, at a median of 63.7 ms, while the same burst was answered 1,679 times for 63.14 worker seconds per 1,000 probes.</p>
         </div>
         <div class="card cost">
-          <p class="label">Hold the connection, 12 s</p>
-          <span class="figure">1 of 59</span>
-          <p>visitors served. 58 waited ten seconds and left. The attacker was held to 0.7 requests a second, and so was everybody else.</p>
+          <p class="label">Hold it 12 seconds, 10 workers</p>
+          <span class="figure">1 of 60</span>
+          <p>visitors served. 59 waited ten seconds and left. The attacker was held to 0.7 requests a second, and so was everybody else.</p>
         </div>
       </section>
 
@@ -56,8 +56,15 @@
           The question nobody in that genre answers is what the defence costs the server, which on shared
           hosting is a pool of a fixed number of worker processes. A request that is waiting is a worker that
           is doing nothing else. So this repository implements the five answers behind
-          <strong>a model of a worker pool</strong>, replays a real attack trace at them, and counts both
-          sides: what the attacker achieves, and what the host spends.
+          <strong>a model of a worker pool</strong>, replays a real attack trace at it, and counts both sides:
+          what the attacker achieves, and what the host spends.
+        </p>
+        <p>
+          It runs at two shapes of host, because answering is not equally cheap everywhere. On the site this
+          started from, a rewrite rule sends every path that is not a real file to the same front controller as
+          the page, so a probe runs the framework: measured live, 55.6 ms of server time against the page's
+          57.2 ms. A static host, or a trap written into the web server's own configuration, pays none of that.
+          Both are in the table.
         </p>
         <p class="note">
           Nothing here is deployed to a live site. The rule separating a page from a trap is a whitelist two
@@ -69,8 +76,9 @@
       <section id="runs">
         <h2>What each answer costs</h2>
         <p>
-          Every row is fifteen seconds of the same trace at 112 requests a second, with a visitor asking for the
-          page every 250 ms and giving up after ten seconds. Two pool sizes: ten workers and forty.
+          Every row is fifteen seconds of the same trace at 112 requests a second, with a visitor asking for
+          the page every 250 ms and giving up after ten seconds. Two pool sizes, ten workers and forty, and the
+          two shapes of host.
         </p>
         <div class="scroll">
           <table>
@@ -78,6 +86,7 @@
             <thead>
               <tr>
                 <th scope="col">defence and pool</th>
+                <th scope="col">host</th>
                 <th scope="col">visitors served</th>
                 <th scope="col">gave up</th>
                 <th scope="col">median ms, of those served</th>
@@ -87,39 +96,63 @@
               </tr>
             </thead>
             <tbody>
-        <tr><td>no attack 10</td><td>59 of 59</td><td>0</td><td>190.4</td><td>0</td><td>0</td><td>0</td></tr>
-        <tr><td>notfound 10</td><td>59 of 59</td><td>0</td><td>190.4</td><td>1,680</td><td>6.8</td><td>9</td></tr>
-        <tr><td>delay 10</td><td>1 of 59</td><td>58</td><td>198.3</td><td>20</td><td>8273.5</td><td>6</td></tr>
-        <tr><td>maze 10</td><td>59 of 59</td><td>0</td><td>187.9</td><td>1,679</td><td>6.7</td><td>700</td></tr>
-        <tr><td>bomb 10</td><td>60 of 60</td><td>0</td><td>193.4</td><td>1,680</td><td>7.2</td><td>3,645,110</td></tr>
-        <tr><td>token 10</td><td>59 of 59</td><td>0</td><td>189.5</td><td>1,680</td><td>6.8</td><td>199</td></tr>
-        <tr><td>no attack 40</td><td>60 of 60</td><td>0</td><td>189.3</td><td>0</td><td>0</td><td>0</td></tr>
-        <tr><td>notfound 40</td><td>60 of 60</td><td>0</td><td>189.1</td><td>1,680</td><td>6.8</td><td>9</td></tr>
-        <tr><td>delay 40</td><td>41 of 60</td><td>19</td><td>5122.8</td><td>79</td><td>9519.4</td><td>7</td></tr>
-        <tr><td>maze 40</td><td>60 of 60</td><td>0</td><td>189.7</td><td>1,680</td><td>6.9</td><td>700</td></tr>
-        <tr><td>bomb 40</td><td>60 of 60</td><td>0</td><td>190.8</td><td>1,680</td><td>7.2</td><td>3,645,110</td></tr>
-        <tr><td>token 40</td><td>60 of 60</td><td>0</td><td>189.3</td><td>1,679</td><td>6.9</td><td>199</td></tr>
+        <tr><td>no attack 10</td><td>framework</td><td>59 of 59</td><td>0</td><td>63.4</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>notfound 10</td><td>framework</td><td>60 of 60</td><td>0</td><td>63.7</td><td>1,679</td><td>63.14</td><td>3,639</td></tr>
+        <tr><td>delay 10</td><td>framework</td><td>1 of 60</td><td>59</td><td>64</td><td>20</td><td>8290.1</td><td>6</td></tr>
+        <tr><td>maze 10</td><td>framework</td><td>60 of 60</td><td>0</td><td>63.5</td><td>1,679</td><td>63.03</td><td>696</td></tr>
+        <tr><td>bomb 10</td><td>framework</td><td>59 of 59</td><td>0</td><td>76.4</td><td>1,676</td><td>62.04</td><td>3,636,431</td></tr>
+        <tr><td>token 10</td><td>framework</td><td>60 of 60</td><td>0</td><td>63.5</td><td>1,680</td><td>63.02</td><td>199</td></tr>
+        <tr><td>no attack 40</td><td>framework</td><td>60 of 60</td><td>0</td><td>63.6</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>notfound 40</td><td>framework</td><td>60 of 60</td><td>0</td><td>63.6</td><td>1,680</td><td>63.14</td><td>3,639</td></tr>
+        <tr><td>delay 40</td><td>framework</td><td>42 of 60</td><td>18</td><td>4934.1</td><td>80</td><td>9381.81</td><td>7</td></tr>
+        <tr><td>maze 40</td><td>framework</td><td>60 of 60</td><td>0</td><td>63.5</td><td>1,679</td><td>63.1</td><td>696</td></tr>
+        <tr><td>bomb 40</td><td>framework</td><td>59 of 59</td><td>0</td><td>70.5</td><td>1,675</td><td>61.22</td><td>3,634,261</td></tr>
+        <tr><td>token 40</td><td>framework</td><td>60 of 60</td><td>0</td><td>63.5</td><td>1,679</td><td>63.03</td><td>199</td></tr>
+        <tr><td>no attack 10</td><td>static</td><td>60 of 60</td><td>0</td><td>63.6</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>notfound 10</td><td>static</td><td>60 of 60</td><td>0</td><td>63.7</td><td>1,680</td><td>0.06</td><td>3,639</td></tr>
+        <tr><td>delay 10</td><td>static</td><td>1 of 60</td><td>59</td><td>62.2</td><td>20</td><td>8299.6</td><td>6</td></tr>
+        <tr><td>maze 10</td><td>static</td><td>60 of 60</td><td>0</td><td>63.7</td><td>1,680</td><td>0.08</td><td>696</td></tr>
+        <tr><td>bomb 10</td><td>static</td><td>60 of 60</td><td>0</td><td>64.3</td><td>1,680</td><td>0.47</td><td>3,645,110</td></tr>
+        <tr><td>token 10</td><td>static</td><td>60 of 60</td><td>0</td><td>63.8</td><td>1,680</td><td>0.08</td><td>199</td></tr>
+        <tr><td>no attack 40</td><td>static</td><td>60 of 60</td><td>0</td><td>63.5</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>notfound 40</td><td>static</td><td>60 of 60</td><td>0</td><td>63.8</td><td>1,679</td><td>0.06</td><td>3,639</td></tr>
+        <tr><td>delay 40</td><td>static</td><td>43 of 60</td><td>17</td><td>5073.2</td><td>79</td><td>9333.27</td><td>7</td></tr>
+        <tr><td>maze 40</td><td>static</td><td>60 of 60</td><td>0</td><td>63.7</td><td>1,679</td><td>0.07</td><td>696</td></tr>
+        <tr><td>bomb 40</td><td>static</td><td>60 of 60</td><td>0</td><td>64.2</td><td>1,679</td><td>0.44</td><td>3,645,110</td></tr>
+        <tr><td>token 40</td><td>static</td><td>60 of 60</td><td>0</td><td>63.7</td><td>1,680</td><td>0.07</td><td>199</td></tr>
             </tbody>
           </table>
         </div>
         <p class="note">
-          The median is taken over the visitors who were served, so on the two delay rows at pool ten it is one
-          or two requests that arrived before the pool filled, not a typical wait. The number that says what
-          happened to everybody else is the column beside it.
+          The median is taken over the visitors who were served, so on the delay rows at pool ten it is one or
+          two requests that arrived before the pool filled, not a typical wait. The column beside it is what
+          happened to everybody else. Worker seconds count probe slots only: an earlier version of this table
+          counted the visitor's own page renders as the cost of the defence, which made every defence look
+          alike and the delay look a thousand times cheaper than it is.
         </p>
         <p>
-          The delay holds the attacker: 111.9 requests a second against a 404 becomes 0.7 against a twelve
-          second hold. It costs 8,273.5 worker seconds per thousand probes against 6.8, which is 1,217 times as
-          much, and it finished 20 probes in the fifteen seconds rather than 1,680. Widening the pool to forty
-          workers moves the visitor from 1 of 59 to 41 of 60 and the median from 190 ms to 5,122.8 ms. It does
-          not fix it: four times the hosting buys a page that takes 27.1 times as long as the
-          same page with nobody attacking it.
+          <strong>The delay holds the attacker, and holds the site with it.</strong> 111.4 requests a second
+          against an answered probe becomes 0.7 requests a second against a twelve second hold, which is what
+          it is for. It costs 8290.1 worker seconds per 1,000 probes against the 63.14 worker seconds per 1,000
+          probes answering costs, 131.3 times as much, and it finished 20 probes in the fifteen seconds rather
+          than 1,679. On ten workers it sent 59 of 60 visitors away. Widening the pool to forty moves the
+          visitor to 42 of 60 and the median wait to 4934.1 ms, which is 77.6 times what the same pool serves
+          with nobody attacking: four times the hosting to be unusable more slowly.
         </p>
         <p>
-          The other three are cheap in worker time and differ only in bytes. The maze costs 700 bytes a probe
-          and the fake keys 199, both at the same worker cost as a plain 404, and under both of them every
-          visitor was served at the usual 190 ms. The bomb costs 3,645,110 bytes a probe, which is 405,012
-          times a 404, and that is bandwidth leaving the defender's host.
+          <strong>Answering is not free either, and that is the measurement nobody takes.</strong> On the
+          framework shape an answered probe costs 63.14 worker seconds per 1,000 probes. On a static host the same
+          answer costs 0.06 worker seconds per 1,000 probes. The framework is 1052.3 times the static host, and
+          at this burst it leaves a pool of ten able to answer 158.4 probes a second where the static host
+          answers 168,000. The advice to stop answering with a 404 is aimed at a cost that a rewrite rule,
+          rather than the 404, is producing.
+        </p>
+        <p>
+          <strong>The maze and the fake keys cost what answering costs.</strong> 696 bytes a probe and 199
+          bytes a probe, at the same worker time as an answered probe on either shape, and under both of them
+          every visitor was served at the usual 63 ms. The bomb costs 3,645,110 bytes a probe against the 3,639
+          bytes a probe a framework 404 sends, 999.3 times as much, and on the static shape it holds a worker
+          7.8 times as long as answering does: bandwidth and time both leaving the defender's host.
         </p>
       </section>
 
@@ -127,7 +160,7 @@
         <h2>How long may a probe be held</h2>
         <p>
           Twelve seconds is one setting, not the finding. The same defence at four holds on the ten worker
-          pool, under the same burst:
+          pool, framework shape, under the same burst:
         </p>
         <div class="scroll">
           <table>
@@ -143,29 +176,28 @@
               </tr>
             </thead>
             <tbody>
-        <tr><td>250 ms</td><td>60 of 60</td><td>0</td><td>1545</td><td>602</td><td>36.5</td></tr>
-        <tr><td>1000 ms</td><td>60 of 60</td><td>0</td><td>6134.6</td><td>194</td><td>8.9</td></tr>
-        <tr><td>3000 ms</td><td>2 of 60</td><td>58</td><td>188.1</td><td>77</td><td>2.7</td></tr>
-        <tr><td>12000 ms</td><td>1 of 60</td><td>59</td><td>189.2</td><td>20</td><td>0.7</td></tr>
+        <tr><td>250 ms</td><td>60 of 60</td><td>0</td><td>1833</td><td>512</td><td>30.4</td></tr>
+        <tr><td>1000 ms</td><td>60 of 60</td><td>0</td><td>6109.3</td><td>189</td><td>8.7</td></tr>
+        <tr><td>3000 ms</td><td>2 of 60</td><td>58</td><td>61.9</td><td>80</td><td>2.7</td></tr>
+        <tr><td>12000 ms</td><td>1 of 60</td><td>59</td><td>63.4</td><td>20</td><td>0.7</td></tr>
             </tbody>
           </table>
         </div>
         <p>
           There is no free hold. A quarter of a second, which nobody would call a tarpit, already takes the
-          page from 190.4 ms to 1,545 ms, 8.1 times as long, and a one second hold takes it to 6,134.6 ms, 32.2
-          times as long,
-          which is past what most people wait for. Somewhere between one and three seconds the site stops
-          answering at all: at three seconds 58 of 60 visitors gave up. Whatever the right answer is for a pool
-          of ten under this burst, it is below the smallest delay anybody would bother implementing.
+          page from 63.4 ms to 1833 ms, 28.9 times as long, and a one second hold takes it to 6109.3 ms, which
+          is past what most people wait for. Somewhere between one and three seconds the site stops answering
+          at all: at three seconds 58 of 60 visitors gave up. Whatever the right answer is for a pool of ten
+          under this burst, it is below the smallest delay anybody would bother implementing.
         </p>
       </section>
 
       <section id="bomb">
         <h2>The compressed bomb, and who unpacks it</h2>
         <p>
-          The claim is one megabyte on the wire for one gigabyte unpacked. Measured on 64 MB at gzip level 9,
-          that ratio needs a payload that is the same byte repeated, and a file of a billion zero bytes is a
-          backup nobody believes:
+          The claim is one megabyte on the wire for one gigabyte unpacked. Measured on 67,108,864 bytes at
+          gzip level 9, that ratio needs a payload that is the same byte repeated, and a file of a billion zero
+          bytes is a backup nobody believes:
         </p>
         <div class="scroll">
           <table>
@@ -187,10 +219,10 @@
         <p>
           The bomb here is repeated SQL inserts, because a dump is what the path asks for, and a gigabyte of it
           is 3,645,110 bytes on the wire: 294.6 to 1 rather than 1,024 to 1. Serving 1,680 of them in fifteen
-          seconds sent 5,840.1 MB out of the host, which on a 100 Mbit uplink is eight minutes of the line and
+          seconds sent 5812.3 MB out of the host, which on a 100 Mbit uplink is eight minutes of the line and
           on a metered plan is a visible part of a month.
         </p>
-        <p>And it only reaches a client that unpacks what it was sent. One request each:</p>
+        <p>And it only reaches a client that unpacks what it was sent. One request each, measured by what the client ended up holding:</p>
         <div class="scroll">
           <table>
             <caption>One bomb, five clients</caption>
@@ -203,31 +235,39 @@
               </tr>
             </thead>
             <tbody>
-        <tr><td>node http</td><td>3,645,110</td><td>0</td><td>no</td></tr>
-        <tr><td>node fetch</td><td>1,073,741,824</td><td>2.06</td><td>yes</td></tr>
-        <tr><td>curl</td><td>3,645,110</td><td>0.03</td><td>no</td></tr>
-        <tr><td>curl --compressed</td><td>3,645,110</td><td>0.77</td><td>yes</td></tr>
-        <tr><td>python urllib</td><td>3,645,110</td><td>0.06</td><td>no</td></tr>
+        <tr><td>node http</td><td>3,645,110</td><td>0.01</td><td>no</td></tr>
+        <tr><td>node fetch</td><td>1,073,741,824</td><td>1.79</td><td>yes</td></tr>
+        <tr><td>curl</td><td>3,645,110</td><td>0.01</td><td>no</td></tr>
+        <tr><td>curl --compressed</td><td>1,073,741,824</td><td>2.26</td><td>yes</td></tr>
+        <tr><td>python urllib</td><td>3,645,110</td><td>0.04</td><td>no</td></tr>
             </tbody>
           </table>
         </div>
         <p class="note">
           Three of the five sent no Accept-Encoding and decoded nothing, so the trap cost them 3.48 MB and a
-          fraction of a second. The two that did unpack it spent 2.06 and 0.77 seconds on a gigabyte, which is
-          an annoyance, not a casualty. curl reports the compressed size even when it decodes, which is why its
-          two rows agree. The zero against node http is under 0.01 s over loopback.
+          hundredth of a second. The two that unpacked it spent 1.79 and 2.26 seconds on a gigabyte, which is
+          an annoyance, not a casualty. Whether a client unpacked it is measured rather than assumed: the body
+          is written to a file and the file is weighed, because curl reports the compressed size even when it
+          decodes, and the first version of this table read the flag back as the answer.
         </p>
       </section>
 
       <section id="trace">
         <h2>Where the load comes from</h2>
         <p>
-          Not a generator's idea of an attack. One site's access log over 20.3 days: 5,251 probes from 255
-          addresses asking for 1,646 distinct paths, 259 a day, 19,429,941 bytes in total. The fastest single
-          source managed 112 requests in one second, which is the rate every run here uses. The replay walks
-          the 40 most asked for paths weighted the way the log weighs them, which is 91 slots in the rotation,
-          and the log itself stays private: what is committed is paths and counts, with no address, no agent
-          and no per request timestamp.
+          Not a generator's idea of an attack. One site's access log over 20.3 days: 5,210 probes from 222
+          addresses asking for 1,618 distinct paths, 257 a day, 18,958,997 bytes in total, which is where the
+          3,639 bytes a probe the framework answer sends comes from. The fastest single source managed 112
+          requests in one second, which is the rate every run uses. The replay walks the 40 most asked for
+          paths weighted the way the log weighs them, 91 slots in the rotation, and the log itself stays
+          private: what is committed is paths and counts, with no address, no agent and no per request
+          timestamp.
+        </p>
+        <p>
+          41 requests came out of it after the audit, for files that existed: this site ran WordPress before it
+          was rewritten, and a request under wp-content/uploads for an old image is not an attack. It is also
+          the safety argument's own risk arriving in the real log rather than in a thought experiment, because
+          a trap on anything not on a whitelist fires on a site's own history.
         </p>
         <p>
           Against that, the probes cost under a megabyte a day. The declared crawlers on the same site over the
@@ -250,7 +290,7 @@
           </li>
           <li>
             <strong>The network.</strong> Everything runs over loopback, so the attacker pays no latency and
-            the bomb's 5,840.1 MB moves at memory speed. A real uplink is the bottleneck the bomb hits first.
+            the bomb's 5812.3 MB moves at memory speed. A real uplink is the bottleneck the bomb hits first.
           </li>
           <li>
             <strong>One attacker, politely.</strong> The load is one client with 64 connections from one
@@ -258,15 +298,16 @@
             nothing else better.
           </li>
           <li>
-            <strong>The page cost, 185 ms.</strong> Measured, not chosen: five requests to the real site gave a
-            median time to first byte of 250 ms with 65 ms of it in the TCP connect, and eleven requests to the
-            same site served locally gave a median of 210 ms. A cheaper page survives longer and a heavier one
-            dies sooner.
+            <strong>The page cost, 57 ms, and the probe cost, 56 ms.</strong> Measured on the real site rather
+            than chosen, by `tools/measure-site.ts` into `data/site-timings.json`: eleven HEAD requests each,
+            with the server's own time taken as time to first byte minus the TLS handshake minus one round trip,
+            giving 57.2 ms for the front page and 55.6 ms for a path that has never been served. An earlier version used 185 ms for the page, which was the same
+            measurement with the TLS handshake and a round trip left inside it.
           </li>
           <li>
             <strong>The honeytoken has nowhere to report.</strong> Minting a key per requester costs 199 bytes
-            and no worker time, and nothing here receives a use of one. Attribution is the whole point of a
-            honeytoken and it is the half this repository does not have.
+            and the same worker time as answering, and nothing here receives a use of one. Attribution is the
+            whole point of a honeytoken and it is the half this repository does not have.
           </li>
         </ul>
       </section>

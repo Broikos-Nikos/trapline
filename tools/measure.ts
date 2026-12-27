@@ -22,7 +22,7 @@
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { DEFENCES, DEFENCE_TITLES, REEL_DELAY_MS, bomb } from './defences.ts'
+import { DEFENCES, DEFENCE_TITLES, FRONT_CONTROLLER_MS, REEL_DELAY_MS, bomb } from './defences.ts'
 import type { Defence } from './defences.ts'
 import { VISITOR_WORK_MS, startHarness } from './server.ts'
 import { attack, stats, visit } from './load.ts'
@@ -47,6 +47,17 @@ const arg = (name: string, fallback: number): number => {
 
 /** The two plans: a small shared host, and a generous one. */
 export const POOL_SIZES = [10, 40]
+
+/**
+ * The two shapes of host, and the reason the matrix runs twice.
+ *
+ * 50 ms is the measured server time of a missing path on broikos.gr, where a
+ * rewrite rule sends everything unknown to the same front controller as the
+ * page. 0 is a static host, or a trap written into the web server's own
+ * configuration, which never reaches PHP. The first version of this measurement
+ * had only the second shape and called it a 404. TRL-A2.
+ */
+export const BASE_WORK_MS = [FRONT_CONTROLLER_MS, 0]
 const WINDOW_MS = arg('window', 15_000)
 
 /*
@@ -55,6 +66,13 @@ const WINDOW_MS = arg('window', 15_000)
  * abandoned at the end of it, which is what the earlier ten second window did.
  */
 const DELAY_SWEEP_MS = [250, 1000, 3000, REEL_DELAY_MS]
+
+/*
+ * What this site really sent for a probe, from the trace rather than from a
+ * constant: total bytes over total probes. The artefact and the number
+ * describing it are one thing or they are two claims.
+ */
+const NOT_FOUND_BYTES_FROM_TRACE = Math.round(trace.bytes / trace.probes)
 const VISITOR_EVERY_MS = 250
 const ATTACK_CONCURRENCY = 64
 
@@ -74,6 +92,7 @@ type Run = {
   title: string
   poolSize: number
   delayMs: number
+  baseWorkMs: number
   attack: Awaited<ReturnType<typeof attack>> | null
   visitor: ReturnType<typeof stats> & {
     asked: number
@@ -89,6 +108,10 @@ type Run = {
     probesFinished: number
     stillHeldAtEnd: number
     bytesToProbes: number
+    /** Slot seconds spent on probes. The defender's cost of the defence. */
+    probeSlotSeconds: number
+    /** Slot seconds spent serving the page. Not the defence's cost, and not in the column. */
+    visitorSlotSeconds: number
     slotSeconds: number
     peakQueue: number
     queuedWaitSeconds: number
@@ -101,11 +124,19 @@ type Run = {
   }
 }
 
-async function run(defence: Defence | 'control', poolSize: number, delayOverrideMs?: number): Promise<Run> {
+async function run(
+  defence: Defence | 'control',
+  poolSize: number,
+  options: { delayMs?: number; baseWorkMs?: number } = {},
+): Promise<Run> {
+  const baseWorkMs = options.baseWorkMs ?? FRONT_CONTROLLER_MS
+  const delayOverrideMs = options.delayMs
   const harness = await startHarness({
     defence: defence === 'control' ? 'notfound' : defence,
     poolSize,
     delayMs: delayOverrideMs ?? REEL_DELAY_MS,
+    baseWorkMs,
+    notFoundBytes: NOT_FOUND_BYTES_FROM_TRACE,
   })
   const attacking =
     defence === 'control'
@@ -123,8 +154,16 @@ async function run(defence: Defence | 'control', poolSize: number, delayOverride
   const counts = harness.counts
 
   const slotSeconds = Math.round(counts.slotMs) / 1000
+  /*
+   * The defender column is probe slots only. With one total, the control run
+   * read 11.247 slot seconds with no attacker at all, and the plain 404 read
+   * 11.36 under 1,680 probes: the figure was the visitor's own page renders and
+   * every ratio built on it was wrong by three orders of magnitude. TRL-A1.
+   */
+  const probeSlotSeconds = Math.round(counts.slotMsProbes) / 1000
+  const visitorSlotSeconds = Math.round(counts.slotMsVisitors) / 1000
   const probes = counts.probes
-  const perThousand = probes === 0 ? 0 : Math.round(((slotSeconds / probes) * 1000 + Number.EPSILON) * 10) / 10
+  const perThousand = probes === 0 ? 0 : Math.round(((probeSlotSeconds / probes) * 1000 + Number.EPSILON) * 100) / 100
 
   /*
    * What the defence lets the host answer: the pool divided by how long one
@@ -132,7 +171,7 @@ async function run(defence: Defence | 'control', poolSize: number, delayOverride
    * and it is computed from the slot seconds actually spent rather than from
    * the delay setting, so a run that never finished a request says so.
    */
-  const heldSecondsEach = probes === 0 ? 0 : slotSeconds / probes
+  const heldSecondsEach = probes === 0 ? 0 : probeSlotSeconds / probes
   const canAnswer = heldSecondsEach === 0 ? Infinity : Math.round((poolSize / heldSecondsEach) * 10) / 10
 
   return {
@@ -140,6 +179,7 @@ async function run(defence: Defence | 'control', poolSize: number, delayOverride
     title: defence === 'control' ? 'nobody attacking' : DEFENCE_TITLES[defence],
     poolSize,
     delayMs: defence === 'delay' ? (delayOverrideMs ?? REEL_DELAY_MS) : 0,
+    baseWorkMs,
     attack: attackResult,
     visitor: {
       ...stats(visitorResult.ttfbMs),
@@ -156,6 +196,8 @@ async function run(defence: Defence | 'control', poolSize: number, delayOverride
       probesFinished: counts.probesFinished,
       stillHeldAtEnd: counts.stillHeldAtEnd,
       bytesToProbes: counts.bytesToProbes,
+      probeSlotSeconds,
+      visitorSlotSeconds,
       slotSeconds,
       peakQueue: counts.peakQueue,
       queuedWaitSeconds: Math.round(counts.queuedWaitMs) / 1000,
@@ -174,18 +216,21 @@ const built = await bomb()
 console.log(`  ${(built.wire.length / 1024 / 1024).toFixed(2)} MB on the wire, ${(built.unpacked / 1024 / 1024 / 1024).toFixed(2)} GB unpacked`)
 
 const runs: Run[] = []
-for (const poolSize of POOL_SIZES) {
-  runs.push(await run('control', poolSize))
-  console.log(`control, pool ${poolSize}: visitor median ${runs.at(-1)!.visitor.medianMs} ms`)
-  for (const defence of DEFENCES) {
-    const r = await run(defence, poolSize)
-    runs.push(r)
-    console.log(
-      `${defence.padEnd(9)} pool ${String(poolSize).padStart(2)}: ` +
-        `visitor ${r.visitor.served}/${r.visitor.asked} served (${r.visitor.refused} refused, ${r.visitor.gaveUp} gave up), ` +
-        `median ${r.visitor.medianMs} ms, probes taken ${r.server.probes}, finished ${r.server.probesFinished}, ` +
-        `slot seconds ${r.server.slotSeconds}`,
-    )
+for (const baseWorkMs of BASE_WORK_MS) {
+  console.log(`\n--- a probe costs ${baseWorkMs} ms before the defence does anything ---`)
+  for (const poolSize of POOL_SIZES) {
+    runs.push(await run('control', poolSize, { baseWorkMs }))
+    console.log(`control, pool ${poolSize}: visitor median ${runs.at(-1)!.visitor.medianMs} ms`)
+    for (const defence of DEFENCES) {
+      const r = await run(defence, poolSize, { baseWorkMs })
+      runs.push(r)
+      console.log(
+        `${defence.padEnd(9)} pool ${String(poolSize).padStart(2)}: ` +
+          `visitor ${r.visitor.served}/${r.visitor.asked} served (${r.visitor.refused} refused, ${r.visitor.gaveUp} gave up), ` +
+          `median ${r.visitor.medianMs} ms, probes taken ${r.server.probes}, finished ${r.server.probesFinished}, ` +
+          `probe slot seconds ${r.server.probeSlotSeconds} of ${r.server.slotSeconds}`,
+      )
+    }
   }
 }
 
@@ -199,7 +244,7 @@ for (const poolSize of POOL_SIZES) {
  */
 const sweep: Run[] = []
 for (const delayMs of DELAY_SWEEP_MS) {
-  const r = await run('delay', POOL_SIZES[0], delayMs)
+  const r = await run('delay', POOL_SIZES[0], { delayMs })
   sweep.push(r)
   console.log(
     `delay ${String(delayMs).padStart(5)} ms pool ${POOL_SIZES[0]}: ` +
@@ -219,6 +264,8 @@ const capture = {
   attackConcurrency: ATTACK_CONCURRENCY,
   attackPerSecond: trace.fastestBurstPerSecond,
   poolSizes: POOL_SIZES,
+  baseWorkMs: BASE_WORK_MS,
+  notFoundBytes: NOT_FOUND_BYTES_FROM_TRACE,
   reelDelayMs: REEL_DELAY_MS,
   trace: {
     probes: trace.probes,

@@ -1,19 +1,19 @@
 # trapline
 
-**A plain 404 served 59 of 59 visitors. The twelve second delay served 1 of 59, and 58 of them waited ten
+**A plain 404 served 60 of 60 visitors. The twelve second delay served 1 of 60, and 59 of them waited ten
 seconds and left.**
 
 Live page: https://broikos-nikos.github.io/trapline/
 
-Five answers a server can give a request for a file that never existed, each one measured against a real
-attack trace while somebody tries to read the page. The attacker's side of a bot trap is the part that gets
-published. This measures the other side.
+Five answers a server can give a request for a file that never existed, each one measured on a model of a
+worker pool of 10 while somebody tries to read the page. The attacker's side of a bot trap is the part that
+gets published. This measures both.
 
 ```bash
 npm install
 npm run build      # typecheck, six gates, then the bundle
 npm run verify     # the built page in a browser
-npm run measure    # re-record docs/capture.json, about six minutes on a quiet machine
+npm run measure    # re-record docs/capture.json, about ten minutes on a quiet machine
 ```
 
 ---
@@ -37,43 +37,54 @@ the way Apache prefork, PHP-FPM and Passenger behave. A real attack trace is rep
 **112 requests in one second**, the fastest burst one site's own access log holds, for fifteen seconds, while
 a visitor asks for the page every 250 ms and gives up after ten.
 
+It runs at two shapes of host. On the site this started from, a rewrite rule sends every path that is not a
+real file to the same front controller as the page, so a probe runs the framework: 55.6 ms of server time
+against the page's 57.2 ms, measured live. A static host, or a trap in the web server's own configuration,
+pays none of it. The table below is the framework shape at ten workers, with the forty worker delay beside
+it; the page carries all twenty four runs.
+
 | defence and pool | visitors served | gave up | median ms, of those served | probes finished | worker seconds per 1,000 probes | bytes per probe |
 |---|---|---|---|---|---|---|
-| notfound 10 | 59 of 59 | 0 | 190.4 | 1,680 | 6.8 | 9 |
-| delay 10 | 1 of 59 | 58 | 198.3 | 20 | 8273.5 | 6 |
-| maze 10 | 59 of 59 | 0 | 187.9 | 1,679 | 6.7 | 700 |
-| bomb 10 | 60 of 60 | 0 | 193.4 | 1,680 | 7.2 | 3,645,110 |
-| token 10 | 59 of 59 | 0 | 189.5 | 1,680 | 6.8 | 199 |
-| delay 40 | 41 of 60 | 19 | 5122.8 | 79 | 9519.4 | 7 |
-
-The full twelve runs, the delay sweep, the client table and the compression table are on the page and in
-`docs/capture.json`.
+| no attack 10 | 59 of 59 | 0 | 63.4 | 0 | 0 | 0 |
+| notfound 10 | 60 of 60 | 0 | 63.7 | 1,679 | 63.14 | 3,639 |
+| delay 10 | 1 of 60 | 59 | 64 | 20 | 8290.1 | 6 |
+| maze 10 | 60 of 60 | 0 | 63.5 | 1,679 | 63.03 | 696 |
+| bomb 10 | 59 of 59 | 0 | 76.4 | 1,676 | 62.04 | 3,636,431 |
+| token 10 | 60 of 60 | 0 | 63.5 | 1,680 | 63.02 | 199 |
+| delay 40 | 42 of 60 | 18 | 4934.1 | 80 | 9381.81 | 7 |
 
 ## What the numbers say
 
-**The delay works, on both of you.** It took the attacker from 111.9 requests a second to **0.7 requests a
-second**, which is what it is for. It also cost 8,273.5 worker seconds per thousand probes against 6.8 for a
-404, 1,217 times as much, and 58 of 59 visitors gave up waiting. Widening the pool from ten workers to forty
-moved the visitor from 1 of 59 to 41 of 60 and the median wait to 5,122.8 ms: four times the hosting buys a
-page that takes 27.1 times as long as the same page with nobody attacking it.
+**The delay works, on both of you.** It took the attacker from 111.4 requests a second to **0.7 requests a
+second**, which is what it is for. It also cost 8290.1 worker seconds per 1,000 probes against the
+63.14 worker seconds per 1,000 probes answering costs, 131.3 times as much, and 59 of 60 visitors gave up
+waiting. Widening the pool from ten workers to forty moved the visitor from 1 of 60 to 42 of 60 and the median
+wait to 4934.1 ms, which is 77.6 times what the same pool serves with nobody attacking: four times the hosting to be
+unusable more slowly.
 
-**There is no free hold.** The same defence swept on the ten worker pool: 250 ms takes the page from 190.4 ms
-to 1,545 ms, one second takes it to 6,134.6 ms, and somewhere between one and three seconds the site stops
+**There is no free hold.** The same defence swept on the ten worker pool: 250 ms takes the page from 63.4 ms
+to 1833 ms, one second takes it to 6109.3 ms, and somewhere between one and three seconds the site stops
 answering at all, with 58 of 60 visitors gone at three seconds. A quarter of a second is not a tarpit and it
-already costs 8.1 times the wait, and a one second hold 32.2 times.
+is already 28.9 times the wait.
 
-**The maze and the fake keys are nearly free.** 700 bytes a probe and 199 bytes a probe, at the same worker
-cost as a plain 404, with every visitor served at the usual 190 ms. If anything here is worth deploying it is
+**Answering is not free either, which is the measurement nobody takes.** On the framework shape an answered
+probe costs 63.14 worker seconds per 1,000 probes; on a static host the same answer costs
+0.06 worker seconds per 1,000 probes. That is a factor of 1052.3, and it leaves a pool of ten able to answer
+158.4 probes a second where a static host answers 168,000. The advice to stop answering with a 404 is aimed at
+a cost the rewrite rule is producing, not the 404.
+
+**The maze and the fake keys are nearly free.** 696 bytes a probe and 199 bytes a probe at the same worker
+time as answering, with every visitor served at the usual 63 ms. If anything here is worth deploying it is
 these two, and the honeytoken only once there is somewhere for an alert to arrive.
 
-**The bomb is paid for by the host.** 3,645,110 bytes a probe, 405,012 times a 404, and 1,680 of them in
-fifteen seconds is 5,840.1 MB out of the host: eight minutes of a 100 Mbit uplink. The ratio the video claims
-needs a payload of repeated zero bytes, measured at 1028.5 to 1; a plausible SQL dump gives 294.3 to 1. And
-three of the five clients tested sent no Accept-Encoding and decoded nothing, so for them the trap was 3.48 MB
-and a fraction of a second.
+**The bomb is paid for by the host.** 3,645,110 bytes a probe against the 3,639 bytes a probe a framework 404
+sends, and 1,676 of them in fifteen seconds is 5812.3 MB out of the host: eight minutes of a 100 Mbit uplink.
+The ratio the video claims needs a payload of repeated zero bytes, measured at 1028.5 to 1; a plausible SQL
+dump gives 294.3 to 1. And three of the five clients tested sent no Accept-Encoding and decoded nothing, so
+for them the trap was 3.48 MB and a hundredth of a second.
 
-**The hostile traffic was never the expensive part.** The trace is 5,251 probes over 20.3 days, 259 a day,
-19,429,941 bytes in total, under a megabyte a day. The declared crawlers on the same site over the same window
+**The hostile traffic was never the expensive part.** The trace is 5,210 probes over 20.3 days, 257 a day,
+18,958,997 bytes in total, under a megabyte a day. The declared crawlers on the same site over the same window
 cost 1.3 GB, seventy times as much.
 
 ## What is not modelled
@@ -85,9 +96,10 @@ cost 1.3 GB, seventy times as much.
   memory speed. A real uplink is the first thing the bomb saturates.
 - **One attacker, politely.** One client, 64 connections, one machine. A real swarm makes the delay's
   arithmetic worse and nothing else better.
-- **The page cost, 185 ms.** Measured rather than chosen: five requests to the real site gave a median time to
-  first byte of 250 ms with 65 ms of it in the TCP connect, and eleven requests to the same site served
-  locally gave a median of 210 ms.
+- **The page cost, 57 ms, and the probe cost, 56 ms.** Measured rather than chosen, by `tools/measure-site.ts`
+  into `data/site-timings.json`: eleven HEAD requests each, with the server's own time taken as time to first
+  byte minus the TLS handshake minus one round trip, giving 57.2 ms for the front page and 55.6 ms for a path that
+  has never been served.
 - **The honeytoken has nowhere to report.** Attribution is the point of one, and it is the half this
   repository does not have.
 
@@ -96,7 +108,12 @@ cost 1.3 GB, seventy times as much.
 **Nothing here is deployed to a live site.** The rule that separates a page from a trap is a whitelist two
 paths wide, `/` and `/robots.txt`: everything else is answered by the defence. That is correct in a harness
 and would put every page nobody listed into a tarpit on a real site, which is the first thing to fix before
-any of this touches a host. `check:paths` holds both halves, the behaviour and the shape of the rule.
+any of this touches a host. `check:paths` holds both halves, the behaviour and the shape of the rule, and
+asks for the real paths with a query string and as Googlebot as well, because a rule that strips neither is a
+rule that traps `/?utm_source=x` and the crawler the video promises to leave alone.
+
+The trace carries its own instance of that risk: 41 requests in it were for files the site served when it ran
+WordPress, and they are excluded rather than replayed as attacks.
 
 Nothing was sent to the site the video is about. Its claims are cited as claims.
 
@@ -104,10 +121,11 @@ Nothing was sent to the site the video is about. Its claims are cited as claims.
 
 ```
 tools/defences.ts    the five answers and the pool
-tools/server.ts      one server, the whitelist, and the counters
+tools/server.ts      one server, the whitelist, the framework cost and the counters
 tools/load.ts        the attacker and the visitor, both on node:http
 tools/measure.ts     the matrix, the sweep, and docs/capture.json
 tools/make-trace.ts  a private access log turned into data/trace.json
+tools/measure-site.ts  the live page and a missing path, timed into data/site-timings.json
 tools/clients.ts     one bomb, five clients, who unpacks it
 tools/ratios.ts      what gzip achieves, by payload
 ```
@@ -119,6 +137,19 @@ install a cost to measure it. `deps-cap.json` holds the installed tree and may o
 The trace is anonymised before it is committed: paths and counts, no address, no user agent, no per request
 timestamp. The log itself stays private, which is also why `make-trace.ts` carries its own copy of the probe
 patterns and records their hash in the trace.
+
+## What the audit changed
+
+The first version of this measurement was wrong twice, and both are worth knowing before trusting the rest:
+
+- **The defender column was the visitor.** Slot time was counted in one total, so the cost of the defence
+  included the page renders happening beside it. The control run with no attacker at all spent 11.247 slot
+  seconds and the plain 404 under 1,680 probes spent 11.36: the difference is the defence, and the published
+  figure was the sum. Probe slots and visitor slots are counted separately now, and the page carries both.
+- **A 404 was assumed free.** The harness answered a probe with nine bytes and no work, which is what one PHP
+  file answers with, not what a site does with an unknown path. On this host it runs the framework. Both the
+  work and the body come from measurement now: 56 ms from `data/site-timings.json`, and the 3,639 bytes a probe
+  the log itself records.
 
 ## Licence
 

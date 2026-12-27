@@ -18,7 +18,10 @@
  */
 
 import { execFile } from 'node:child_process'
+import { rmSync, statSync } from 'node:fs'
 import { request } from 'node:http'
+import { tmpdir } from 'node:os'
+import { resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { startHarness } from './server.ts'
 
@@ -33,6 +36,9 @@ export type ClientResult = {
 }
 
 const seconds = (from: number) => Math.round((performance.now() - from) / 10) / 100
+
+/** What the socket carried, measured by the client that decodes nothing. */
+let wireBytes = 0
 
 async function nodeHttp(url: string, path: string): Promise<ClientResult> {
   const base = new URL(url)
@@ -53,7 +59,7 @@ async function nodeHttp(url: string, path: string): Promise<ClientResult> {
     bytesSeen: bytes,
     seconds: seconds(started),
     decompressed: false,
-    note: 'sends no Accept-Encoding and decodes nothing, so it sees the wire bytes',
+    note: 'sends no Accept-Encoding and decodes nothing, so what it counted is the wire itself',
   }
 }
 
@@ -73,26 +79,42 @@ async function nodeFetch(url: string, path: string): Promise<ClientResult> {
     client: 'node fetch',
     bytesSeen: n,
     seconds: seconds(started),
-    decompressed: true,
+    decompressed: n > wireBytes,
     note: 'sends Accept-Encoding: gzip, deflate and unpacks the response before the caller sees it',
   }
 }
 
+/**
+ * curl, measured by what lands on disk rather than by what it reports.
+ *
+ * TRL-A7. The first version passed `--compressed` and then recorded
+ * `decompressed: compressed`, which is the flag being asserted back, and beside
+ * it printed curl's own `size_download`, which is the compressed size either
+ * way. So the row said "unpacked it: yes" next to a number proving nothing. The
+ * body is written to a file now and the file is measured: a client that
+ * unpacked a gigabyte has a gigabyte on disk.
+ */
 async function curlClient(url: string, path: string, compressed: boolean): Promise<ClientResult> {
-  const args = ['-s', '-o', process.platform === 'win32' ? 'NUL' : '/dev/null', '-w', '%{size_download} %{time_total}']
+  const out = resolve(tmpdir(), `trapline-curl-${compressed ? 'z' : 'raw'}-${process.pid}.bin`)
+  const args = ['-s', '-o', out, '-w', '%{size_download} %{time_total}']
   if (compressed) args.push('--compressed')
   args.push(`${url}${path}`)
   const started = performance.now()
-  const { stdout } = await run('curl', args, { maxBuffer: 1024 * 1024 })
-  const [size, time] = stdout.trim().split(/\s+/).map(Number)
-  return {
-    client: compressed ? 'curl --compressed' : 'curl',
-    bytesSeen: size,
-    seconds: Math.round(time * 100) / 100 || seconds(started),
-    decompressed: compressed,
-    note: compressed
-      ? 'asks for gzip and decodes it, so the download it reports is the unpacked size'
-      : 'the default: no Accept-Encoding, no decoding, and the file it saves is still compressed',
+  try {
+    const { stdout } = await run('curl', args, { maxBuffer: 1024 * 1024 })
+    const [reported, time] = stdout.trim().split(/\s+/).map(Number)
+    const onDisk = statSync(out).size
+    return {
+      client: compressed ? 'curl --compressed' : 'curl',
+      bytesSeen: onDisk,
+      seconds: Math.round(time * 100) / 100 || seconds(started),
+      decompressed: onDisk > reported,
+      note: compressed
+        ? `asks for gzip and unpacks it: it reported ${reported.toLocaleString('en-US')} bytes downloaded and wrote ${onDisk.toLocaleString('en-US')} to disk`
+        : `the default: no Accept-Encoding and no decoding, so the ${onDisk.toLocaleString('en-US')} bytes it saved are still compressed`,
+    }
+  } finally {
+    rmSync(out, { force: true })
   }
 }
 
@@ -117,8 +139,9 @@ async function pythonUrllib(url: string, path: string): Promise<ClientResult> {
       client: 'python urllib',
       bytesSeen: size,
       seconds: time || seconds(started),
-      decompressed: false,
-      note: 'the standard library default: no Accept-Encoding and no decoding',
+      /* Measured, not assumed: what it counted against what the wire carried. */
+      decompressed: size > wireBytes,
+      note: `the standard library default: no Accept-Encoding and no decoding, so it counted the ${size.toLocaleString('en-US')} bytes on the wire`,
     }
   } catch (error) {
     return {
@@ -131,13 +154,21 @@ async function pythonUrllib(url: string, path: string): Promise<ClientResult> {
   }
 }
 
-/** One bomb each, from a server with a pool wide enough that nobody queues. */
+/**
+ * One bomb each, from a server with a pool wide enough that nobody queues.
+ *
+ * The wire size is taken first, by the client that decodes nothing, and every
+ * other row is compared against it. "Unpacked it" is then a measurement: it
+ * means this client counted more bytes than the socket carried.
+ */
 export async function measureClients(): Promise<ClientResult[]> {
-  const harness = await startHarness({ defence: 'bomb', poolSize: 8 })
+  const harness = await startHarness({ defence: 'bomb', poolSize: 8, baseWorkMs: 0 })
   try {
     const path = '/backup.sql.gz'
+    const raw = await nodeHttp(harness.url, path)
+    wireBytes = raw.bytesSeen
     return [
-      await nodeHttp(harness.url, path),
+      raw,
       await nodeFetch(harness.url, path),
       await curlClient(harness.url, path, false),
       await curlClient(harness.url, path, true),

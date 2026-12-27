@@ -22,7 +22,17 @@
 import { createServer } from 'node:http'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { setTimeout as sleep } from 'node:timers/promises'
-import { DEFENCES, NOT_FOUND_BODY, Pool, REEL_DELAY_MS, bomb, maze, token } from './defences.ts'
+import {
+  DEFENCES,
+  FRONT_CONTROLLER_BYTES,
+  FRONT_CONTROLLER_MS,
+  NOT_FOUND_BODY,
+  Pool,
+  REEL_DELAY_MS,
+  bomb,
+  maze,
+  token,
+} from './defences.ts'
 import type { Defence } from './defences.ts'
 
 /** The page a visitor is here for: small, static, and the thing being protected. */
@@ -33,7 +43,11 @@ export const VISITOR_PAGE =
 export type Counts = {
   defence: Defence
   delayMs: number
+  baseWorkMs: number
+  notFoundBytes: number
   poolSize: number
+  slotMsProbes: number
+  slotMsVisitors: number
   probes: number
   probesFinished: number
   stillHeldAtEnd: number
@@ -57,12 +71,21 @@ export type Harness = {
 /**
  * The work answering a real request costs, in milliseconds of a worker's time.
  *
- * Measured rather than chosen, and measured on the site this question is about.
- * At tick 276, five requests to https://broikos.gr/ from this machine gave a
- * median time to first byte of 250 ms with 65 ms of it in the TCP connect, and
- * eleven requests to the same site served by this machine's own PHP gave a
- * median of 210 ms. Both put the page at roughly 185 ms of a worker's time, so
- * that is the number, and the page and the README both say where it came from.
+ * Measured on the site this question is about, and measured again after the
+ * auditor took the first figure apart. TRL-A3.
+ *
+ * The first version said 185 ms, from a median time to first byte of 250 ms with
+ * the TCP connect subtracted. That leaves the TLS handshake and a request round
+ * trip inside the number, so it was mostly the Atlantic. `tools/measure-site.ts`
+ * takes it properly, eleven HEAD requests each, and writes
+ * `data/site-timings.json`, which `check:model` holds this constant to:
+ *
+ *   https://broikos.gr/                        57.2 ms
+ *   https://broikos.gr/<a path never served>   55.6 ms
+ *
+ * The local copy was no help and is not used: this machine serves the same site
+ * from three different entry points at 194.2, 11.4 and 6.9 ms, which says more
+ * about the local tree than about the host.
  *
  * It is a sleep rather than a spin. A worker holding a slot is a process that is
  * occupied, and the other workers keep running: a spin loop here would block the
@@ -70,17 +93,28 @@ export type Harness = {
  * machine. CPU contention between workers is named in the limits as not
  * modelled.
  */
-export const VISITOR_WORK_MS = 185
+export const VISITOR_WORK_MS = 57
 
 export async function startHarness(options: {
   defence: Defence
   poolSize: number
   delayMs?: number
+  /**
+   * What answering any probe costs before the defence does anything: the
+   * framework a rewrite rule sends it to. 50 ms is the measured cost of a
+   * missing path on broikos.gr; 0 is a static host, or a trap written into the
+   * web server's own configuration, which never reaches PHP.
+   */
+  baseWorkMs?: number
+  /** The body a framework's 404 is, in bytes. The runs pass the trace's own average. */
+  notFoundBytes?: number
   /** A queue this deep is the listen backlog: past it the server refuses rather than waits. */
   backlog?: number
 }): Promise<Harness> {
   const { defence, poolSize } = options
   const delayMs = options.delayMs ?? REEL_DELAY_MS
+  const baseWorkMs = options.baseWorkMs ?? FRONT_CONTROLLER_MS
+  const notFoundBytes = options.notFoundBytes ?? FRONT_CONTROLLER_BYTES
   const backlog = options.backlog ?? 128
   if (!DEFENCES.includes(defence)) throw new Error(`unknown defence ${defence}`)
 
@@ -88,7 +122,11 @@ export async function startHarness(options: {
   const counts: Counts = {
     defence,
     delayMs,
+    baseWorkMs,
+    notFoundBytes,
     poolSize,
+    slotMsProbes: 0,
+    slotMsVisitors: 0,
     probes: 0,
     probesFinished: 0,
     stillHeldAtEnd: 0,
@@ -116,9 +154,22 @@ export async function startHarness(options: {
     const ip = req.socket.remoteAddress ?? 'unknown'
     counts.probes++
 
+    /*
+     * The framework runs first, whatever the answer is. On a site whose rewrite
+     * rule sends every unknown path to one front controller, this is what a
+     * probe costs before anybody has decided to be clever about it.
+     */
+    if (baseWorkMs > 0) await sleep(baseWorkMs)
+
     if (defence === 'notfound') {
-      const body = Buffer.from(NOT_FOUND_BODY)
-      res.writeHead(404, { 'content-type': 'text/plain', 'content-length': body.length })
+      /*
+       * The body a framework's 404 page actually is: 3,700 bytes, the average
+       * across the 5,251 probes in the trace. Nine bytes was a single PHP file
+       * answering one endpoint, and using it made the bytes column flattering by
+       * a factor of 411.
+       */
+      const body = Buffer.alloc(notFoundBytes, ' ')
+      res.writeHead(404, { 'content-type': 'text/html; charset=utf-8', 'content-length': body.length })
       res.end(body)
       counts.bytesToProbes += body.length
       return
@@ -178,7 +229,7 @@ export async function startHarness(options: {
       return
     }
 
-    void pool.take().then(async (release) => {
+    void pool.take(real ? 'visitor' : 'probe').then(async (release) => {
       try {
         if (real) await answerVisitor(res)
         else {
@@ -212,6 +263,8 @@ export async function startHarness(options: {
        */
       counts.stillHeldAtEnd = pool.settle().stillHeld
       counts.slotMs = pool.slotMs
+      counts.slotMsProbes = pool.slotMsBy.probe
+      counts.slotMsVisitors = pool.slotMsBy.visitor
       counts.queuedWaitMs = pool.queuedWaitMs
       counts.peakQueue = pool.peakQueue
       await new Promise<void>((ok) => {

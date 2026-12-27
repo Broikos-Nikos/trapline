@@ -45,16 +45,28 @@ type Run = {
   defence: string
   poolSize: number
   delayMs: number
+  baseWorkMs: number
   attack: { achievedPerSecond: number } | null
   visitor: { served: number; asked: number; gaveUp: number; medianMs: number; gaveUpAfterMs: number }
   server: { probesFinished: number; slotSeconds: number }
   derived: { slotSecondsPerThousandProbes: number; bytesPerProbe: number }
 }
 
+const runs = capture.runs as Run[]
+const at = (defence: string, pool: number, baseWorkMs: number) =>
+  runs.find((r) => r.defence === defence && r.poolSize === pool && r.baseWorkMs === baseWorkMs)!
+
+/** The two shapes of host the matrix runs at: a framework site, and a static one. */
+const PHP = capture.baseWorkMs[0] as number
+const STATIC = capture.baseWorkMs[1] as number
+
 /* ---------- the tables, rebuilt ---------- */
 
+/** Which shape of host a run is: a framework answers a missing path, a static one does not. */
+const shape = (r: Run) => (r.baseWorkMs > 0 ? 'framework' : 'static')
+
 const runRow = (r: Run) =>
-  `<tr><td>${r.defence === 'control' ? 'no attack' : r.defence} ${r.poolSize}</td>` +
+  `<tr><td>${r.defence === 'control' ? 'no attack' : r.defence} ${r.poolSize}</td><td>${shape(r)}</td>` +
   `<td>${r.visitor.served} of ${r.visitor.asked}</td><td>${r.visitor.gaveUp}</td>` +
   `<td>${r.visitor.served ? r.visitor.medianMs : '-'}</td><td>${group(r.server.probesFinished)}</td>` +
   `<td>${r.derived.slotSecondsPerThousandProbes}</td><td>${group(r.derived.bytesPerProbe)}</td></tr>`
@@ -88,6 +100,58 @@ for (const row of wanted) {
 if (missing > 3) fail(`${missing} table rows in total disagree with docs/capture.json`)
 if (missing === 0) console.log(`  ok      all ${wanted.length} table rows on the page are rebuilt from docs/capture.json`)
 
+/*
+ * The README's table, which nothing held at all. TRL-A4: the auditor changed
+ * 8273.5, the multiple, the slowdown, the megabytes and a whole served count in
+ * it, and this gate exited 0 five times, because it only ever read index.html.
+ *
+ * The README shows a subset of the runs rather than all of them, so the rows are
+ * matched rather than rebuilt: any row whose first cell names a run is held to
+ * every cell of that run. A row naming a run that does not exist fails, which is
+ * the other half: a table can lie by inventing a row as easily as by editing one.
+ */
+const README_COLUMNS = ['served', 'gaveUp', 'medianMs', 'probesFinished', 'slotSecondsPerThousandProbes', 'bytesPerProbe'] as const
+const readmeRows = readmeRaw.split('\n').filter((line) => /^\| *[a-z]+(?: [a-z]+)? \d+ *\|/.test(line))
+let readmeBad = 0
+for (const line of readmeRows) {
+  const cells = line.split('|').slice(1, -1).map((cell) => cell.trim())
+  /*
+   * The pool is the last token and the name is everything before it, because
+   * "no attack 10" is two words and the first version read "attack" as the pool
+   * size and skipped the row entirely. A row this gate cannot parse is a row
+   * nothing holds.
+   */
+  const words = cells[0].split(/\s+/)
+  const pool = words.at(-1)
+  const name = words.slice(0, -1).join(' ')
+  const defence = name === 'no attack' ? 'control' : name
+  const run = runs.find((r) => r.defence === defence && r.poolSize === Number(pool) && r.baseWorkMs === PHP)
+  if (!run) {
+    readmeBad++
+    fail(`the README has a row for ${cells[0]} and the recording has no such run at ${PHP} ms`, line.trim().slice(0, 90))
+    continue
+  }
+  const expected = [
+    `${run.visitor.served} of ${run.visitor.asked}`,
+    String(run.visitor.gaveUp),
+    run.visitor.served ? String(run.visitor.medianMs) : '-',
+    group(run.server.probesFinished),
+    String(run.derived.slotSecondsPerThousandProbes),
+    group(run.derived.bytesPerProbe),
+  ]
+  for (let i = 0; i < expected.length; i++) {
+    if (cells[i + 1] !== expected[i]) {
+      readmeBad++
+      fail(
+        `the README row for ${cells[0]} says ${JSON.stringify(cells[i + 1] ?? '')} for ${README_COLUMNS[i]}`,
+        `the recording says ${JSON.stringify(expected[i])}`,
+      )
+    }
+  }
+}
+if (readmeRows.length === 0) fail('the README has no table of runs, so its figures are held by nothing')
+else if (readmeBad === 0) console.log(`  ok      all ${readmeRows.length} run rows in the README agree with docs/capture.json, cell by cell`)
+
 /* ---------- the prose ---------- */
 
 /** Every number the recording holds, in both the spellings a page uses. */
@@ -112,28 +176,45 @@ const take = (n: number) => {
     }
   }
 }
+/* The measured inputs, so a page quoting them is quoting a committed file. */
+const timings = JSON.parse(readFileSync(resolve(root, 'data/site-timings.json'), 'utf8'))
+
 const walk = (value: unknown) => {
   if (typeof value === 'number') take(value)
   else if (Array.isArray(value)) value.forEach(walk)
   else if (value && typeof value === 'object') Object.values(value).forEach(walk)
 }
 walk(capture)
+walk(timings)
 
 /*
  * The arithmetic the prose does on top of the recording. Each one is computed
  * here rather than trusted, so a sentence saying "1,217 times as much" fails
  * when the runs behind it move.
  */
-const runs = capture.runs as Run[]
-const at = (defence: string, pool: number) => runs.find((r) => r.defence === defence && r.poolSize === pool)!
-const bomb10 = at('bomb', 10)
-const delay10 = at('delay', 10)
-const notfound10 = at('notfound', 10)
-take(Math.round(delay10.derived.slotSecondsPerThousandProbes / notfound10.derived.slotSecondsPerThousandProbes))
-take(Math.round(bomb10.derived.bytesPerProbe / notfound10.derived.bytesPerProbe))
-const bombMb = Math.round((bomb10.derived.bytesPerProbe * bomb10.server.probesFinished) / 1024 / 1024 / 10) / 10 * 10
-take(bombMb)
-take(Math.round((bomb10.derived.bytesPerProbe * bomb10.server.probesFinished) / 1024 / 1024))
+const bomb10 = at('bomb', 10, PHP)
+const delay10 = at('delay', 10, PHP)
+const notfound10 = at('notfound', 10, PHP)
+const bombStatic = at('bomb', 10, STATIC)
+const notfoundStatic = at('notfound', 10, STATIC)
+
+const ratio = (a: number, bb: number) => Math.round((a / bb) * 10) / 10
+take(ratio(delay10.derived.slotSecondsPerThousandProbes, notfound10.derived.slotSecondsPerThousandProbes))
+take(ratio(delay10.derived.slotSecondsPerThousandProbes, notfoundStatic.derived.slotSecondsPerThousandProbes))
+take(ratio(notfound10.derived.slotSecondsPerThousandProbes, notfoundStatic.derived.slotSecondsPerThousandProbes))
+take(ratio(bombStatic.derived.slotSecondsPerThousandProbes, notfoundStatic.derived.slotSecondsPerThousandProbes))
+take(ratio(bomb10.derived.bytesPerProbe, notfound10.derived.bytesPerProbe))
+
+/*
+ * Megabytes the bomb runs sent. TRL-A6: the first version computed this as
+ * Math.round(x / 10) / 10 * 10, which is a rounding to the nearest ten with a
+ * division left in it, and it produced 584 for a page saying 5,840.1. The figure
+ * on the page was then held by nothing but its own entry in the allow list
+ * below, which is the shape this gate exists to refuse.
+ */
+const bombBytesSent = bomb10.derived.bytesPerProbe * bomb10.server.probesFinished
+take(Math.round((bombBytesSent / 1024 / 1024) * 10) / 10)
+take(Math.round(bombBytesSent / 1024 / 1024))
 
 /*
  * The slowdowns the prose quotes, each a median against the control median of
@@ -141,9 +222,9 @@ take(Math.round((bomb10.derived.bytesPerProbe * bomb10.server.probesFinished) / 
  * slower", because the workspace gate check-multiples refuses the second form:
  * an increment of a decrease is not a quantity.
  */
-const control10 = at('control', 10)
-const control40 = at('control', 40)
-const delay40 = at('delay', 40)
+const control10 = at('control', 10, PHP)
+const control40 = at('control', 40, PHP)
+const delay40 = at('delay', 40, PHP)
 take(Math.round((delay40.visitor.medianMs / control40.visitor.medianMs) * 10) / 10)
 for (const swept of capture.sweep as Run[]) {
   if (swept.visitor.served > swept.visitor.asked / 2) {
@@ -160,7 +241,6 @@ const ALLOWED = new Map<string, string>([
   ['1,024', 'the ratio the video claims, which the measurement is against'],
   ['1.3', 'GB of declared crawler traffic over the same window, from the phase A table on the log'],
   ['0.01', 'the resolution the client timings are rounded to'],
-  ['5,840.1', 'megabytes the bomb runs sent, computed from bytes per probe and probes finished'],
 ])
 
 const prose = pageRaw
@@ -223,6 +303,31 @@ if (!page.includes(`${delay10.attack?.achievedPerSecond} requests a second`)) {
 }
 if (!readme.includes(`${delay10.attack?.achievedPerSecond} requests a\nsecond`) && !readme.includes(`${delay10.attack?.achievedPerSecond} requests a second`)) {
   fail('README.md does not state what the delay held the attacker to')
+}
+
+/*
+ * Figures tied to the sentence they belong to. TRL-A5: the orphan check above
+ * holds the page's vocabulary rather than its arithmetic, so "against 6.8" could
+ * be edited to 6.7, which is another run's own figure, and pass. Each phrase
+ * here is built from one named run, so a sentence has to carry the number of the
+ * thing it is about.
+ */
+const phrases: Array<[string, string]> = [
+  ['what a framework 404 costs in worker time', `${notfound10.derived.slotSecondsPerThousandProbes} worker seconds per 1,000 probes`],
+  ['what the delay costs in worker time', `${delay10.derived.slotSecondsPerThousandProbes} worker seconds per 1,000 probes`],
+  ['what a static 404 costs in worker time', `${notfoundStatic.derived.slotSecondsPerThousandProbes} worker seconds per 1,000 probes`],
+  /*
+   * The static run, not the framework one: four of its 1,680 probes were still
+   * in flight when the window closed, so its bytes per probe is an average over
+   * a run that was cut rather than the size of the answer. The bomb's own size
+   * is what the prose is about.
+   */
+  ['the bomb in bytes a probe', `${group(bombStatic.derived.bytesPerProbe)} bytes a probe`],
+  ['the framework 404 in bytes a probe', `${group(notfound10.derived.bytesPerProbe)} bytes a probe`],
+]
+for (const [what, text] of phrases) {
+  if (!page.includes(text)) fail(`index.html does not state ${what}`, JSON.stringify(text))
+  if (!readme.includes(text)) fail(`README.md does not state ${what}`, JSON.stringify(text))
 }
 
 if (failed > 0) {

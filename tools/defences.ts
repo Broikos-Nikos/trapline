@@ -52,12 +52,52 @@ export const DEFENCE_TITLES: Record<Defence, string> = {
 export const REEL_DELAY_MS = 12_000
 
 /**
- * The body a 404 carries here: nine bytes, which is what broikos.gr's own
- * remote endpoint answers with and what phase A counted 886 times in its log.
- * A server's own styled 404 page is an order of magnitude larger, and the
- * difference matters for the bytes column.
+ * What a missing path actually costs on the site this question is about.
+ *
+ * The first version answered a probe with nine bytes and no work, on the
+ * reasoning that a 404 is free. Nine bytes is what broikos.gr's own remote wipe
+ * endpoint answers with, which is a single PHP file and not what the site does
+ * with an unknown path. The auditor found the rewrite rule: `.htaccess` sends
+ * everything that is not a real file to the same front controller as the page,
+ * so a probe runs the framework. TRL-A2.
+ *
+ * Measured live on 27 December, eleven HEAD requests each, server time taken as
+ * time to first byte minus the pre transfer time minus one round trip, so the
+ * TLS handshake and the network are out of it:
+ *
+ *   the front page        55.1 ms
+ *   a path that has never existed   50.5 ms
+ *
+ * A missing path costs 92 percent of what the page costs. And the body is not
+ * nine bytes either: across the 5,251 probes in the trace the host sent 3,700
+ * bytes a probe on average, which is a framework's 404 page.
+ *
+ * Both are parameters rather than constants, because a trap written into the web
+ * server's own configuration never reaches PHP and pays none of it. The matrix
+ * runs at both: `baseWorkMs` 50 for a site like this one, and 0 for a static
+ * host that answers a missing path itself.
  */
 export const NOT_FOUND_BODY = 'Not found'
+
+/**
+ * The measured server time of a missing path, in milliseconds, rounded from
+ * `data/site-timings.json`, which `tools/measure-site.ts` writes and
+ * `check:model` holds this constant to. One measurement, one file, one number:
+ * the first version of the page quoted a figure from a shell session nobody
+ * could reproduce beside a figure from this tool, which is two claims about one
+ * thing.
+ */
+export const FRONT_CONTROLLER_MS = 56
+
+/**
+ * The default size of a framework's 404 body, in bytes.
+ *
+ * A default only: the runs pass the figure the committed trace itself gives,
+ * `bytes / probes`, so the body the harness sends is the size this site really
+ * sent rather than a number somebody liked. Nine bytes, which the first version
+ * used, is one PHP file answering one endpoint.
+ */
+export const FRONT_CONTROLLER_BYTES = 3639
 
 /**
  * One megabyte on the wire, a gigabyte once unpacked, which is the ratio the
@@ -156,11 +196,26 @@ export function token(ip: string, path: string): { body: string; id: string } {
  * estimated from the delay setting, because a run that saturates spends less
  * than the arithmetic predicts and the difference is the interesting part.
  */
+export type SlotKind = 'probe' | 'visitor'
+
 export class Pool {
   size: number
   free: number
   waiting: Array<() => void> = []
   slotMs = 0
+  /**
+   * Slot time by who spent it, which is the whole defender column.
+   *
+   * The first version kept one total, and the auditor read the control run off
+   * it: with no attacker at all, ten workers spent 11.247 slot seconds in a
+   * fifteen second window, and the plain 404 under 1,680 probes spent 11.36.
+   * The difference is 0.113 seconds, so a 404 costs about 0.07 slot seconds per
+   * thousand probes and the 6.8 the page printed was the visitor's own page
+   * renders counted as the cost of the defence. Every comparison built on it was
+   * wrong, including "1,217 times as much" and "the same worker cost as a plain
+   * 404". TRL-A1.
+   */
+  slotMsBy: Record<SlotKind, number> = { probe: 0, visitor: 0 }
   peakQueue = 0
   granted = 0
   queuedWaitMs = 0
@@ -176,7 +231,7 @@ export class Pool {
    * `settle` closes the open ones at the end of a run so a held slot is counted
    * as held.
    */
-  open = new Map<number, number>()
+  open = new Map<number, { since: number; kind: SlotKind }>()
   private ticket = 0
 
   constructor(size: number) {
@@ -184,7 +239,7 @@ export class Pool {
     this.free = size
   }
 
-  async take(): Promise<() => void> {
+  async take(kind: SlotKind): Promise<() => void> {
     const asked = performance.now()
     if (this.free === 0) {
       this.peakQueue = Math.max(this.peakQueue, this.waiting.length + 1)
@@ -195,14 +250,16 @@ export class Pool {
     const got = performance.now()
     this.queuedWaitMs += got - asked
     const id = this.ticket++
-    this.open.set(id, got)
+    this.open.set(id, { since: got, kind })
     let released = false
     return () => {
       if (released) return
       released = true
-      const since = this.open.get(id)
-      if (since !== undefined) {
-        this.slotMs += performance.now() - since
+      const held = this.open.get(id)
+      if (held !== undefined) {
+        const spent = performance.now() - held.since
+        this.slotMs += spent
+        this.slotMsBy[held.kind] += spent
         this.open.delete(id)
       }
       this.free++
@@ -211,12 +268,14 @@ export class Pool {
     }
   }
 
-  /** Count every slot still held, as held. Called once, when a run ends. */
+  /** Count every slot still held, as held, against whoever is holding it. */
   settle(): { stillHeld: number } {
     const now = performance.now()
     let stillHeld = 0
-    for (const [id, since] of this.open) {
-      this.slotMs += now - since
+    for (const [id, held] of this.open) {
+      const spent = now - held.since
+      this.slotMs += spent
+      this.slotMsBy[held.kind] += spent
       this.open.delete(id)
       stillHeld++
     }
