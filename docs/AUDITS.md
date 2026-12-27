@@ -7,11 +7,11 @@ repository was built and before anything was published. It produced a findings f
 each one; the fixes were separate work afterwards, and two of them changed what the project says rather than
 how it says it.
 
-**17 findings, 17 closed, 0 open**, from three passes, as of 2026-12-27.
+**18 findings, 18 closed, 0 open**, from four passes, as of 2026-12-27.
 
 ## `TRL`, the audit passes
 
-17 findings, 17 closed.
+18 findings, 18 closed.
 
 | id | severity | status | finding |
 |---|---|---|---|
@@ -32,6 +32,7 @@ how it says it.
 | `TRL-B4` | low | fixed, tick 276 | A list of strings tested with `path.includes` passed both halves of the whitelist rule: the source rule refused a regular expression tested against the path, so a list of strings with the whitelist line commented out got through, and the behaviour half missed it as well. Any test of the path against anything is refused now, regex, includes, match, startsWith, some or find. The rule has to be the two names. |
 | `TRL-C1` | high | fixed, tick 276 | The shape comparison cancelled the same way the timing one did, so three traps on real paths passed. Fixing `TRL-B2` made the timing ceiling independent of the server and left status, body and encoding compared against a reference started from the same `server.ts`: a trap in the branch both of them share is in the reference as well. Three got through: GPTBot served the maze on `/`, GPTBot served the 3,645,110 byte bomb on `/`, and `/robots.txt` served the maze to every agent. `VISITOR_PAGE` was imported at the top of the gate and never compared to anything. A real answer is held to the literal page now, GET with the body byte for byte and no content-encoding, HEAD with no body, both carrying the page's own content-type and content-length, and no reference server is started at all. All three fail. |
 | `TRL-C2` | low | fixed, tick 276 | A ratio printed past the precision of its own denominator. 1265.4 was 63.27 over 0.05, and 0.05 is itself a rounding: anything between 0.045 and 0.055 gives a ratio between 1,150 and 1,406. From the counters it is 1312.2, and both documents say about 1,300 now, computed from slot seconds per probe rather than from the rounded column beside them. |
+| `TRL-C3` | low | fixed, tick 276 | A trap written into `VISITOR_PAGE` is one the safety gate agrees with. Every real answer is held to that constant, so fake keys appended to the page passed and replacing the page with an endless directory listing passed, both of them with the gate exiting 0. Pinning the bytes would catch both and go stale on every honest change to the page, so the property is held instead: a page is under a kilobyte, is not a gzip stream, is not the not found body, and is neither of the two strings a defence answers with, all of them imported from `defences.ts` so that a sixth defence is one import away from being covered. Four breaks fail it. |
 
 ## One note on the two highs
 
