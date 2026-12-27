@@ -1,0 +1,8243 @@
+{
+  "note": "Anonymised from one site's access log. Paths and counts only: no address, no agent, no per request timestamp.",
+  "listHash": "419ba927b0b7f88a",
+  "linesRead": 133226,
+  "probes": 5251,
+  "bytes": 19429941,
+  "distinctSources": 255,
+  "fastestBurstPerSecond": 112,
+  "windowDays": 20.3,
+  "probesPerDay": 259,
+  "paths": [
+    {
+      "path": "/wp-login.php",
+      "count": 1851,
+      "matched": "2: /wp-login"
+    },
+    {
+      "path": "/(X(A))/:%E2%80%9D,1)%E2%80%A8%23If%20P=0%E2%80%A8End%20Sub%E2%80%A8Shared%20Sub",
+      "count": 286,
+      "matched": "15: ../"
+    },
+    {
+      "path": "/.env",
+      "count": 48,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/.git/config",
+      "count": 48,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/config.json",
+      "count": 34,
+      "matched": "6: /config.json"
+    },
+    {
+      "path": "/(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20",
+      "count": 32,
+      "matched": "15: ../"
+    },
+    {
+      "path": "/.env.production",
+      "count": 19,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.local",
+      "count": 16,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/xmlrpc.php",
+      "count": 15,
+      "matched": "8: /xmlrpc.php"
+    },
+    {
+      "path": "/.git/HEAD",
+      "count": 14,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/wp-json/wc/store/v1/products",
+      "count": 13,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/.env.backup",
+      "count": 12,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.bak",
+      "count": 12,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/appsettings.json",
+      "count": 12,
+      "matched": "6: /appsettings.json"
+    },
+    {
+      "path": "/wp-config.php.bak",
+      "count": 12,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/.env.old",
+      "count": 11,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.save",
+      "count": 10,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/wp-admin/css/",
+      "count": 10,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/el/config.json",
+      "count": 9,
+      "matched": "6: /config.json"
+    },
+    {
+      "path": "/fr/config.json",
+      "count": 9,
+      "matched": "6: /config.json"
+    },
+    {
+      "path": "/wp-content/uploads/2022/10/loop_video3.mp4",
+      "count": 9,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/.aws/credentials",
+      "count": 8,
+      "matched": "7: /.aws"
+    },
+    {
+      "path": "/.env.development",
+      "count": 8,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.test",
+      "count": 8,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/de/config.json",
+      "count": 8,
+      "matched": "6: /config.json"
+    },
+    {
+      "path": "/info.php",
+      "count": 8,
+      "matched": "8: /info.php"
+    },
+    {
+      "path": "/it/config.json",
+      "count": 8,
+      "matched": "6: /config.json"
+    },
+    {
+      "path": "/wp-content/admin.php",
+      "count": 8,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/hellopress/wp_filemanager",
+      "count": 8,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/hellopress/wp_filemanager.php",
+      "count": 8,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/.env.prod",
+      "count": 7,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/actuator/env",
+      "count": 7,
+      "matched": "9: /actuator"
+    },
+    {
+      "path": "/es/config.json",
+      "count": 7,
+      "matched": "6: /config.json"
+    },
+    {
+      "path": "/laravel/.env",
+      "count": 7,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/wp-content/index.php",
+      "count": 7,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/.docker/config.json",
+      "count": 6,
+      "matched": "6: /config.json"
+    },
+    {
+      "path": "/admin/controller/extension/extension/",
+      "count": 6,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/config/.env",
+      "count": 6,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/core/.env",
+      "count": 6,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/phpinfo.php",
+      "count": 6,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/secrets.json",
+      "count": 6,
+      "matched": "6: /secrets.json"
+    },
+    {
+      "path": "/test.php",
+      "count": 6,
+      "matched": "8: /test.php"
+    },
+    {
+      "path": "/wp-admin/admin-ajax.php",
+      "count": 6,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/index.php",
+      "count": 6,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-content/debug.log",
+      "count": 6,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/fix/up",
+      "count": 6,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/translatepress-multilingual/readme.txt",
+      "count": 6,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-json/batch/v1",
+      "count": 6,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-login",
+      "count": 6,
+      "matched": "2: /wp-login"
+    },
+    {
+      "path": "/_profiler/phpinfo",
+      "count": 5,
+      "matched": "9: /_profiler"
+    },
+    {
+      "path": "/.aws/config",
+      "count": 5,
+      "matched": "7: /.aws"
+    },
+    {
+      "path": "/.env.dev",
+      "count": 5,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.dist",
+      "count": 5,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.docker",
+      "count": 5,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.production.local",
+      "count": 5,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.staging",
+      "count": 5,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.txt",
+      "count": 5,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.vscode/sftp.json",
+      "count": 5,
+      "matched": "7: /.vscode"
+    },
+    {
+      "path": "/admin/.env",
+      "count": 5,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/api/.env",
+      "count": 5,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/app/.env",
+      "count": 5,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/backend/.env",
+      "count": 5,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/backup.sql.gz",
+      "count": 5,
+      "matched": "4: /backup.sql.gz"
+    },
+    {
+      "path": "/config.php",
+      "count": 5,
+      "matched": "6: /config.php"
+    },
+    {
+      "path": "/config.yaml",
+      "count": 5,
+      "matched": "6: /config.yaml"
+    },
+    {
+      "path": "/config.yml",
+      "count": 5,
+      "matched": "6: /config.yml"
+    },
+    {
+      "path": "/owa/auth/logon.aspx",
+      "count": 5,
+      "matched": "12: /owa/"
+    },
+    {
+      "path": "/public/.env",
+      "count": 5,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/webui/",
+      "count": 5,
+      "matched": "10: /webui"
+    },
+    {
+      "path": "/wp-admin/filefuns",
+      "count": 5,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/filefuns.php",
+      "count": 5,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/images/index.php",
+      "count": 5,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/js/index.php",
+      "count": 5,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/maint/index.php",
+      "count": 5,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/moddofuns.php",
+      "count": 5,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/user/user/cache",
+      "count": 5,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/user/user/cache.php",
+      "count": 5,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-content/moddofuns",
+      "count": 5,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/moddofuns.php",
+      "count": 5,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/my-calendar/readme.txt",
+      "count": 5,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2023/03/Screenshot_2.png",
+      "count": 5,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/GreenShift/settings_backup.json",
+      "count": 5,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/.env.backup1",
+      "count": 4,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.backup2",
+      "count": 4,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.ci",
+      "count": 4,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.example",
+      "count": 4,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.json",
+      "count": 4,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.live",
+      "count": 4,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.php",
+      "count": 4,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.preprod",
+      "count": 4,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.remote",
+      "count": 4,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.sample",
+      "count": 4,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.stage",
+      "count": 4,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.swp",
+      "count": 4,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.uat",
+      "count": 4,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.yaml",
+      "count": 4,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.yml",
+      "count": 4,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.ssh/id_rsa",
+      "count": 4,
+      "matched": "7: /.ssh"
+    },
+    {
+      "path": "/.wp-config.php.swp",
+      "count": 4,
+      "matched": "5: .swp"
+    },
+    {
+      "path": "//2019/wp-includes/wlwmanifest.xml",
+      "count": 4,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "//blog/wp-includes/wlwmanifest.xml",
+      "count": 4,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "//cms/wp-includes/wlwmanifest.xml",
+      "count": 4,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "//news/wp-includes/wlwmanifest.xml",
+      "count": 4,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "//shop/wp-includes/wlwmanifest.xml",
+      "count": 4,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "//site/wp-includes/wlwmanifest.xml",
+      "count": 4,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "//sito/wp-includes/wlwmanifest.xml",
+      "count": 4,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "//test/wp-includes/wlwmanifest.xml",
+      "count": 4,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "//web/wp-includes/wlwmanifest.xml",
+      "count": 4,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "//website/wp-includes/wlwmanifest.xml",
+      "count": 4,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "//wordpress/wp-includes/wlwmanifest.xml",
+      "count": 4,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "//wp-content/plugins/fix/up.php",
+      "count": 4,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "//wp-includes/wlwmanifest.xml",
+      "count": 4,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "//wp/wp-includes/wlwmanifest.xml",
+      "count": 4,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "//wp1/wp-includes/wlwmanifest.xml",
+      "count": 4,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "//wp2/wp-includes/wlwmanifest.xml",
+      "count": 4,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/application/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/aws/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/bin/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/cd/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/cgi-bin/upgrade/index.php",
+      "count": 4,
+      "matched": "10: /cgi-bin"
+    },
+    {
+      "path": "/ci/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/cms/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/credentials.json",
+      "count": 4,
+      "matched": "6: /credentials.json"
+    },
+    {
+      "path": "/crm/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/dev/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/en/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/erp/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/gcp/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/job/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/k8s/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/lab/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/lib/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/old/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/opt/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/panel/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/qa/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/server/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/ses/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/src/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/tmp/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/uat/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/v1/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/v2/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/v3/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/var/www/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/var/www/html/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/vendor/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/vue/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/web/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/wp-admin/",
+      "count": 4,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/admin-ajax",
+      "count": 4,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/includes/includes/cache",
+      "count": 4,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/includes/includes/cache.php",
+      "count": 4,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/moddofuns",
+      "count": 4,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-config.php.save",
+      "count": 4,
+      "matched": "5: .save"
+    },
+    {
+      "path": "/wp-config.php.swp",
+      "count": 4,
+      "matched": "5: .swp"
+    },
+    {
+      "path": "/wp-content/",
+      "count": 4,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/babi.php",
+      "count": 4,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/filefuns",
+      "count": 4,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/filefuns.php",
+      "count": 4,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/index.php",
+      "count": 4,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themanager/index.php",
+      "count": 4,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/",
+      "count": 4,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/greenshift/settings_backup.json",
+      "count": 4,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-includes/core.php",
+      "count": 4,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/",
+      "count": 4,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-json/",
+      "count": 4,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/www/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/yii/.env",
+      "count": 4,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/.env.gz",
+      "count": 3,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.orig",
+      "count": 3,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.vercel",
+      "count": 3,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.git/COMMIT_EDITMSG",
+      "count": 3,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/.git/index",
+      "count": 3,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/.git/logs/HEAD",
+      "count": 3,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/.git/packed-refs",
+      "count": 3,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/.npmrc",
+      "count": 3,
+      "matched": "7: /.npmrc"
+    },
+    {
+      "path": "/.ssh/id_dsa",
+      "count": 3,
+      "matched": "7: /.ssh"
+    },
+    {
+      "path": "/.ssh/id_ed25519",
+      "count": 3,
+      "matched": "7: /.ssh"
+    },
+    {
+      "path": "/.vscode/settings.json",
+      "count": 3,
+      "matched": "6: /settings.json"
+    },
+    {
+      "path": "/admin",
+      "count": 3,
+      "matched": "3: /admin"
+    },
+    {
+      "path": "/appsettings.Production.json",
+      "count": 3,
+      "matched": "6: /appsettings.Production.json"
+    },
+    {
+      "path": "/autodiscover/autodiscover.json",
+      "count": 3,
+      "matched": "12: /autodiscover/"
+    },
+    {
+      "path": "/backup.sql",
+      "count": 3,
+      "matched": "4: /backup.sql"
+    },
+    {
+      "path": "/config/secrets.yml",
+      "count": 3,
+      "matched": "6: /secrets.yml"
+    },
+    {
+      "path": "/dump.sql",
+      "count": 3,
+      "matched": "4: /dump.sql"
+    },
+    {
+      "path": "/ecp/Current/exporttool/microsoft.exchange.ediscovery.exporttool.application",
+      "count": 3,
+      "matched": "12: /ecp/"
+    },
+    {
+      "path": "/journal/.git/config",
+      "count": 3,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/payments/config.json",
+      "count": 3,
+      "matched": "6: /config.json"
+    },
+    {
+      "path": "/product/.git/config",
+      "count": 3,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/server-status",
+      "count": 3,
+      "matched": "9: /server-status"
+    },
+    {
+      "path": "/settings.json",
+      "count": 3,
+      "matched": "6: /settings.json"
+    },
+    {
+      "path": "/web.config.bak",
+      "count": 3,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/wp-admin/about.php",
+      "count": 3,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/colors/midnight/media-new",
+      "count": 3,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/colors/midnight/media-new.php",
+      "count": 3,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/edit-tags.php",
+      "count": 3,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/images/about.php",
+      "count": 3,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/install",
+      "count": 3,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/install.php",
+      "count": 3,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/radio.php",
+      "count": 3,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-config.php.old",
+      "count": 3,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/wp-content/a.php",
+      "count": 3,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/admin",
+      "count": 3,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/edit.php",
+      "count": 3,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/mu-plugins/lindex.php",
+      "count": 3,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/",
+      "count": 3,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/ai-engine/readme.txt",
+      "count": 3,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/quickcreator/dupasrala.txt",
+      "count": 3,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/w3-total-cache/readme.txt",
+      "count": 3,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wc-designer-pro/assets/css/wcdp-design.min.css",
+      "count": 3,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-rocket/assets/js/wpr-beacon.js",
+      "count": 3,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/admin.php",
+      "count": 3,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/index.php",
+      "count": 3,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentyfour/index.php",
+      "count": 3,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/",
+      "count": 3,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wpr_shell.php",
+      "count": 3,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-includes/",
+      "count": 3,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/2.php",
+      "count": 3,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/interactivity-api/index.php",
+      "count": 3,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/zeuevdek.php",
+      "count": 3,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-json/wc/store/v1/products/categories",
+      "count": 3,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/_.env.dev",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/_.env.prod",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/_profiler/",
+      "count": 2,
+      "matched": "9: /_profiler"
+    },
+    {
+      "path": "/.anthropic/config.json",
+      "count": 2,
+      "matched": "6: /config.json"
+    },
+    {
+      "path": "/.aws/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/.aws/credentials.bak",
+      "count": 2,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/.aws/credentials.old",
+      "count": 2,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/.aws/ecs-task-credentials.json",
+      "count": 2,
+      "matched": "7: /.aws"
+    },
+    {
+      "path": "/.chalice/config.json",
+      "count": 2,
+      "matched": "6: /config.json"
+    },
+    {
+      "path": "/.circleci/config.yml",
+      "count": 2,
+      "matched": "6: /config.yml"
+    },
+    {
+      "path": "/.claude/settings.json",
+      "count": 2,
+      "matched": "6: /settings.json"
+    },
+    {
+      "path": "/.claude/settings.local.json",
+      "count": 2,
+      "matched": "6: /settings.local.json"
+    },
+    {
+      "path": "/.config.php.swp",
+      "count": 2,
+      "matched": "5: .swp"
+    },
+    {
+      "path": "/.continue/config.json",
+      "count": 2,
+      "matched": "6: /config.json"
+    },
+    {
+      "path": "/.dbeaver/credentials-config.json",
+      "count": 2,
+      "matched": "6: /credentials-config.json"
+    },
+    {
+      "path": "/.docker.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/.dockercfg",
+      "count": 2,
+      "matched": "7: /.dockercfg"
+    },
+    {
+      "path": "/.elasticbeanstalk/config.yml",
+      "count": 2,
+      "matched": "6: /config.yml"
+    },
+    {
+      "path": "/.env.",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.1",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.2",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.3",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.4",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.5",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.anthropic",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.aws",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.back",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.behat",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.build",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.compose",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.config",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.copy",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.debug",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.default",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.defaults",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.dev.example",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.dev.local",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.development.example",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.development.local",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.docker.dev",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.email",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.example-local",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.example2",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.fly",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.heroku",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.heroku.example",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.int",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.js",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.lc",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.local.backup",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.local.bak",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.local.copy",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.local.example",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.local.exported",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.local.old",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.local.orig",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.local.php",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.local.save",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.local.swp",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.local~",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.mail",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.neon",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.ollama",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.openai",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.php.bak",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.postmark",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.prd",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.prod.bak",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.prod.local",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.production.bak",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.production.example",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.production.php",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.project",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.qa",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.railway",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.render",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.sample.php",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.save.1",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.server",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.sh",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.staging.local",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.supabase",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.suspected",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.template",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.test.local",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.testing",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.testing.example",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.tmp",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.vault",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.www",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.zip",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env/",
+      "count": 2,
+      "matched": "0: .env/"
+    },
+    {
+      "path": "/.env/.env",
+      "count": 2,
+      "matched": "0: .env/"
+    },
+    {
+      "path": "/.gem/credentials.yaml",
+      "count": 2,
+      "matched": "6: /credentials.yaml"
+    },
+    {
+      "path": "/.git/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/.htpasswd",
+      "count": 2,
+      "matched": "7: /.htpasswd"
+    },
+    {
+      "path": "/.htpasswd.bak",
+      "count": 2,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/.htpasswd.old",
+      "count": 2,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/.idea/dataSources.xml",
+      "count": 2,
+      "matched": "7: /.idea"
+    },
+    {
+      "path": "/.idea/deployment.xml",
+      "count": 2,
+      "matched": "7: /.idea"
+    },
+    {
+      "path": "/.idea/httpRequests/http-client.cookies",
+      "count": 2,
+      "matched": "7: /.idea"
+    },
+    {
+      "path": "/.idea/httpRequests/http-requests-log.http",
+      "count": 2,
+      "matched": "7: /.idea"
+    },
+    {
+      "path": "/.idea/webServers.xml",
+      "count": 2,
+      "matched": "7: /.idea"
+    },
+    {
+      "path": "/.idea/workspace.xml",
+      "count": 2,
+      "matched": "7: /.idea"
+    },
+    {
+      "path": "/.m2/settings.xml",
+      "count": 2,
+      "matched": "6: /settings.xml"
+    },
+    {
+      "path": "/.mail.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/.smtp.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/.ssh/authorized_keys",
+      "count": 2,
+      "matched": "7: /.ssh"
+    },
+    {
+      "path": "/.ssh/known_hosts",
+      "count": 2,
+      "matched": "7: /.ssh"
+    },
+    {
+      "path": "/.vscode-server/data/Machine/settings.json",
+      "count": 2,
+      "matched": "6: /settings.json"
+    },
+    {
+      "path": "/.vscode/launch.json",
+      "count": 2,
+      "matched": "7: /.vscode"
+    },
+    {
+      "path": "/.vscode/tasks.json",
+      "count": 2,
+      "matched": "7: /.vscode"
+    },
+    {
+      "path": "//2018/wp-includes/wlwmanifest.xml",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "//2020/wp-includes/wlwmanifest.xml",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "//media/wp-includes/wlwmanifest.xml",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/1.sql",
+      "count": 2,
+      "matched": "5: .sql"
+    },
+    {
+      "path": "/2020/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/2021/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/2022/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/2023/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/actions/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/actuator/configprops",
+      "count": 2,
+      "matched": "9: /actuator"
+    },
+    {
+      "path": "/actuator/heapdump",
+      "count": 2,
+      "matched": "9: /actuator"
+    },
+    {
+      "path": "/admin-panel/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/admin/config",
+      "count": 2,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/config.php",
+      "count": 2,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/phpinfo.php",
+      "count": 2,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/administrator/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/administrator/manifests/files/joomla.xml",
+      "count": 2,
+      "matched": "3: /administrator/"
+    },
+    {
+      "path": "/administrator/phpinfo.php",
+      "count": 2,
+      "matched": "3: /administrator/"
+    },
+    {
+      "path": "/ai/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/angular/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/ansible/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/api/dev/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/api/staging/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/api/v1/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/api/v2/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/api/v3/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/app/etc/env.php.bak",
+      "count": 2,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/application.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/apps/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/assets/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/aws.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/aws.env.json",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/azure/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/backup.7z",
+      "count": 2,
+      "matched": "4: /backup.7z"
+    },
+    {
+      "path": "/backup.bak",
+      "count": 2,
+      "matched": "4: /backup.bak"
+    },
+    {
+      "path": "/backup.rar",
+      "count": 2,
+      "matched": "4: /backup.rar"
+    },
+    {
+      "path": "/backup.sql.zip",
+      "count": 2,
+      "matched": "4: /backup.sql.zip"
+    },
+    {
+      "path": "/backup.tar.gz",
+      "count": 2,
+      "matched": "4: /backup.tar.gz"
+    },
+    {
+      "path": "/backup.zip",
+      "count": 2,
+      "matched": "4: /backup.zip"
+    },
+    {
+      "path": "/backup/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/backups.zip",
+      "count": 2,
+      "matched": "4: /backups.zip"
+    },
+    {
+      "path": "/backups/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/backups/database.sql",
+      "count": 2,
+      "matched": "4: /database.sql"
+    },
+    {
+      "path": "/bak/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/BE/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/beta/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/beta/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/blog.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/blog/wp-includes/js/json2.js",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/blog/wp-login",
+      "count": 2,
+      "matched": "2: /wp-login"
+    },
+    {
+      "path": "/blog/wp-login.php",
+      "count": 2,
+      "matched": "2: /wp-login"
+    },
+    {
+      "path": "/bootstrap/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/brevo/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/build/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/buildkite/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/bulk/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/cache/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/cakephp/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/campaign/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/cart/.git/config",
+      "count": 2,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/cgi-bin/printenv.pl",
+      "count": 2,
+      "matched": "10: /cgi-bin"
+    },
+    {
+      "path": "/circleci/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/client/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/cloud/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/codeigniter/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/config_dev.php",
+      "count": 2,
+      "matched": "6: /config_dev.php"
+    },
+    {
+      "path": "/config.dev.json",
+      "count": 2,
+      "matched": "6: /config.dev.json"
+    },
+    {
+      "path": "/config.development.json",
+      "count": 2,
+      "matched": "6: /config.development.json"
+    },
+    {
+      "path": "/config.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/config.inc.php",
+      "count": 2,
+      "matched": "6: /config.inc.php"
+    },
+    {
+      "path": "/config.inc.php.bak",
+      "count": 2,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/config.json.php",
+      "count": 2,
+      "matched": "6: /config.json.php"
+    },
+    {
+      "path": "/config.json.save",
+      "count": 2,
+      "matched": "5: .save"
+    },
+    {
+      "path": "/config.local.json",
+      "count": 2,
+      "matched": "6: /config.local.json"
+    },
+    {
+      "path": "/config.php.bak",
+      "count": 2,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/config.php.old",
+      "count": 2,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/config.php.save",
+      "count": 2,
+      "matched": "5: .save"
+    },
+    {
+      "path": "/config.php.txt",
+      "count": 2,
+      "matched": "6: /config.php.txt"
+    },
+    {
+      "path": "/config.prod.ini",
+      "count": 2,
+      "matched": "6: /config.prod.ini"
+    },
+    {
+      "path": "/config.prod.json",
+      "count": 2,
+      "matched": "6: /config.prod.json"
+    },
+    {
+      "path": "/config.production.json",
+      "count": 2,
+      "matched": "6: /config.production.json"
+    },
+    {
+      "path": "/config.properties.bak",
+      "count": 2,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/config/app/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/config/settings.inc.php",
+      "count": 2,
+      "matched": "6: /settings.inc.php"
+    },
+    {
+      "path": "/configindex.php",
+      "count": 2,
+      "matched": "6: /configindex.php"
+    },
+    {
+      "path": "/configs.json",
+      "count": 2,
+      "matched": "6: /configs.json"
+    },
+    {
+      "path": "/configuration.json",
+      "count": 2,
+      "matched": "6: /configuration.json"
+    },
+    {
+      "path": "/configuration.php",
+      "count": 2,
+      "matched": "6: /configuration.php"
+    },
+    {
+      "path": "/configuration.php.bak",
+      "count": 2,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/configuration.php.old",
+      "count": 2,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/configuration.yml",
+      "count": 2,
+      "matched": "6: /configuration.yml"
+    },
+    {
+      "path": "/control-panel/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/core/app/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/core/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/cpanel/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/credentials.yaml",
+      "count": 2,
+      "matched": "6: /credentials.yaml"
+    },
+    {
+      "path": "/credentials.yml",
+      "count": 2,
+      "matched": "6: /credentials.yml"
+    },
+    {
+      "path": "/cron/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/cronlab/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/current/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/dashboard/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/data.sql",
+      "count": 2,
+      "matched": "5: .sql"
+    },
+    {
+      "path": "/database.bak",
+      "count": 2,
+      "matched": "4: /database.bak"
+    },
+    {
+      "path": "/database.sql",
+      "count": 2,
+      "matched": "4: /database.sql"
+    },
+    {
+      "path": "/database.sql.gz",
+      "count": 2,
+      "matched": "4: /database.sql.gz"
+    },
+    {
+      "path": "/database.zip",
+      "count": 2,
+      "matched": "4: /database.zip"
+    },
+    {
+      "path": "/database/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/db_backup.sql",
+      "count": 2,
+      "matched": "4: /db_backup.sql"
+    },
+    {
+      "path": "/db_backup.sql.gz",
+      "count": 2,
+      "matched": "4: /db_backup.sql.gz"
+    },
+    {
+      "path": "/db.bak",
+      "count": 2,
+      "matched": "4: /db.bak"
+    },
+    {
+      "path": "/db.sql",
+      "count": 2,
+      "matched": "4: /db.sql"
+    },
+    {
+      "path": "/db.sql.gz",
+      "count": 2,
+      "matched": "4: /db.sql.gz"
+    },
+    {
+      "path": "/db.zip",
+      "count": 2,
+      "matched": "4: /db.zip"
+    },
+    {
+      "path": "/db/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/dbdump.sql",
+      "count": 2,
+      "matched": "4: /dbdump.sql"
+    },
+    {
+      "path": "/debug.log",
+      "count": 2,
+      "matched": "9: /debug"
+    },
+    {
+      "path": "/debug.php",
+      "count": 2,
+      "matched": "9: /debug"
+    },
+    {
+      "path": "/deploy/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/dev/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/development/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/dist/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/docker/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/docs/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/drupal/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/dump.sql.gz",
+      "count": 2,
+      "matched": "4: /dump.sql.gz"
+    },
+    {
+      "path": "/dump.zip",
+      "count": 2,
+      "matched": "4: /dump.zip"
+    },
+    {
+      "path": "/elasticsearch/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/email/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/env/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/example.env.txt",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/exapi/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/express/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/frontend/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/gateway/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/github/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/gitlab/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/graphql/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/hosting/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/htdocs/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/htdocs/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/html/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/https://broikos.gr/wp-json/oembed/1.0/embed",
+      "count": 2,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/includes/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/index.php",
+      "count": 2,
+      "matched": "15: ../"
+    },
+    {
+      "path": "/index.php/wp-json/batch/v1",
+      "count": 2,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/info.php.bak",
+      "count": 2,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/infrastructure/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/internal/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/jenkins/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/joomla/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/js/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/kafka/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/kubernetes/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/kyc/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/laravel5/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/live/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/local/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/localhost.sql",
+      "count": 2,
+      "matched": "5: .sql"
+    },
+    {
+      "path": "/logs/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/magento/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/mail/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/mail/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/mailer/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/mailgun/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/mailing/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/mailjet/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/mandrill/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/media/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/microservice/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/mongodb/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/mysql.sql",
+      "count": 2,
+      "matched": "5: .sql"
+    },
+    {
+      "path": "/mysql/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/mysqldump.sql",
+      "count": 2,
+      "matched": "5: .sql"
+    },
+    {
+      "path": "/nest/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/new/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/new/wp-includes/js/json2.js",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/newsletter/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/next/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/nextjs-app/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/node-api/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/node/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/notifications/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/notify/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/nuxt/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/old/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/old/wp-includes/js/json2.js",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/phpinfo.php.bak",
+      "count": 2,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/phpinfo.php.old",
+      "count": 2,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/phpinfo.php.save",
+      "count": 2,
+      "matched": "5: .save"
+    },
+    {
+      "path": "/portal/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/postgres/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/postmark/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/prestashop/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/preview/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/preview/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/private/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/prod/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/production.env.example",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/production/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/project/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/psnlink/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/public_html/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/public_html/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/public/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/qa/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/queue/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/rabbitmq/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/react-app/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/react-app/.env.production",
+      "count": 2,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/react/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/redis/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/redmine/config/configuration.yml",
+      "count": 2,
+      "matched": "6: /configuration.yml"
+    },
+    {
+      "path": "/redmine/config/secrets.yml",
+      "count": 2,
+      "matched": "6: /secrets.yml"
+    },
+    {
+      "path": "/release/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/releases/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/resources/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/rest/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/s3-credentials.bak",
+      "count": 2,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/saas/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/sbin/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/scripts/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/secret.json",
+      "count": 2,
+      "matched": "6: /secret.json"
+    },
+    {
+      "path": "/secrets.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/secrets.yaml",
+      "count": 2,
+      "matched": "6: /secrets.yaml"
+    },
+    {
+      "path": "/secrets.yml",
+      "count": 2,
+      "matched": "6: /secrets.yml"
+    },
+    {
+      "path": "/sender/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/sendgrid.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/sendgrid/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/server-info.php",
+      "count": 2,
+      "matched": "9: /server-info"
+    },
+    {
+      "path": "/server-status.php",
+      "count": 2,
+      "matched": "9: /server-status"
+    },
+    {
+      "path": "/service/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/settings.php",
+      "count": 2,
+      "matched": "6: /settings.php"
+    },
+    {
+      "path": "/settings.xml",
+      "count": 2,
+      "matched": "6: /settings.xml"
+    },
+    {
+      "path": "/shared/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/shop/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/shopify/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/site.sql",
+      "count": 2,
+      "matched": "5: .sql"
+    },
+    {
+      "path": "/site/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/site/all/libraries/mailchimp/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/site/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/sitemaps/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/sites/default/settings.local.php",
+      "count": 2,
+      "matched": "6: /settings.local.php"
+    },
+    {
+      "path": "/sites/default/settings.php",
+      "count": 2,
+      "matched": "6: /settings.php"
+    },
+    {
+      "path": "/sites/default/settings.php.bak",
+      "count": 2,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/slaabid.fr_db.sql",
+      "count": 2,
+      "matched": "5: .sql"
+    },
+    {
+      "path": "/slaabid.fr.sql",
+      "count": 2,
+      "matched": "5: .sql"
+    },
+    {
+      "path": "/slaabid.sql",
+      "count": 2,
+      "matched": "5: .sql"
+    },
+    {
+      "path": "/smtp/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/smtp/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/sparkpost/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/sql.sql",
+      "count": 2,
+      "matched": "4: /sql.sql"
+    },
+    {
+      "path": "/sql/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/srv/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/stage/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/staging/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/staging/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/storage/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/store/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/summit/wp-includes/blocks/group/",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/svelte/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/symfony/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/temp/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/terraform.tfvars.bak",
+      "count": 2,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/terraform/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/test/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/test/config/secrets.yml",
+      "count": 2,
+      "matched": "6: /secrets.yml"
+    },
+    {
+      "path": "/test/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/test/wp-includes/js/json2.js",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/tmp/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/tools/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/transactional/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/travis/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/uat/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/uploads/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/user-panel/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/users.sql",
+      "count": 2,
+      "matched": "5: .sql"
+    },
+    {
+      "path": "/var/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/var/log/debug.log",
+      "count": 2,
+      "matched": "9: /debug"
+    },
+    {
+      "path": "/vite/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/web.config.old",
+      "count": 2,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/webmail/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/wordpress/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/wordpress/wp-includes/js/json2.js",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/worker/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/wp-admin/admin.php",
+      "count": 2,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/colors/blue/a.php",
+      "count": 2,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/edit.php",
+      "count": 2,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/index",
+      "count": 2,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/js/",
+      "count": 2,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/js/admin.php",
+      "count": 2,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/js/widgets/admin.php",
+      "count": 2,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/phpinfo.php",
+      "count": 2,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/worksec.php",
+      "count": 2,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/xmlrpc.php",
+      "count": 2,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-config.bak",
+      "count": 2,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/wp-config.old",
+      "count": 2,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/wp-content/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/wp-content/.fm.php",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/1.php",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/gds.php",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/index",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/languages/",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/mu-plugins/",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/mu-plugins/xmlrc.php",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/NONAME9619.php",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/all-in-one-seo-pack/readme.txt",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/ays-chatgpt-assistant/readme.txt",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/backwpup/readme.txt",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/duplicator/installer/dup-installer/classes/config/class.boot",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/elementskit-lite/readme.txt",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/events-manager/readme.txt",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/fix/up.php",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/kirki/readme.txt",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/litespeed-cache/readme.txt",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/modula-best-grid-gallery/readme.txt",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/seo-local-rank/admin/vendor/datatables/examples/resources/ex",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/the-events-calendar/readme.txt",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/trinity-audio/admin/inc/phpinfo",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/trinity-audio/admin/inc/phpinfo.php",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/truebooker-appointment-booking/main/truebooker-service-price",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wordpress-seo/src/images/Application/library/contentfiles/oe",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-advertise/res.php",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-mail-smtp/vendor_prefixed/paragonie/constant_time_encodin",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-slick-slider-and-image-carousel/templates/templates/error",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/yet-another-related-posts-plugin/includes/yarpp_pro_set_disp",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/about.php",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/index",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/seotheme/db",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/seotheme/db.php",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/tmp/db/wp_options.sql",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2024/04/secrets-of-websites.jpg",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2025/11/amp.php",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2026/01/index.php",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/backup.sql",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/database.sql",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/dump.sql",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/GreenShift/settings_backup.json.bak",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/xmlrc.php",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/worksec.php",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wp-chain-opml.php",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wphb-logs/api-debug.log",
+      "count": 2,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-includes/bk",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/css/",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/fonts/",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/html-api/",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/id3/",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/ID3/index.php",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/images/",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/json2.js",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/tinymce/skins/lightgray/",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/l10n/",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/php-ai-client/third-party/Nyholm/Psr7/Factory/56gdszfersdgf/ckuhykl",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/PHPMailer/",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/rest-api/",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/sitemaps/",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-json",
+      "count": 2,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/gravitysmtp/v1/tests/mock-data",
+      "count": 2,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/lottiefiles/v1/settings/",
+      "count": 2,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/ssa/v1/embed-inner",
+      "count": 2,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/wc/store/v1/cart",
+      "count": 2,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/wp/v2/comments",
+      "count": 2,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/wp/v2/pages",
+      "count": 2,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/wp/v2/pages/1551",
+      "count": 2,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp/wp-includes/js/json2.js",
+      "count": 2,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/www.sql",
+      "count": 2,
+      "matched": "5: .sql"
+    },
+    {
+      "path": "/www/phpinfo.php",
+      "count": 2,
+      "matched": "8: /phpinfo.php"
+    },
+    {
+      "path": "/zend/.env",
+      "count": 2,
+      "matched": "0: .env"
+    },
+    {
+      "path": "/.env.bak2",
+      "count": 1,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.cloudflare",
+      "count": 1,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.contentful",
+      "count": 1,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.forestry",
+      "count": 1,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.netlify",
+      "count": 1,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.prismic",
+      "count": 1,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.sanity",
+      "count": 1,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.env.strapi",
+      "count": 1,
+      "matched": "0: .env."
+    },
+    {
+      "path": "/.git/description",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/.git/FETCH_HEAD",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/.git/hooks/post-commit",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/.git/hooks/pre-commit",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/.git/info",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/.git/objects",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/.git/objects/info",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/.git/objects/pack",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/.git/ORIG_HEAD",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/.git/refs/heads/main",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/.git/refs/heads/master",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/.git/refs/remotes/origin/HEAD",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/.gitignore.old",
+      "count": 1,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/.ssh/config.php.old",
+      "count": 1,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/.ssh/id_ecdsa",
+      "count": 1,
+      "matched": "7: /.ssh"
+    },
+    {
+      "path": "/.ssh/vitest.config.js.template",
+      "count": 1,
+      "matched": "7: /.ssh"
+    },
+    {
+      "path": "/.ssh/wp-config.old.backup",
+      "count": 1,
+      "matched": "7: /.ssh"
+    },
+    {
+      "path": "/.ssh/wp-config.old.local",
+      "count": 1,
+      "matched": "7: /.ssh"
+    },
+    {
+      "path": "/(X(A))/admin/.js/ssssssss/..",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/(X(A))/Admin/.js/ssssssss/..",
+      "count": 1,
+      "matched": "3: /Admin/"
+    },
+    {
+      "path": "/%00.git/%00config",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/%00wp-config.php.bak",
+      "count": 1,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/about/.git/config",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/actuator/health",
+      "count": 1,
+      "matched": "9: /actuator"
+    },
+    {
+      "path": "/actuator/logfile",
+      "count": 1,
+      "matched": "9: /actuator"
+    },
+    {
+      "path": "/admin/app.config.orig",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/config.php.backup",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/config.yml.old",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/database.php._",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/database.sql.sample",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/docker-compose.yml.copy",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/dump.sql.disabled",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/index.html",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/login.asp",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/modules/framework/amp_conf/htdocs/admin/config",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/modules/framework/amp_conf/htdocs/admin/config.php",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/modules/framework/amp_conf/var/www/html/admin/config",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/modules/framework/amp_conf/var/www/html/admin/config.php",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/sftp-config.json.inactive",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/uploads/backup",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/uploads/backup.php",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/admin/webpack.config.js.tmp",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/administrator/",
+      "count": 1,
+      "matched": "3: /administrator/"
+    },
+    {
+      "path": "/administrator/components/com_jce/jce.xml",
+      "count": 1,
+      "matched": "3: /administrator/"
+    },
+    {
+      "path": "/administrator/index",
+      "count": 1,
+      "matched": "3: /administrator/"
+    },
+    {
+      "path": "/administrator/index.php",
+      "count": 1,
+      "matched": "3: /administrator/"
+    },
+    {
+      "path": "/api/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/api/wp-config.old.bak",
+      "count": 1,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/app_dev.php/_profiler/phpinfo",
+      "count": 1,
+      "matched": "9: /_profiler"
+    },
+    {
+      "path": "/app/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/apps/admin/view/default/images/logo.png",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/apps/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/appsettings.Development.json",
+      "count": 1,
+      "matched": "6: /appsettings.Development.json"
+    },
+    {
+      "path": "/assets/.git/config",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/Autodiscover/Autodiscover.xml",
+      "count": 1,
+      "matched": "12: /Autodiscover/"
+    },
+    {
+      "path": "/backup/database.sql",
+      "count": 1,
+      "matched": "4: /database.sql"
+    },
+    {
+      "path": "/backup/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/blog/.git/config",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/blog/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/build/babel.config.js.old",
+      "count": 1,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/cgi-bin/home.tcl",
+      "count": 1,
+      "matched": "10: /cgi-bin"
+    },
+    {
+      "path": "/cgi-bin/login.cgi",
+      "count": 1,
+      "matched": "10: /cgi-bin"
+    },
+    {
+      "path": "/cgi-bin/luci/;stok=/locale",
+      "count": 1,
+      "matched": "10: /cgi-bin"
+    },
+    {
+      "path": "/cgi-bin/magicBox.cgi",
+      "count": 1,
+      "matched": "10: /cgi-bin"
+    },
+    {
+      "path": "/cgi-bin/snapshot.cgi",
+      "count": 1,
+      "matched": "10: /cgi-bin"
+    },
+    {
+      "path": "/cgi-bin/upgrade/termps.php",
+      "count": 1,
+      "matched": "10: /cgi-bin"
+    },
+    {
+      "path": "/cgi-bin/upgrade/txets.php",
+      "count": 1,
+      "matched": "10: /cgi-bin"
+    },
+    {
+      "path": "/cgi-bin/wpx_upl.php",
+      "count": 1,
+      "matched": "10: /cgi-bin"
+    },
+    {
+      "path": "/chat/vitest.config.js.bak",
+      "count": 1,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/cloud/tsconfig.json.old",
+      "count": 1,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/cms/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/config.bak",
+      "count": 1,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/config.json.old",
+      "count": 1,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/config.old",
+      "count": 1,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/config.save",
+      "count": 1,
+      "matched": "5: .save"
+    },
+    {
+      "path": "/config/config.php",
+      "count": 1,
+      "matched": "6: /config.php"
+    },
+    {
+      "path": "/contact/.git/config",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/credentials.bak",
+      "count": 1,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/credentials.old",
+      "count": 1,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/credentials.xml",
+      "count": 1,
+      "matched": "6: /credentials.xml"
+    },
+    {
+      "path": "/crm/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/data/dump.sql",
+      "count": 1,
+      "matched": "4: /dump.sql"
+    },
+    {
+      "path": "/debug/default",
+      "count": 1,
+      "matched": "9: /debug"
+    },
+    {
+      "path": "/demo/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/disclaimer/.git/config",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/django/dump.sql.bak",
+      "count": 1,
+      "matched": "4: /dump.sql.bak"
+    },
+    {
+      "path": "/docker/.ssh/authorized_keys.backup",
+      "count": 1,
+      "matched": "7: /.ssh"
+    },
+    {
+      "path": "/ecp/",
+      "count": 1,
+      "matched": "12: /ecp/"
+    },
+    {
+      "path": "/filemanager/upload.php",
+      "count": 1,
+      "matched": "8: /upload.php"
+    },
+    {
+      "path": "/gatsby-config.js.old",
+      "count": 1,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/includes/config.php",
+      "count": 1,
+      "matched": "6: /config.php"
+    },
+    {
+      "path": "/kcfinder/upload.php",
+      "count": 1,
+      "matched": "8: /upload.php"
+    },
+    {
+      "path": "/laravel/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/lib/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/local/vite.config.js.old",
+      "count": 1,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/origin/.git/config",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/owa/auth/x.js",
+      "count": 1,
+      "matched": "12: /owa/"
+    },
+    {
+      "path": "/packages/config.json.bak",
+      "count": 1,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/panel/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/php/config.json.bak",
+      "count": 1,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/phpmyadmin/",
+      "count": 1,
+      "matched": "3: /phpmyadmin/"
+    },
+    {
+      "path": "/privacy/.git/config",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/protractor/wp-config.php.bak",
+      "count": 1,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/public/static/admin/lib/webuploader/0.1.5/server/preview",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/public/static/admin/lib/webuploader/0.1.5/server/preview.php",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/public/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/remote/info",
+      "count": 1,
+      "matched": "13: /remote/"
+    },
+    {
+      "path": "/remote/login",
+      "count": 1,
+      "matched": "13: /remote/"
+    },
+    {
+      "path": "/research/data/paper-12/../../assets/paper-fonts.css",
+      "count": 1,
+      "matched": "15: ../"
+    },
+    {
+      "path": "/research/data/paper-12/../../assets/paper.css",
+      "count": 1,
+      "matched": "15: ../"
+    },
+    {
+      "path": "/research/data/paper-12/../../corrections.md",
+      "count": 1,
+      "matched": "15: ../"
+    },
+    {
+      "path": "/research/data/paper-12/../../shell-not-system.html",
+      "count": 1,
+      "matched": "15: ../"
+    },
+    {
+      "path": "/research/data/paper-12/../../shell-not-system.pdf",
+      "count": 1,
+      "matched": "15: ../"
+    },
+    {
+      "path": "/secrets.bak",
+      "count": 1,
+      "matched": "5: .bak"
+    },
+    {
+      "path": "/secrets.old",
+      "count": 1,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/sftp-config.json.old",
+      "count": 1,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/shell.php",
+      "count": 1,
+      "matched": "8: /shell.php"
+    },
+    {
+      "path": "/shop/.git/config",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/solutions/.git/config",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/specs/database.sql.bak",
+      "count": 1,
+      "matched": "4: /database.sql.bak"
+    },
+    {
+      "path": "/src/config.php.old",
+      "count": 1,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/staging/wp-config.old.old",
+      "count": 1,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/static/admin/lib/webuploader/0.1.5/server/preview",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/static/admin/lib/webuploader/0.1.5/server/preview.php",
+      "count": 1,
+      "matched": "3: /admin/"
+    },
+    {
+      "path": "/strategy/.git/config",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/summit/wp-content/uploads/2024/09/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/swisst2/admin",
+      "count": 1,
+      "matched": "3: /admin"
+    },
+    {
+      "path": "/terms/.git/config",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/test/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/testing/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/tests/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/tinymce/plugins/responsivefilemanager/filemanager/upload.php",
+      "count": 1,
+      "matched": "8: /upload.php"
+    },
+    {
+      "path": "/upload.php",
+      "count": 1,
+      "matched": "8: /upload.php"
+    },
+    {
+      "path": "/v2/actuator/env",
+      "count": 1,
+      "matched": "9: /actuator"
+    },
+    {
+      "path": "/V2/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/vendor/phpunit/phpunit/LICENSE/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/vendor/phpunit/phpunit/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/vendor/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/vendor/phpunit/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/vendor/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/webpack.config.js.old",
+      "count": 1,
+      "matched": "5: .old"
+    },
+    {
+      "path": "/wordpress/wp-login",
+      "count": 1,
+      "matched": "2: /wp-login"
+    },
+    {
+      "path": "/wordpress/wp-login.php",
+      "count": 1,
+      "matched": "2: /wp-login"
+    },
+    {
+      "path": "/work/.git/config",
+      "count": 1,
+      "matched": "1: .git/"
+    },
+    {
+      "path": "/workspace/drupal/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/wp-admin/0x0.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/admin",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/admin-post",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/admin-post.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/async-upload",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/async-upload-live",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/async-upload-live.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/async-upload.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/admin.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/colors/",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/colors/coffee/async-upload",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/colors/coffee/async-upload.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/colors/ectoplasm/ectoplas/about",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/colors/ectoplasm/ectoplas/about.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/colors/ffdhgmgm",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/colors/ffdhgmgm.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/colors/files/uploads/resources/tmp/ovt/",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/colors/light/load-scripts",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/colors/light/load-scripts.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/colors/modern/link",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/colors/modern/link.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/colors/sunrise/options",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/colors/sunrise/options.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/index",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/index.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/karma_793f",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/karma_793f.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/maxro",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/css/maxro.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/customize",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/customize.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/down",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/down.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/edit",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/edit-tags",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/export",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/export.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/FS2NAC8MzRG",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/FS2NAC8MzRG.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/images/",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/images/index",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/images/x",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/images/x.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/import",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/import.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/includes/",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/includes/downloads/modules/audio/data/povir/admin",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/includes/downloads/modules/audio/data/povir/admin.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/includes/index",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/includes/index.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/includes/jyubhg",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/includes/jyubhg.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/includes/media/resources/build/media/docs/assets/uploads/wneck/",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/includes/Pr/wp-init-tweaks",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/includes/Pr/wp-init-tweaks.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/includes/x/",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/js/index",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/js/polym/rmn/upgrade",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/js/polym/rmn/upgrade.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/js/widgets/backup/",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/js/widgets/interactivity-router/",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/maint/",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/maint/index",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/maint/kk",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/maint/kk.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/media-new",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/media-new.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/meta/",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/network/",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/network/cwclass",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/network/cwclass.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/network/index",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/network/index.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/onpage",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/onpage.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/options",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/options-general",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/options-general.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/options-readinkgs",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/options-readinkgs.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/options.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/plugin-editor",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/plugin-editor.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/plugins",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/plugins.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/post",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/post-new",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/post-new.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/post.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/profile",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/profile.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/setup-config",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/setup-config.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/siDYg8UNxVv",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/siDYg8UNxVv.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/term.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/theme-editor",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/theme-editor.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/themes",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/themes.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/txets",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/txets.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/update.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/upgrade",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/upgrade.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/upload",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/upload.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/user-new",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/user-new.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/user/",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/user/index",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/user/index.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/users",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/users.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/vDKZRL8J4xu",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/vDKZRL8J4xu.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-admin/wpx_upl.php",
+      "count": 1,
+      "matched": "2: /wp-admin"
+    },
+    {
+      "path": "/wp-content/13",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/13.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/ai1wm-backups/tin.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/Aindex.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/app-files",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/app-files.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/backup/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/Bingwing",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/Bingwing.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/cache/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/cache/index",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/cache/index.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/cache/log/000000/minify.log",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/cache/log/000000/pagecache.log",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/congabc",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/congabc.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/connects.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/et-cache/x/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/fonts/poppins/visual-portfolio/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/fonts/worksec.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/init",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/init.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/languages/index",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/languages/index.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/languages/plugins/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/languages/themes/the/performance-tweaks",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/languages/themes/the/performance-tweaks.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/languages/themes/the/wp-load",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/languages/themes/the/wp-load.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/languages/themes/v911",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/languages/themes/v911.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/ll8lI.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/mu-plugins/hbypass.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/mu-plugins/kerang.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/mu-plugins/naviindex.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/mu-plugins/uploads/wp-upgrade.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/option-config.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/pedalion",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/pedalion.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/1-click-migration/ocm_debug.log",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/adaptive-images/adaptive-images-script",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/adaptive-images/adaptive-images-script.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/advanced-llms-txt-generator/assets/css/css_json",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/advanced-llms-txt-generator/assets/css/css_json.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/age-verification/age-verification",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/age-verification/age-verification.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/ait-csv-import-export/admin/upload-handler",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/ait-csv-import-export/admin/upload-handler.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/amco-core/elementor/widget/small-icon-box/Bbmua",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/amco-core/elementor/widget/small-icon-box/Bbmua.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/canto/includes/lib/copy-media",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/canto/includes/lib/copy-media.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/chopslider/get_script/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/classic-editor/js/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/connect-polylang-elementor/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/cookie-law-info/public/public/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/cryptopayment-gateway/vendor/cryptd/ajax",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/cryptopayment-gateway/vendor/cryptd/ajax.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/cryptopayment-gateway/vendor/cryptd/ajax1",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/cryptopayment-gateway/vendor/cryptd/ajax1.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/custom-login-and-signup-widget/content/sn",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/custom-login-and-signup-widget/content/sn.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/dashboard-altcom/abc",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/dashboard-altcom/abc.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/desert-companion/inc/themes/maintenance",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/desert-companion/inc/themes/maintenance.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/duplicator/installer/dup-installer/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/duplicator/installer/dup-installer/main.installer",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/duplicator/installer/dup-installer/main.installer.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/dzs-zoomsounds/savepng",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/dzs-zoomsounds/savepng.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/elementor/lndex",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/elementor/lndex.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/elementor/modules/library/traits/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/fast-optimizer/_logdb",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/fast-optimizer/_logdb.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/fileorganizer/fileorganizer.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/filester/assets/css/wp-yich",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/filester/assets/css/wp-yich.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/fix/connection",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/fix/connection.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/flow-flow-social-streams/flow-flow-debug.log",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/gallery-plugin/upload/php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/gallery-plugin/upload/php.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/gds.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/google-mp3-audio-player/direct_download",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/google-mp3-audio-player/direct_download.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/gravityforms/gravityforms",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/gravityforms/gravityforms.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/index",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/jm/elementor",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/jm/elementor.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/ld-custom-meta/languages/user/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/megamenu/css/admin/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/monitor-backup-62/loader-uctqn",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/monitor-backup-62/loader-uctqn.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/motu.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/mountdev-ai-mcp-connector/readme.txt",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/neoncore-themes/O/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/ninja-forms-uploads/absu",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/ninja-forms-uploads/absu.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/ober-plugin/config",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/ober-plugin/config.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/payments-hubtel/includes/bro.txt",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/planyo-online-reservation-system/readme.txt",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/pnqonpe/index",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/pnqonpe/index.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/pods/init.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/pods/readme.txt",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/pwnd-1/pwnd",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/pwnd-1/pwnd.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/pwnd/pwnd",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/pwnd/pwnd.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/pwnd/ws",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/pwnd/ws.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/quiz-master-next/tests/_support/AcceptanceTester",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/quiz-master-next/tests/_support/AcceptanceTester.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/ser/mari",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/ser/mari.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/sexy-contact-form/includes/fileupload/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/simple-file-list/ee-file-engine",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/simple-file-list/ee-file-engine.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/simple-file-list/ee-upload-engine",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/simple-file-list/ee-upload-engine.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/simple-history/inc/channels/formatters/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/simple/simple",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/simple/simple.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/smart-manager-for-wp-e-commerce/sm/woo-json",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/smart-manager-for-wp-e-commerce/sm/woo-json.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/so-pinyin-slugs/inc/yich",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/so-pinyin-slugs/inc/yich.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/superstorefinder-wp/ssf-wp-admin/pages/exportAjax",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/superstorefinder-wp/ssf-wp-admin/pages/exportAjax.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/tinymce-advanced/mce/visualblocks/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/UpdraafttMotu/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/vdz-call-back/assets/foundation-6.2.3/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/vdz-call-back/assets/js/function",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/vdz-call-back/assets/js/function.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/volvo-truck/Decode/ok",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/volvo-truck/Decode/ok.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/w3-total-cache/pub/sns",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/w3-total-cache/pub/sns.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/woo-country-restrictions-advanced/vendor/freemius/templates/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wordpress-popular-posts/assets/themes/core",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wordpress-popular-posts/assets/themes/core.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-automatic/inc/csv",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-automatic/inc/csv.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-automatic/process_form",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-automatic/process_form.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-autosuggest/autosuggest",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-autosuggest/autosuggest.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-downgrade/languages/inputs",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-downgrade/languages/inputs.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-fastest-cache/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-file-manager/lib/files/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-file-manager/lib/php/connector",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-file-manager/lib/php/connector.minimal",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-file-manager/lib/php/connector.minimal.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-file-manager/lib/php/connector.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-file-upload/pressindex",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-file-upload/pressindex.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-file-upload/wfu_file_downloader",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-file-upload/wfu_file_downloader.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-responsive-images/image_handler",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-responsive-images/image_handler.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-rocket/readme.txt",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wp-time-capsule/wp-tcapsule-bridge/upload/php/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wpbakery-page-builders/dex",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wpbakery-page-builders/dex.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wpcargo/includes/barcode",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wpcargo/includes/barcode.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wpdiscuz/utils/ajax/wpdiscuz-ajax",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wpdiscuz/utils/ajax/wpdiscuz-ajax.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wpforms-lite/templates/admin/empty-states/payments/EmebOa",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wpforms-lite/templates/admin/empty-states/payments/EmebOa.ph",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wpsecurity/404",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/wpsecurity/404.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/yith-woocommerce-badges-m",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/yith-woocommerce-badges-management/includes/compatibility/th",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/plugins/yith-woocommerce-badges-management/plugin-fw/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/pu9.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/startup",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/startup.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/Super2026",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/Super2026.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/38nr8et4/MH",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/38nr8et4/MH.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/autoload_classmap",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/autoload_classmap.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/Avada/includes/plugins/about",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/Avada/includes/plugins/about.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/betheme/muffin-options/svg/select/blog/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/consultstreet/inc/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/covr-wpcom/assets/fonts/manrope",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/covr-wpcom/assets/fonts/manrope.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/digitallaw/assets/animate/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/digitallaw/assets/smoothscroll/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/digitallaw/assets/tm-social-icons/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/Divi/404",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/Divi/404.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/Explorable-child/content-",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/Explorable/content-",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/ExplorableNew/content-",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/Flexible/content-",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/generatepress/assets/css/components/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/matomo-plus-connect/about",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/matomo-plus-connect/about.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/news-portal/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/news-portal/wp-include-updater",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/news-portal/wp-include-updater.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/ober/inc/plugins/admin",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/ober/inc/plugins/admin.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/oceanwp/assets/fonts/fontawesome/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/oceanwp/assets/js/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/oceanwp/content-",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/oceanwp/sass/components/header/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/pagelines/sections/sb_universal/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/theagency/includes/uploadify/uploadify.css",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/themify-ultra/themify/js/admin/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentynineteen/404",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentynineteen/404.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwelve/css/backup/build/sakp/admin",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwelve/css/backup/build/sakp/admin.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentyfive/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentyfive/init-backup",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentyfive/init-backup.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentyfive/styles/typography/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentyone/404",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentyone/404.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentyone/assets/sass/05-blocks/latest-comments/themes",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentyone/assets/sass/05-blocks/latest-comments/themes.",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentyone/template-parts/excerpt/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentyone/template-parts/providers/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentythree/patterns/lndex",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentythree/patterns/lndex.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentythree/Storage",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentythree/Storage.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentythree/styles/styles/fake-plugin",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentythree/styles/styles/fake-plugin.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentytwo/assets/fonts/dm-sans/pomo/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentytwo/assets/images/inputs",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentytwo/assets/images/inputs.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentytwo/assets/Storage",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentytwo/assets/Storage.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentytwo/inc/Storage",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentytwo/inc/Storage.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentytwo/parts/Storage",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentytwo/parts/Storage.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentytwo/Storage",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentytwo/Storage.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentytwo/styles/Storage",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentytwo/styles/Storage.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentytwo/templates/Storage",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/twentytwentytwo/templates/Storage.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/txets",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/txets.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/uncode-child/content-",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/uncode/content-",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/Vertex/content-",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/webcastle/api-num",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/webcastle/api-num.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/wp-aqg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/wp-aqg.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/wp-su",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/wp-su.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/zella-print/style.css",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/zella-shop/style.css",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/zella-style-store/style.css",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/zella-style/style.css",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/zella-web-to-print/style.css",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/themes/zella/style.css",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/tmp/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/tmp/db/wp_comments.sql",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/tmp/db/wp_postmeta.sql",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/tmp/db/wp_posts.sql",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/tmp/db/wp_usermeta.sql",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/tmp/db/wp_users.sql",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/upgrade-temp-backup/plugins/about.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/upgrade-temp-backup/plugins/index.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/upgrade/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/upgrade/class-meta-cache",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/upgrade/class-meta-cache.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/upgrade/index",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/upgrade/index.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads-webpc/plugins/plugin-install",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads-webpc/plugins/plugin-install.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2020/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2021/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2021/12/updraft/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-14-600x1038.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-14.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-15-888x1536.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-16-592x1024.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-18-888x1536.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-20-888x1536.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-20.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-25-888x1536.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-3-888x1536.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-7-600x1038.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-8-592x1024.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/03/broikos.gr-portfolio-888x1536.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/03/broikos.gr-wordpress-development-600x600.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/03/broikos.gr-wordpress-development.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/05/broikos.gr-fbosuccess-600x1038.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/11/broikos.gr-ggwatches-demo-888x1536.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/12/9-reasons-an-eshop-does-not-sell-376x600.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2022/12/broikos.gr-consultant-services.png",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2023/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2023/01/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2023/03/broikos.gr-portfolio-30-600x1038.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2023/03/broikos.gr-portfolio-33-768x1328.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2023/08/9-reasons-an-eshop-does-not-sell-1203x1920.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2023/08/9-reasons-an-eshop-does-not-sell-600x957.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2023/08/9-reasons-an-eshop-does-not-sell.jpg",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2023/08/Mastering-Web-Development-A-Comprehensive-Guide-from",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2023/09/shield.png",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2024/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2025/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2026/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2026/06/breach",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2026/06/breach.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2026/06/byypaslengkap",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2026/06/byypaslengkap.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2026/06/geko",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/2026/06/geko.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/ad",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/assets",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/assets.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/backup/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/cache/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/complianz/snapshots/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/debug.log",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/exported_html_files/cookie.txt",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/fifu-cloud.log",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/fifu-plugin.log",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/formidable/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/gravity_forms/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/greenshift-gs/settings_backup.json",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/greenshift/settings_backup.json.bak",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/GreenShift/settings.json",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/index",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/index.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/maju.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/miniorange-oauth-20-server/error-logs/wp_oauth_server_errors",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/mn",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/mn.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/sites/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/Storage",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/Storage.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/sucuri/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/sureforms/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/temp/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/tmp/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/updraft/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/wc-logs/cache/php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/wc-logs/cache/php.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/wc-logs/xc",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/wc-logs/xc.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/woocommerce_uploads/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/wp-sync-core",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/wp-sync-core.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/wpforms/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/wpforms/tmp/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/wpr_shell.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/uploads/y4ym/yml-for-yandex-market.log",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/w3tc-config/master",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/w3tc-config/master-preview",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/w3tc-config/master-preview.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/w3tc-config/master.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/weeb",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/weeb.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wk",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/worksec",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wp-cloudflare-super-page-cache/config",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wp-cloudflare-super-page-cache/config.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wp-config/link",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wp-config/link.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wp-config/load-scripts",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wp-config/load-scripts.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wp-config/media-new",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wp-config/media-new.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wp-config/upgrade",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wp-config/upgrade.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wp-mange",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wp-mange.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wpvivid_uploads/autoload_classmap",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wpvivid_uploads/autoload_classmap.php",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/wpvivid_uploads/Isolate/mu-plugins/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content/WPvivid_Uploads/Isolate/ocean/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-content452/smush-webp/widgets/",
+      "count": 1,
+      "matched": "2: /wp-content"
+    },
+    {
+      "path": "/wp-includes/abilities-api/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/abilities-api/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/ai-client/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/ai-client/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/assets/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/assets/admin.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/assets/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/assets/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/assets/uploads/vzxmj/admin",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/assets/uploads/vzxmj/admin.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/assets/wp-edeisxtorxx",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/assets/wp-edeisxtorxx.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/assets/x/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/atomlib",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/atomlib.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/backup",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/backup.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/block-bindings/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/block-bindings/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/block-bindings/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/block-patterns/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/block-patterns/11/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/block-patterns/config",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/block-patterns/config.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/block-patterns/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/block-patterns/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/block-supports/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/block-supports/07/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/block-supports/generated-classname-plain",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/block-supports/generated-classname-plain.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/block-supports/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/block-supports/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/audio/audio/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/buttons/buttons/updater-tool",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/buttons/buttons/updater-tool.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/column/column/live-search",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/column/column/live-search.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/comment-author-name/144",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/comment-author-name/144.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/comments-pagination-numbers/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/comments-pagination/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/details/details/install",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/details/details/install.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/image-pic",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/image-pic.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/loginout/wp/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/media-text/alfa-rex.PHP",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/missing/missing/rewrite",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/missing/missing/rewrite.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/post-author/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/post-content-https",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/post-content-https.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/post-title/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/query-pagination/query-pagination/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/search/min",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/search/min.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/separator/separator/akismet",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/separator/separator/akismet.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/shadow-bot",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/blocks/shadow-bot.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/build/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/build/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/build/routes/fonts-home/fonts-home/legacy-support",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/build/routes/fonts-home/fonts-home/legacy-support.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/category-sample",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/category-sample.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/ccc",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/ccc.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/certificates/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/certificates/hung",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/certificates/hung.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/certificates/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/certificates/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/certificates/upgrade-temp-backup/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/class-option-cache",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/class-option-cache.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/class-wp-recovery-mode-link-service-interface",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/class-wp-recovery-mode-link-service-interface.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/class-wp-user-meta-session-tokens-beta",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/class-wp-user-meta-session-tokens-beta.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/class-wpdb-beta",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/class-wpdb-beta.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/collaboration/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/collaboration/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/core",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/css/dist/commands/commands/cache-handler",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/css/dist/commands/commands/cache-handler.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/css/dist/list-reusable-blocks/list-reusable-blocks/class-wp-back",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/css/dist/list-reusable-blocks/list-reusable-blocks/class-wp-back.ph",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/css/dist/patterns/patterns/dark-mode",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/css/dist/patterns/patterns/dark-mode.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/css/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/css/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/customize/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/customize/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/customize/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/customize/sev-e",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/customize/sev-e.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/fonts/foot",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/fonts/foot.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/fonts/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/fonts/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/functions.wp-styles-first",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/functions.wp-styles-first.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/html-api/class-wp-html-processor-state-",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/html-api/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/html-api/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/ID3/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/ID3/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/images/crystal/backup/cache/content/tmp/sqmp/admin",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/images/crystal/backup/cache/content/tmp/sqmp/admin.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/images/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/images/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/interactivity-api/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/interactivity-api/aruba-wpchecker/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/interactivity-api/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/interactivity-api/mian",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/interactivity-api/mian.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/IXR/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/IXR/class-IXR-introspectionserver-first",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/IXR/class-IXR-introspectionserver-first.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/IXR/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/IXR/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/dist/development/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/dist/script-modules/block-editor/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/dist/script-modules/block-library/file/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/imgareaselect/new",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/imgareaselect/new.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/jcrop/jcrop/theme-404",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/jcrop/jcrop/theme-404.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/jquery/jquery.js",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/jquery/ui/ui/theme-comments",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/jquery/ui/ui/theme-comments.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/shadow-bot",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/shadow-bot.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/swfupload/plugins/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/tinymce/plugins/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/tinymce/plugins/charmap/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/tinymce/plugins/wpautoresize/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/tinymce/themes/home",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/tinymce/themes/home.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/tinymce/themes/modern/install",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/tinymce/themes/modern/install.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/tinymce/themes/system",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/tinymce/themes/system.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/tinymce/themes/themes/backup-restore",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/tinymce/themes/themes/backup-restore.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/js/x/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/kir",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/kir.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/l10n/abilities-api/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/l10n/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/l10n/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/php-ai-client/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/php-ai-client/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/php-ai-client/src/Common/Contracts/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/php-ai-client/src/Messages/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/php-ai-client/third-party/Nyholm/assets/tmp/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/php-compat/chosen",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/php-compat/chosen.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/php-compat/images/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/php-compat/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/php-compat/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/PHPMailer/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/PHPMailer/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/pomo/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/pomo/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/pomo/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/random_compat/plugins/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/random_compat/theme-compat/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/random_compat/x/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/Requests/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/Requests/Exception/Transport/maint/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/Requests/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/Requests/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/Requests/Proxy/images/odud/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/Requests/Utility/Utility/wp-blog-header",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/Requests/Utility/Utility/wp-blog-header.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/rest-api/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/rest-api/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/rxzx.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/SimplePie/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/SimplePie/about",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/SimplePie/about.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/SimplePie/HTTP/config",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/SimplePie/HTTP/config.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/SimplePie/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/SimplePie/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/SimplePie/Net/config",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/SimplePie/Net/config.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/SimplePie/Parse/config",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/SimplePie/Parse/config.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/SimplePie/XML/Declaration/php-compat/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/sitemaps/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/sitemaps/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/sitemaps/providers/images/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/sitemaps/wp-conflg",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/sitemaps/wp-conflg.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/sodium_compat/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/sodium_compat/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/sodium_compat/src/Core/AES/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/sodium_compat/x/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/Storage",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/Storage.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/style-engine/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/style-engine/7FO/style/css/env-check",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/style-engine/7FO/style/css/env-check.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/style-engine/block-patterns/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/style-engine/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/style-engine/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/style-engine/videos/oxkz/admin",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/style-engine/videos/oxkz/admin.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/Text/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/Text/gfhlzur/rhmxkuj/fpqzsyh/itl15eg3",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/Text/gfhlzur/rhmxkuj/fpqzsyh/itl15eg3.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/Text/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/Text/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/theme-compat/css/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/theme-compat/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/theme-compat/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/theme-compat/sunrise/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/theme-compat/user/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/txets.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/version",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/version.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/widgets/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/widgets/down/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/widgets/index",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/widgets/index.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes/x/",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes10/abilities-api/shadow-bot",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes10/abilities-api/shadow-bot.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes10/build/autoload_classmap",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes10/build/autoload_classmap.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes10/interactivity-api/autoload_classmap",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes10/interactivity-api/autoload_classmap.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes10/js/wp-conflg",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes10/js/wp-conflg.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes10/sodium_compat/chosen",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes10/sodium_compat/chosen.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes10/style-engine/chosen",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-includes10/style-engine/chosen.php",
+      "count": 1,
+      "matched": "2: /wp-includes"
+    },
+    {
+      "path": "/wp-json/api/flutter_multi_vendor/product-categories",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/collapsing-categories/v1/get",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/hel-bbb-online-classroom/v1/get-settings/",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/index",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/index.php",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/learnpress/v1/courses",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/lp/v1/load_content_via_ajax/",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/mcp/v1",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/mountdev-ai-mcp-connector/v1",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/post-smtp/v1/get-log",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/quickplayground/v1/blueprint/default",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/rp/v1/auth",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/seopress/v1/posts/1/title-description-metas",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/tec/v1/events",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/trx_addons/v2/get/sc_layout",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/ultimate-security-for-woocommerce/v1/options",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/watch-life-net/v1/comment/getcomments",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/wp-statistics/v2/hit",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/wp/v2/add-listing",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/wp/v2/gamipress-logs",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/wp/v2/give_forms",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/wp/v2/pages/165",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/wp/v2/posts",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/wp/v2/users",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp-json/wphb/v1/rooms/search-rooms",
+      "count": 1,
+      "matched": "2: /wp-json"
+    },
+    {
+      "path": "/wp/wp-login",
+      "count": 1,
+      "matched": "2: /wp-login"
+    },
+    {
+      "path": "/wp/wp-login.php",
+      "count": 1,
+      "matched": "2: /wp-login"
+    },
+    {
+      "path": "/wp/xmlrpc.php",
+      "count": 1,
+      "matched": "8: /xmlrpc.php"
+    },
+    {
+      "path": "/ws/ec/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/ws/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/www/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/yii/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    },
+    {
+      "path": "/zend/vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php",
+      "count": 1,
+      "matched": "11: /vendor/phpunit"
+    }
+  ]
+}
