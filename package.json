@@ -1,0 +1,46 @@
+{
+  "name": "trapline",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "measure": "node tools/measure.ts",
+    "trace": "node tools/make-trace.ts",
+    "build": "tsc --noEmit && npm run check && vite build",
+    "check": "npm run check:source && npm run check:licence && npm run check:deps && npm run check:paths && npm run check:model && npm run check:claims",
+    "check:source": "node tools/check-source.ts",
+    "check:licence": "node tools/check-licence.ts",
+    "check:deps": "node tools/check-deps.mjs",
+    "check:paths": "node tools/check-paths.ts",
+    "check:model": "node tools/check-model.ts",
+    "check:claims": "node tools/check-claims.ts",
+    "check:page": "node tools/check-page.ts",
+    "card": "node tools/card.ts",
+    "verify": "node tools/verify.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.6",
+    "playwright": "1.61.1",
+    "typescript": "5.9.3",
+    "vite": "8.3.8"
+  },
+  "allowScripts": {
+    "fsevents": true
+  },
+  "engines": {
+    "node": "24.18.0"
+  },
+  "keywords": [
+    "security",
+    "tarpit",
+    "honeypot",
+    "measurement",
+    "typescript",
+    "shared-hosting",
+    "bots"
+  ]
+}
