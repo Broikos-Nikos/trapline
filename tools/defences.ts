@@ -149,6 +149,19 @@ export async function bomb(): Promise<{ wire: Buffer; unpacked: number }> {
 }
 
 /**
+ * The two strings a defence is recognised by, exported because two files need to
+ * agree about them.
+ *
+ * TRL-C3 made `check-paths.ts` refuse a page that is one of these, and its first
+ * version carried them as literals while the row in `docs/AUDITS.md` said they
+ * came from here. That is a derivation claimed and not made: a maze whose
+ * heading changed would leave the gate holding a string nothing produces. Both
+ * the defences below and the gate read these now.
+ */
+export const MAZE_MARKER = 'Index of '
+export const TOKEN_MARKER = 'AWS_ACCESS_KEY_ID='
+
+/**
  * A directory that never ends: every path answers with a listing of ten more
  * directories under it, each name derived from the path so a crawler walking
  * them gets a tree that is consistent, infinite and entirely fictional.
@@ -163,7 +176,7 @@ export function maze(path: string): string {
     const name = seed.slice(i * 6, i * 6 + 6)
     return `<li><a href="${path.replace(/\/$/, '')}/${name}/">${name}/</a></li>`
   })
-  return `<!doctype html><title>Index of ${path}</title><h1>Index of ${path}</h1><ul>${rows.join('')}</ul>`
+  return `<!doctype html><title>${MAZE_MARKER}${path}</title><h1>${MAZE_MARKER}${path}</h1><ul>${rows.join('')}</ul>`
 }
 
 /**
@@ -179,7 +192,7 @@ export function token(ip: string, path: string): { body: string; id: string } {
   const id = createHash('sha256').update(`${ip} ${path}`).digest('hex').slice(0, 16)
   const body = [
     '# production, do not commit',
-    `AWS_ACCESS_KEY_ID=AKIA${id.toUpperCase()}`,
+    `${TOKEN_MARKER}AKIA${id.toUpperCase()}`,
     `AWS_SECRET_ACCESS_KEY=${createHash('sha256').update(id).digest('base64').slice(0, 40)}`,
     `DB_PASSWORD=${randomUUID()}`,
     'DB_HOST=db.internal',

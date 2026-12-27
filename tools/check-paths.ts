@@ -55,7 +55,7 @@ import { readFileSync } from 'node:fs'
 import { request } from 'node:http'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { DEFENCES, NOT_FOUND_BODY } from './defences.ts'
+import { DEFENCES, MAZE_MARKER, NOT_FOUND_BODY, TOKEN_MARKER } from './defences.ts'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { VISITOR_PAGE, VISITOR_WORK_MS, startHarness } from './server.ts'
 
@@ -134,14 +134,16 @@ const PAGE_HASH = createHash('sha256').update(Buffer.from(VISITOR_PAGE)).digest(
  *
  * Pinning the bytes would catch both and go stale on every honest change to the
  * page, so what is held is the property rather than the content: a page is small,
- * is not compressed, and is none of the five things a defence answers with. The
- * strings come from `defences.ts`, so a defence that grows a sixth answer is one
- * import away from being covered here too.
+ * is not compressed, and is none of the things a defence answers with. The two
+ * markers are exported from `defences.ts` and used by the defences themselves, so
+ * a maze whose heading changes changes this gate with it. They were literals here
+ * first, while the published row said they came from there, which is a derivation
+ * claimed and not made.
  */
 const pageBody = Buffer.from(VISITOR_PAGE)
 const PAGE_MUST_NOT = [
-  ['an endless directory listing', pageBody.includes(Buffer.from('Index of '))],
-  ['a file of fake credentials', pageBody.includes(Buffer.from('AWS_ACCESS_KEY_ID='))],
+  ['an endless directory listing', pageBody.includes(Buffer.from(MAZE_MARKER))],
+  ['a file of fake credentials', pageBody.includes(Buffer.from(TOKEN_MARKER))],
   ['a gzip stream', pageBody.length > 1 && pageBody[0] === 0x1f && pageBody[1] === 0x8b],
   ['the not found body', VISITOR_PAGE.trim() === NOT_FOUND_BODY],
   ['larger than a kilobyte, which no page this harness serves should be', pageBody.length > 1024],
@@ -228,11 +230,11 @@ for (const defence of DEFENCES) {
         defence === 'notfound'
           ? got.status === 404
           : defence === 'maze'
-            ? got.body.includes('Index of ')
+            ? got.body.includes(MAZE_MARKER)
             : defence === 'bomb'
               ? got.encoding === 'gzip'
               : defence === 'token'
-                ? got.body.includes('AWS_ACCESS_KEY_ID=')
+                ? got.body.includes(TOKEN_MARKER)
                 : got.status === 404 && got.ms > 300
       if (!trapped) fail(`${defence}: ${path} was not answered by the defence`, 'The whitelist rule is not what this gate thinks it is.')
     }
