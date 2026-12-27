@@ -21,6 +21,24 @@ The same seven are in `package.json` under `keywords`, which is the copy a tool 
 Settings, Pages, source "GitHub Actions". The workflow deploys from `main` only, and the deploy job is the
 only job holding `pages: write`.
 
+**Enable it before the first push, not after.** A repository created through the API has Pages off, and
+nothing in the build says so: on the first push here `build` and `verify` both passed and `deploy` failed
+with `HttpError: Not Found`, `Failed to create deployment (status: 404)`, and a line telling the reader to
+make sure Pages is enabled. The preflight cannot catch it, because it is a setting on the repository rather
+than anything in the tree. One call does it:
+
+```bash
+curl -X POST -H "Authorization: Bearer <token>" -H "Accept: application/vnd.github+json" \
+  https://api.github.com/repos/Broikos-Nikos/trapline/pages -d '{"build_type":"workflow"}'
+```
+
+Then re-run the failed job rather than pushing again, which keeps the history honest about what happened:
+
+```bash
+curl -X POST -H "Authorization: Bearer <token>" \
+  https://api.github.com/repos/Broikos-Nikos/trapline/actions/runs/<run id>/rerun-failed-jobs
+```
+
 ## Before a push
 
 ```bash

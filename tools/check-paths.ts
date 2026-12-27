@@ -55,7 +55,7 @@ import { readFileSync } from 'node:fs'
 import { request } from 'node:http'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { DEFENCES } from './defences.ts'
+import { DEFENCES, NOT_FOUND_BODY } from './defences.ts'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { VISITOR_PAGE, VISITOR_WORK_MS, startHarness } from './server.ts'
 
@@ -124,17 +124,44 @@ const UNLISTED = ['/about', '/.env', '/wp-login.php', '/a/deep/path/nobody/wrote
  * answer carries, and the hash is what a GET body has to be byte for byte.
  */
 const PAGE_HASH = createHash('sha256').update(Buffer.from(VISITOR_PAGE)).digest('hex').slice(0, 12)
+
+/*
+ * And what the page itself may not be. TRL-C3, the last gap the auditor found and
+ * the only one left after the reference server went: every real answer is held to
+ * `VISITOR_PAGE`, so a trap written into that constant is a trap this gate agrees
+ * with. Fake keys appended to it passed, and so did replacing it with an endless
+ * directory listing.
+ *
+ * Pinning the bytes would catch both and go stale on every honest change to the
+ * page, so what is held is the property rather than the content: a page is small,
+ * is not compressed, and is none of the five things a defence answers with. The
+ * strings come from `defences.ts`, so a defence that grows a sixth answer is one
+ * import away from being covered here too.
+ */
+const pageBody = Buffer.from(VISITOR_PAGE)
+const PAGE_MUST_NOT = [
+  ['an endless directory listing', pageBody.includes(Buffer.from('Index of '))],
+  ['a file of fake credentials', pageBody.includes(Buffer.from('AWS_ACCESS_KEY_ID='))],
+  ['a gzip stream', pageBody.length > 1 && pageBody[0] === 0x1f && pageBody[1] === 0x8b],
+  ['the not found body', VISITOR_PAGE.trim() === NOT_FOUND_BODY],
+  ['larger than a kilobyte, which no page this harness serves should be', pageBody.length > 1024],
+] as const
+for (const [what, wrong] of PAGE_MUST_NOT) {
+  if (wrong) {
+    fail(`the page this gate holds every real answer to is ${what}`, 'Then a request answered "correctly" is answered with a defence.')
+  }
+}
 const EMPTY_HASH = createHash('sha256').update(Buffer.alloc(0)).digest('hex').slice(0, 12)
 const PAGE_BYTES = String(Buffer.byteLength(VISITOR_PAGE))
 
 /*
  * The slack, and why the timing ceiling is absolute rather than relative.
  *
- * The reference above is this same server with the plain 404 defence, which
- * catches anything that treats one method, one agent or one path differently.
- * It cannot catch a hold added to the page handler itself: both servers run the
- * same code, so the reference gets slower with it and the comparison cancels.
- * Measured, with 100 ms added to every real answer: 0 failures.
+ * The second version of this gate compared the time against the same server with
+ * the plain 404 defence. That cannot catch a hold added to the page handler
+ * itself: both servers run the same code, so the reference got slower with it and
+ * the comparison cancelled. Measured, with 100 ms added to every real answer: 0
+ * failures. There is no reference server any more, here or anywhere below.
  *
  * So the time a real answer may take is built from the clock instead. A page
  * costs VISITOR_WORK_MS, this machine's timer rounds a sleep up to its next
