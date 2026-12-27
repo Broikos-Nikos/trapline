@@ -69,8 +69,9 @@ not a tarpit and it is already past what a visitor waits for.
 
 **Answering is not free either, which is the measurement nobody takes.** On the framework shape an answered
 probe costs 63.27 worker seconds per 1,000 probes; on a static host the same answer costs
-0.05 worker seconds per 1,000 probes. The framework is 1265.4 times the static host, and it leaves a pool of
-ten able to answer 158.1 probes a second where a static host answers 207,407.4. The advice to stop answering with a 404 is aimed at
+0.05 worker seconds per 1,000 probes. The framework is about 1,300 times the static host, taken from the counters
+rather than the rounded column beside them, and it leaves a pool of ten able to answer 158.1 probes a second
+where a static host answers 207,407.4. The advice to stop answering with a 404 is aimed at
 a cost the rewrite rule is producing, not the 404.
 
 **The maze and the fake keys are nearly free.** 696 bytes a probe and 199 bytes a probe at the same worker

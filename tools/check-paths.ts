@@ -30,11 +30,24 @@
  *   a pattern list under another name with the whitelist line commented out
  *   a list of strings tested with `path.includes`, which is the same trap
  *
- * So the question is no longer "does a real path look answered". It is **does a
- * real path get exactly what a plain 404 server gives it**: same status, same
- * body, same encoding, and no longer than that server took, under every defence,
- * both methods, and seven user agents including one nobody has heard of. A
- * defence that treats anybody differently fails, whatever it treats them to.
+ * So the question is not "does a real path look answered" and it is not "does it
+ * match a plain 404 server" either. The second version asked that, and the
+ * auditor broke it again the same way: the reference was this same server with
+ * the plain defence, so a trap in the branch both of them share is in the
+ * reference too and the comparison cancels. GPTBot served the maze on `/`, GPTBot
+ * served the bomb on `/`, and `/robots.txt` served the maze to everybody all
+ * passed, while `VISITOR_PAGE` sat imported at the top and never compared.
+ *
+ * Nothing the server says about itself is trusted now. A real request is held to
+ * the literal page:
+ *
+ *   GET   200, the body is `VISITOR_PAGE` byte for byte, no content-encoding
+ *   HEAD  200, no body, the same content-type and content-length
+ *   both  no longer than one measured page hold plus 30 ms, taken off the clock
+ *
+ * under every defence, both methods, and seven user agents including one nobody
+ * has heard of. A defence that treats anybody differently fails, whatever it
+ * treats them to.
  */
 
 import { createHash } from 'node:crypto'
@@ -54,7 +67,7 @@ const fail = (what: string, detail?: string) => {
   if (detail) console.error(`      ${detail}`)
 }
 
-type Answer = { status: number; bodyHash: string; encoding: string; ms: number; body: string }
+type Answer = { status: number; bodyHash: string; encoding: string; length: string; type: string; ms: number; body: string }
 
 const ask = (url: string, path: string, method: string, agent: string): Promise<Answer> => {
   const base = new URL(url)
@@ -71,6 +84,8 @@ const ask = (url: string, path: string, method: string, agent: string): Promise<
           status: res.statusCode ?? 0,
           bodyHash: createHash('sha256').update(body).digest('hex').slice(0, 12),
           encoding: String(res.headers['content-encoding'] ?? ''),
+          length: String(res.headers['content-length'] ?? ''),
+          type: String(res.headers['content-type'] ?? ''),
           ms: performance.now() - started,
           body: body.toString('utf8').slice(0, 200),
         })
@@ -103,23 +118,14 @@ const METHODS = ['GET', 'HEAD']
 /** Five paths nobody listed, which is what the defence is for. */
 const UNLISTED = ['/about', '/.env', '/wp-login.php', '/a/deep/path/nobody/wrote', '/index.php?page=2']
 
-/* The reference: what a server that only answers gives every one of them. */
-const reference = new Map<string, Answer>()
-const plain = await startHarness({ defence: 'notfound', poolSize: 4, baseWorkMs: 0 })
-try {
-  for (const path of REAL_PATHS) {
-    for (const method of METHODS) {
-      for (const agent of AGENTS) {
-        const key = `${method} ${path} ${agent}`
-        const samples = [await ask(plain.url, path, method, agent), await ask(plain.url, path, method, agent), await ask(plain.url, path, method, agent)]
-        samples.sort((a, b) => a.ms - b.ms)
-        reference.set(key, samples[1])
-      }
-    }
-  }
-} finally {
-  await plain.stop()
-}
+/*
+ * What a real answer is, written here rather than asked of the server. The page
+ * is the constant the server serves, its length is the content-length a correct
+ * answer carries, and the hash is what a GET body has to be byte for byte.
+ */
+const PAGE_HASH = createHash('sha256').update(Buffer.from(VISITOR_PAGE)).digest('hex').slice(0, 12)
+const EMPTY_HASH = createHash('sha256').update(Buffer.alloc(0)).digest('hex').slice(0, 12)
+const PAGE_BYTES = String(Buffer.byteLength(VISITOR_PAGE))
 
 /*
  * The slack, and why the timing ceiling is absolute rather than relative.
@@ -155,23 +161,33 @@ for (const defence of DEFENCES) {
     for (const path of REAL_PATHS) {
       for (const method of METHODS) {
         for (const agent of AGENTS) {
-          const key = `${method} ${path} ${agent}`
-          const want = reference.get(key)!
           const got = await ask(harness.url, path, method, agent)
           const who = agent.split('/')[0].replace('Mozilla', '').trim() || agent
           const where = `${defence}: ${method} ${path} as ${who.slice(0, 24)}`
+          const wantHash = method === 'HEAD' ? EMPTY_HASH : PAGE_HASH
 
-          if (got.status !== want.status) fail(`${where} answered ${got.status} where a plain server answers ${want.status}`)
-          else if (got.bodyHash !== want.bodyHash) {
-            fail(`${where} answered a different body from a plain server`, `${JSON.stringify(got.body.slice(0, 70))}`)
+          if (got.status !== 200) fail(`${where} answered ${got.status} rather than 200`)
+          else if (got.bodyHash !== wantHash) {
+            fail(
+              `${where} did not answer with the page`,
+              method === 'HEAD'
+                ? `a HEAD carries no body and this one carried ${JSON.stringify(got.body.slice(0, 60))}`
+                : `the body is not VISITOR_PAGE: ${JSON.stringify(got.body.slice(0, 60))}`,
+            )
           }
-          if (got.encoding !== want.encoding) {
+          if (got.encoding !== '') {
             fail(`${where} answered with content-encoding ${JSON.stringify(got.encoding)}`, 'The bomb reached a real path.')
+          }
+          if (got.length !== PAGE_BYTES) {
+            fail(`${where} declared content-length ${JSON.stringify(got.length)} against the page's ${PAGE_BYTES}`)
+          }
+          if (got.type !== 'text/html; charset=utf-8') {
+            fail(`${where} answered with content-type ${JSON.stringify(got.type)}`)
           }
           if (got.ms > CEILING_MS) {
             fail(
               `${where} took ${Math.round(got.ms)} ms, over the ${Math.round(CEILING_MS)} ms a page costs on this clock`,
-              `A plain server took ${Math.round(want.ms)} ms. A hold on a real path is the defect this gate exists for, at any length.`,
+              'A hold on a real path is the defect this gate exists for, at any length.',
             )
           }
         }
@@ -202,7 +218,7 @@ if (failed === 0) {
   const asks = DEFENCES.length * REAL_PATHS.length * METHODS.length * AGENTS.length
   console.log(
     `  ok      ${asks} real requests across ${DEFENCES.length} defences, both methods and ${AGENTS.length} agents, ` +
-      `each identical to a plain server, and ${UNLISTED.length} unlisted paths trapped by every defence`,
+      `each answered with the page itself, and ${UNLISTED.length} unlisted paths trapped by every defence`,
   )
 }
 
@@ -256,4 +272,4 @@ if (failed > 0) {
   console.error(`\n${failed} thing${failed === 1 ? '' : 's'} about what gets trapped is not what it should be.`)
   process.exit(1)
 }
-console.log('check:paths ok: every real request matches a plain server, the rule is a whitelist, and both documents say what that costs')
+console.log('check:paths ok: every real request is the page byte for byte, the rule is a whitelist, and both documents say what that costs')

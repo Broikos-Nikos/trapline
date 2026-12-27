@@ -48,7 +48,15 @@ type Run = {
   baseWorkMs: number
   attack: { achievedPerSecond: number } | null
   visitor: { served: number; asked: number; gaveUp: number; medianMs: number; gaveUpAfterMs: number }
-  server: { probesFinished: number; slotSeconds: number; bytesToProbes: number; pageHeldMs: number; probeHeldMs: number }
+  server: {
+    probes: number
+    probesFinished: number
+    slotSeconds: number
+    probeSlotSeconds: number
+    bytesToProbes: number
+    pageHeldMs: number
+    probeHeldMs: number
+  }
   derived: { slotSecondsPerThousandProbes: number; bytesPerProbe: number; probesTheHostCanAnswerPerSecond: number }
 }
 
@@ -199,6 +207,9 @@ const bombStatic = at('bomb', 10, STATIC)
 const notfoundStatic = at('notfound', 10, STATIC)
 
 const ratio = (a: number, bb: number) => Math.round((a / bb) * 10) / 10
+
+/** Slot seconds per probe, unrounded, for ratios whose denominator is small. */
+const perProbe = (r: Run) => r.server.probeSlotSeconds / r.server.probes
 take(ratio(delay10.derived.slotSecondsPerThousandProbes, notfound10.derived.slotSecondsPerThousandProbes))
 take(ratio(delay10.derived.slotSecondsPerThousandProbes, notfoundStatic.derived.slotSecondsPerThousandProbes))
 take(ratio(notfound10.derived.slotSecondsPerThousandProbes, notfoundStatic.derived.slotSecondsPerThousandProbes))
@@ -206,6 +217,8 @@ take(ratio(bombStatic.derived.slotSecondsPerThousandProbes, notfoundStatic.deriv
 take(ratio(bomb10.derived.bytesPerProbe, notfound10.derived.bytesPerProbe))
 /* The bomb's own size against a framework 404, which is the phrase the prose carries. */
 take(ratio(bombStatic.derived.bytesPerProbe, notfound10.derived.bytesPerProbe))
+/* And the framework against a static host, rounded to the nearest hundred. TRL-C2. */
+take(Math.round(perProbe(notfound10) / perProbe(notfoundStatic) / 100) * 100)
 
 /*
  * Megabytes the bomb runs sent. TRL-A6: the first version computed this as
@@ -346,7 +359,14 @@ const mb = (bytes: number) => Math.round((bytes / 1024 / 1024) * 10) / 10
 
 const derived: Array<[string, string]> = [
   ['the delay against answering', `${ratio(delay10.derived.slotSecondsPerThousandProbes, notfound10.derived.slotSecondsPerThousandProbes)} times as much`],
-  ['the framework against a static host', `${ratio(notfound10.derived.slotSecondsPerThousandProbes, notfoundStatic.derived.slotSecondsPerThousandProbes)} times the static host`],
+  /*
+   * Rounded to the nearest hundred, and taken from the counters rather than from
+   * the rounded per thousand column. TRL-C2: 63.27 over 0.05 reads as 1265.4,
+   * and 0.05 is itself a rounding, so anything between 0.045 and 0.055 gives a
+   * ratio between 1,150 and 1,406. A figure printed past the precision of its
+   * own denominator is a figure about arithmetic rather than about a server.
+   */
+  ['the framework against a static host', `about ${group(Math.round(perProbe(notfound10) / perProbe(notfoundStatic) / 100) * 100)} times the static host`],
   ['the wait on forty workers', `${ratio(delay40.visitor.medianMs, control40.visitor.medianMs)} times what the same pool serves`],
   ['the wait at a quarter second hold', `${ratio(sweep250.visitor.medianMs, control10.visitor.medianMs)} times as long`],
   ['the bomb against a framework 404 in bytes', `${ratio(bombStatic.derived.bytesPerProbe, notfound10.derived.bytesPerProbe)} times as much`],
